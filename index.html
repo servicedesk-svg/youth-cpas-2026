@@ -829,9 +829,9 @@
             });
 
             list.sort((a, b) => b.total - a.total);
-            const displayList = isHost ? list : list.slice(0, 5);
+            
 
-            displayList.forEach((item, idx) => {
+            list.forEach((item, idx) => {
                 const rankBadge = idx === 0 ? '🥇 1' : (idx === 1 ? '🥈 2' : (idx === 2 ? '🥉 3' : `${idx + 1}`));
                 tbody.innerHTML += `
                     <tr>

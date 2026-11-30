@@ -94,7 +94,7 @@
                         <div>
                             <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">默契大考驗</span>
                             <h3 class="font-bold text-gray-800 mt-1">比手畫腳</h3>
-                            <p class="text-xs text-gray-500 mt-0.5">隊伍輪流比劃（全程禁聲），限時內猜對越多題越好！</p>
+                            <p class="text-xs text-gray-500 mt-0.5">隊伍輪流比劃（全程禁聲），限時 2 分鐘內每猜對 1 題全隊每人各得 30 分！</p>
                         </div>
                     </div>
                     <div class="flex gap-4 items-start pb-3 border-b border-gray-100">
@@ -110,7 +110,7 @@
                         <div>
                             <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">腦力大爆發</span>
                             <h3 class="font-bold text-gray-800 mt-1">接力猜詞表演（180秒限時賽）</h3>
-                            <p class="text-xs text-gray-500 mt-0.5">隨機抽出「題目＋指定表演方式」（台語、英文、3字提示等），180秒內全力搶分！</p>
+                            <p class="text-xs text-gray-500 mt-0.5">隨機抽出「題目＋指定表演方式」，180秒內每猜對 1 題全隊每人各得 30 分！</p>
                         </div>
                     </div>
                 </div>
@@ -132,7 +132,7 @@
                     <ul class="list-disc list-inside space-y-1 leading-relaxed">
                         <li><strong>發牌機制：</strong>主持人選定上場同仁後點擊發牌，大部分人拿到「平民詞」，僅一人拿到極相近的「臥底詞」。</li>
                         <li><strong>發言環節：</strong>台上同仁依序用一句話描述自己看到的詞（不能直接講出詞彙文字）。</li>
-                        <li><strong>競猜與投票：</strong>每輪描述結束後全場投票抓臥底；平民抓出臥底各得 100 分，臥底存活獨得 150 分。</li>
+                        <li><strong>計分規則：</strong>每輪描述結束後全場投票抓臥底；平民成功抓出臥底各得 <strong>100 分</strong>，臥底存活獲勝獨得 <strong>150 分</strong>。</li>
                     </ul>
                 </div>
 
@@ -162,7 +162,7 @@
                     <ul class="list-disc list-inside space-y-1 leading-relaxed">
                         <li><strong>比劃規則：</strong>比劃者僅能使用肢體動作與面部表情（全程禁止出聲或做出文字形狀）。</li>
                         <li><strong>視角遮蔽：</strong>系統會自動為台上猜題者遮蔽題目，僅比劃者與台下觀眾可看到題目。</li>
-                        <li><strong>限時挑戰：</strong>限時 2 分鐘內，全隊配合猜出越多題目越好。</li>
+                        <li><strong>計分規則：</strong>限時 2 分鐘內，每猜對 1 題，全隊每人各得 <strong>30 分</strong>！</li>
                     </ul>
                 </div>
 
@@ -177,7 +177,7 @@
                 </div>
             </div>
 
-            <!-- 3. 接力猜詞表演（升級為 TEND 雙重抽籤 + 180 秒倒數） -->
+            <!-- 3. 接力猜詞表演 -->
             <div class="bg-white p-6 rounded-3xl card-shadow border border-gray-100 space-y-4">
                 <div class="flex justify-between items-center">
                     <h3 class="text-lg font-bold text-gray-900">3. 接力猜詞表演</h3>
@@ -188,7 +188,7 @@
                     <div class="font-bold text-gray-800 flex items-center gap-1">📜 遊戲機制與規則解說：</div>
                     <ul class="list-disc list-inside space-y-1 leading-relaxed">
                         <li><strong>雙重挑戰：</strong>系統同時抽出「題目」與「表演方式」（用台語、比手劃腳、3字提示、找幫手一人一字、用英文）。</li>
-                        <li><strong>180 秒倒數：</strong>每隊限時 3 分鐘，猜中即按「換題＋演法」搶分；卡關可按「只換題」或「只換演法」。</li>
+                        <li><strong>計分規則：</strong>每隊限時 3 分鐘，每猜對 1 題，全隊每人各得 <strong>30 分</strong>（猜中即按「換題＋演法」搶分；卡關可按「只換題」或「只換演法」）。</li>
                         <li><strong>防偷看遮蔽：</strong>被指定的「猜題者」手機畫面會自動隱藏題目與演法，專心看隊友表演回答！</li>
                     </ul>
                 </div>
@@ -334,7 +334,7 @@
         </div>
     </div>
 
-    <!-- 動態管理名單 Modal -->
+    <!-- 動態管理名單 Modal（支援四種身分：一年以上 / 一年以下 / 老闆 / 主持人1年以上） -->
     <div id="managePlayersModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 card-shadow space-y-4 max-h-[90vh] overflow-y-auto">
             <h3 class="font-bold text-gray-900 text-center text-base">⚙ 管理人員名單與分組</h3>
@@ -344,10 +344,11 @@
                     <option value="over1">🌱 一年以上</option>
                     <option value="under1">🐣 一年以下</option>
                     <option value="boss">👑 老闆</option>
+                    <option value="host">🎤 主持人（1年以上）</option>
                 </select>
                 <button onclick="addPlayer()" class="bg-crimson text-white px-3 py-2 rounded-xl text-xs font-bold shrink-0">新增</button>
             </div>
-            <div class="text-xs text-gray-500">目前名單（點擊按鈕可切換身分：一年以上 ➔ 一年以下 ➔ 老闆，點 × 刪除）：</div>
+            <div class="text-xs text-gray-500">目前名單（點擊按鈕可切換身分：一年以上 ➔ 一年以下 ➔ 老闆 ➔ 主持人，點 × 刪除）：</div>
             <div id="managePlayersList" class="flex flex-col gap-2 max-h-56 overflow-y-auto p-2 bg-gray-50 rounded-xl border border-gray-200"></div>
             <button onclick="toggleManagePlayersModal()" class="w-full py-2.5 rounded-xl border border-gray-300 text-xs font-bold text-gray-600">關閉</button>
         </div>
@@ -394,6 +395,7 @@
 
         const DEFAULT_PLAYERS_DATA = [
             { name: "大老闆", type: "boss" },
+            { name: "Una", type: "host" },
             { name: "小明", type: "over1" }, { name: "小華", type: "over1" }, { name: "小美", type: "over1" },
             { name: "阿強", type: "over1" }, { name: "佳佳", type: "over1" }, { name: "志明", type: "over1" },
             { name: "春嬌", type: "under1" }, { name: "阿傑", type: "under1" }, { name: "麗婷", type: "under1" },
@@ -402,7 +404,8 @@
 
         let PLAYERS_DATA = [...DEFAULT_PLAYERS_DATA];
         let ALL_NAMES = PLAYERS_DATA.map(p => p.name);
-        let GAME_PLAYERS = PLAYERS_DATA.filter(p => p.type !== 'boss').map(p => p.name);
+        // 真正參與遊戲、分組與積分榜的名單（自動排除 boss 與 host）
+        let GAME_PLAYERS = PLAYERS_DATA.filter(p => p.type !== 'boss' && p.type !== 'host').map(p => p.name);
 
         let myIdentity = localStorage.getItem('youth_user_identity') || '';
         let isHost = false;
@@ -414,6 +417,12 @@
             if (!myIdentity) return false;
             const target = PLAYERS_DATA.find(p => p.name === myIdentity);
             return target && target.type === 'boss';
+        }
+
+        function isHostIdentityUser() {
+            if (!myIdentity) return false;
+            const target = PLAYERS_DATA.find(p => p.name === myIdentity);
+            return target && target.type === 'host';
         }
 
         // --- 全新精選「比手畫腳」題庫（240 題） ---
@@ -444,7 +453,7 @@
             "臥薪嘗膽", "望梅止渴", "畫龍點睛", "班門弄斧", "老馬識途", "同床異夢", "雞同鴨講", "牛頭不對馬嘴", "騎虎難下", "有口難言"
         ];
 
-        // --- 接力猜詞表演：420+ 題接地氣超大型題庫（涵蓋小吃、在地梗、人物、動作與成語） ---
+        // --- 接力猜詞表演：420+ 題接地氣超大型題庫 ---
         const RAW_RELAY_BANK = [
             ...RAW_CHARADES_BANK,
             "統一發票", "所得稅", "資產負債表", "加班費", "年終獎金", "損益表", "營利事業所得稅", "審計報告", "查帳底稿", "營業稅",
@@ -464,7 +473,6 @@
             "雙下巴", "啤酒肚", "星期一", "月底", "補班", "社畜", "工具人", "中樂透", "宿醉", "起床氣"
         ];
 
-        // 5 種指定表演方式
         const RELAY_METHODS = [
             "🗣️ 用台語描述",
             "🙌 比手劃腳（禁聲）",
@@ -588,7 +596,7 @@
                     db.ref('partyState/playersData').set(DEFAULT_PLAYERS_DATA);
                 }
                 ALL_NAMES = PLAYERS_DATA.map(p => p.name);
-                GAME_PLAYERS = PLAYERS_DATA.filter(p => p.type !== 'boss').map(p => p.name);
+                GAME_PLAYERS = PLAYERS_DATA.filter(p => p.type !== 'boss' && p.type !== 'host').map(p => p.name);
                 updateAllPlayerSelects();
             });
 
@@ -602,7 +610,6 @@
                 renderDrawPools();
             });
 
-            // 啟動本地端 180 秒倒數刷新器（依據 Firebase 儲存的 endTime 精準計算）
             relayTimerInterval = setInterval(updateRelayTimerUI, 250);
         };
 
@@ -620,7 +627,9 @@
             relaySelect.innerHTML = '<option value="">-- 無指定（全場皆可見題目） --</option>';
 
             PLAYERS_DATA.forEach(p => {
-                const badge = p.type === 'boss' ? ' 👑' : '';
+                let badge = '';
+                if (p.type === 'boss') badge = ' 👑';
+                else if (p.type === 'host') badge = ' 🎤';
                 select.innerHTML += `<option value="${p.name}">${p.name}${badge}</option>`;
             });
 
@@ -673,6 +682,9 @@
                 } else if (item.type === 'boss') {
                     tagText = '👑 老闆';
                     tagBg = 'bg-purple-100 text-purple-800';
+                } else if (item.type === 'host') {
+                    tagText = '🎤 主持人(1年以上)';
+                    tagBg = 'bg-blue-100 text-blue-800';
                 }
 
                 container.innerHTML += `
@@ -688,11 +700,9 @@
         }
 
         function cyclePlayerType(idx) {
-            const current = PLAYERS_DATA[idx].type;
-            if (current === 'over1') PLAYERS_DATA[idx].type = 'under1';
-            else if (current === 'under1') PLAYERS_DATA[idx].type = 'boss';
-            else PLAYERS_DATA[idx].type = 'over1';
-
+            const order = ['over1', 'under1', 'boss', 'host'];
+            const nextIdx = (order.indexOf(PLAYERS_DATA[idx].type) + 1) % order.length;
+            PLAYERS_DATA[idx].type = order[nextIdx];
             db.ref('partyState/playersData').set(PLAYERS_DATA);
         }
 
@@ -740,6 +750,10 @@
                         notice.innerText = '👑 老闆專屬模式（已解鎖抽籤按鈕，不計入遊戲）';
                         notice.classList.remove('text-gray-500');
                         notice.classList.add('text-crimson', 'font-bold');
+                    } else if (isHostIdentityUser()) {
+                        notice.innerText = '🎤 主持人身分（請點右上角解鎖控場，抽獎名額已保留）';
+                        notice.classList.remove('text-gray-500');
+                        notice.classList.add('text-blue-600', 'font-bold');
                     } else {
                         notice.innerText = '🔒 身份已鎖定（如需修正請聯繫主持人）';
                         notice.classList.remove('text-gray-500');
@@ -795,7 +809,7 @@
             }
         }
 
-        // --- 老闆雙籤筒抽籤邏輯 ---
+        // --- 老闆雙籤筒抽籤邏輯（一年以上籤筒自動包含主持人 host） ---
         function switchDrawCategory(cat) {
             currentDrawCat = cat;
             document.querySelectorAll('.draw-tab-btn').forEach(btn => {
@@ -817,7 +831,7 @@
             const dbKey = `partyState/drawnPlayers_${currentDrawCat}`;
             const drawn = gameState[`drawnPlayers_${currentDrawCat}`] || [];
 
-            const targetPool = PLAYERS_DATA.filter(p => p.type === currentDrawCat).map(p => p.name);
+            const targetPool = PLAYERS_DATA.filter(p => p.type === currentDrawCat || (currentDrawCat === 'over1' && p.type === 'host')).map(p => p.name);
             const remaining = targetPool.filter(p => !drawn.includes(p));
 
             const categoryName = currentDrawCat === 'under1' ? '一年以下' : '一年以上';
@@ -844,7 +858,7 @@
             const dbKey = `drawnPlayers_${currentDrawCat}`;
             const drawn = gameState[dbKey] || [];
 
-            const targetPool = PLAYERS_DATA.filter(p => p.type === currentDrawCat).map(p => p.name);
+            const targetPool = PLAYERS_DATA.filter(p => p.type === currentDrawCat || (currentDrawCat === 'over1' && p.type === 'host')).map(p => p.name);
             const remaining = targetPool.filter(p => !drawn.includes(p));
 
             document.getElementById('remainingCountTag').innerText = `${remaining.length} 人`;
@@ -1066,7 +1080,7 @@
             }
         }
 
-        // --- 3. 接力猜詞表演（TEND 雙重抽籤 + 180 秒倒數） ---
+        // --- 3. 接力猜詞表演（雙重抽籤 + 180 秒倒數） ---
         function getNextRelayTopic() {
             let used = gameState.usedRelay || [];
             let available = RAW_RELAY_BANK.filter(t => !used.includes(t));
@@ -1088,7 +1102,6 @@
             return candidates[Math.floor(Math.random() * candidates.length)];
         }
 
-        // 1. 開始 / 換題 + 表演方式（若尚未開始倒數或已歸零，自動啟動 180 秒倒數；倒數中則保留剩餘時間）
         function relayStartOrNextBoth() {
             const guesser = document.getElementById('relayGuesserSelect').value;
             const current = gameState.relay || {};
@@ -1110,7 +1123,6 @@
             });
         }
 
-        // 2. 只換題（演法與時間不變）
         function relayChangeTopicOnly() {
             const current = gameState.relay;
             if (!current || !current.topic) { relayStartOrNextBoth(); return; }
@@ -1118,7 +1130,6 @@
             db.ref('partyState/relay/topic').set(topic);
         }
 
-        // 3. 只換表演方式（題目與時間不變）
         function relayChangeMethodOnly() {
             const current = gameState.relay;
             if (!current || !current.method) { relayStartOrNextBoth(); return; }
@@ -1126,7 +1137,6 @@
             db.ref('partyState/relay/method').set(method);
         }
 
-        // 4. 重置 180 秒（換下一隊上場前使用）
         function relayResetTimer() {
             const guesser = document.getElementById('relayGuesserSelect').value;
             db.ref('partyState/relay').set({

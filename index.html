@@ -334,7 +334,7 @@
         </div>
     </div>
 
-    <!-- 動態管理名單 Modal（支援四種身分：一年以上 / 一年以下 / 老闆 / 主持人1年以上） -->
+    <!-- 動態管理名單 Modal -->
     <div id="managePlayersModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 card-shadow space-y-4 max-h-[90vh] overflow-y-auto">
             <h3 class="font-bold text-gray-900 text-center text-base">⚙ 管理人員名單與分組</h3>
@@ -404,7 +404,6 @@
 
         let PLAYERS_DATA = [...DEFAULT_PLAYERS_DATA];
         let ALL_NAMES = PLAYERS_DATA.map(p => p.name);
-        // 真正參與遊戲、分組與積分榜的名單（自動排除 boss 與 host）
         let GAME_PLAYERS = PLAYERS_DATA.filter(p => p.type !== 'boss' && p.type !== 'host').map(p => p.name);
 
         let myIdentity = localStorage.getItem('youth_user_identity') || '';
@@ -412,6 +411,7 @@
         let editingPlayerName = '';
         let currentDrawCat = 'over1';
         let relayTimerInterval = null;
+        let currentPromptIndex = 0;
 
         function isBossUser() {
             if (!myIdentity) return false;
@@ -424,6 +424,98 @@
             const target = PLAYERS_DATA.find(p => p.name === myIdentity);
             return target && target.type === 'host';
         }
+
+        // --- 主持人專屬「誰是臥底」多樣化提問庫（按分類自動對應） ---
+        const UC_HOST_PROMPTS = {
+            "小吃主食": [
+                "【暖身】吃這道食物時，通常是用筷子、湯匙，還是直接用手拿？",
+                "【細節】吃這道料理時，你最常加什麼醬料或配菜？",
+                "【情境】你通常會在一天中的哪一餐（早/午/晚/宵夜）吃它？",
+                "【外觀】它剛端上桌時，裝在什麼樣的容器（碗/盤子/紙袋）裡？",
+                "【口感】咬下去的第一口是什麼口感（脆的、軟的、還是有湯汁）？",
+                "【救場】請在 3 秒內說出一個跟它最常搭配在一起吃的東西！"
+            ],
+            "甜點水果": [
+                "【暖身】這個東西吃起來的口感是脆的、軟綿綿、還是冰冰涼涼的？",
+                "【細節】吃之前需不需要剝皮、拆包裝，或是用湯匙挖？",
+                "【味覺】它的甜度大概幾分糖？吃完會不會覺得口渴？",
+                "【顏色】請用兩個顏色來形容它的外觀或內餡！",
+                "【情境】你通常在什麼心情或季節特別想吃它？",
+                "【救場】如果它掉在地上，你會覺得很可惜還是直接撿起來？"
+            ],
+            "手搖飲品": [
+                "【暖身】這杯飲料你習慣喝冰的、熱的，還是常溫？",
+                "【細節】喝它的時候，嘴巴需不需要咬東西（加料）？",
+                "【場所】你通常在早餐店、超商、手搖店，還是聚餐酒吧喝到它？",
+                "【顏色】倒在透明杯子裡時，它看起來是什麼顏色的？",
+                "【時間】你通常在早上提神、下午茶，還是晚上放鬆時喝它？",
+                "【救場】請說出這杯飲料的一個缺點（例如太甜、會睡不著、容易胖）！"
+            ],
+            "生活3C": [
+                "【暖身】這個東西你每天都會用到嗎？通常放在家裡哪個房間或包包裡？",
+                "【細節】使用它的時候，需不需要插電、裝電池或充電？",
+                "【動作】用它的時候，你的手或身體哪個部位會接觸到它？",
+                "【體積】它能不能輕鬆放進你的隨身小包包裡？",
+                "【頻率】如果出門忘記帶它，你會不會焦慮到想回家拿？",
+                "【救場】如果這個東西突然壞掉了，你當下會發生什麼慘事？"
+            ],
+            "動物世界": [
+                "【暖身】這種動物的體型大概多大（比人高、跟狗一樣、還是比手掌小）？",
+                "【棲地】它主要住在陸地上、水裡，還是天上飛的？",
+                "【反應】在路上突然看到它，你會覺得可愛想摸，還是想尖叫逃跑？",
+                "【特徵】請說出它身上最明顯的一個外觀特徵或走路姿勢！",
+                "【聲音】它會不會發出叫聲？還是安安靜靜的？",
+                "【救場】你覺得這種動物適不適合帶回家當寵物養？為什麼？"
+            ],
+            "地點場所": [
+                "【暖身】去這個地方需不需要花錢買門票或消費？",
+                "【氣氛】裡面的氣氛通常是很安靜，還是很熱鬧吵雜？",
+                "【旅伴】你通常會跟誰一起去這裡（家人、朋友、同事還是自己去）？",
+                "【行為】待在裡面時，你最常做的一個動作是什麼？",
+                "【時間】你通常會在這裡待多久（10分鐘、兩小時、還是一整天）？",
+                "【救場】去這個地方之前，需不需要特別打扮或帶特定證件？"
+            ],
+            "職業角色": [
+                "【暖身】這個職業上班時，通常有沒有穿特定的制服？",
+                "【環境】他們主要是在室內吹冷氣，還是在戶外跑來跑去？",
+                "【工具】他們工作時手上最常拿的工具或設備是什麼？",
+                "【互動】我們一般人什麼時候最需要找他們幫忙？",
+                "【印象】你覺得這份工作最辛苦的地方是什麼？",
+                "【救場】如果讓你轉行做這份工作，你覺得你勝任得了嗎？"
+            ],
+            "台灣在地": [
+                "【暖身】這個東西或活動，你平均多久會遇到或用到它一次？",
+                "【感官】提到它的時候，你腦中第一個浮現的顏色或聲音是什麼？",
+                "【時機】它通常在平日、假日，還是特定節日才會出現？",
+                "【情感】遇到它的時候，你的心情是期待、習慣、還是有點煩？",
+                "【在地】如果外國朋友來台灣，你會不會推薦他體驗這個？",
+                "【救場】請用三個字形容它給你的感覺！"
+            ],
+            "卡通人物": [
+                "【暖身】這個角色是真實存在過的歷史人物，還是虛構的卡通/神話角色？",
+                "【性別】在故事設定裡，他是男生還是女生（或動物/精靈）？",
+                "【造型】他身上最招牌的服裝顏色或隨身道具是什麼？",
+                "【性格】你覺得他的個性是聰明冷靜、熱血正義、還是搞笑調皮？",
+                "【受眾】小時候你看過他的故事嗎？大人小孩誰比較喜歡他？",
+                "【救場】如果他今天來參加我們尾牙，你覺得他會上台表演什麼？"
+            ],
+            "職場爆笑": [
+                "【暖身】遇到這件事或狀態的時候，你的心情指數（1~10分）有幾分？",
+                "【反應】如果這件事現在發生在辦公室，你第一時間會做什麼動作？",
+                "【頻率】你最近一個月內有沒有經歷過這件事？",
+                "【社交】這件事適合跟同事分享，還是只能偷偷藏在心裡？",
+                "【表情】請在 3 秒內用一個臉部表情示範遇到它的反應！",
+                "【救場】請說出遇到它時，你最想脫口而出的三個字！"
+            ],
+            "抽象概念": [
+                "【暖身】這個詞對你來說是偏正面（喜歡）還是偏負面（討厭）？",
+                "【感官】它可以用眼睛看得到、用手摸得到嗎？",
+                "【情境】你通常在什麼時候（白天/深夜/工作/放假）最有這種感覺？",
+                "【代價】要獲得或面對它，需不需要花時間或金錢？",
+                "【形容】如果用一種天氣來比喻它，你覺得像晴天、雨天還是陰天？",
+                "【救場】請用一句話造句，但不能講出詞彙裡的任何一個字！"
+            ]
+        };
 
         // --- 全新精選「比手畫腳」題庫（240 題） ---
         const RAW_CHARADES_BANK = [
@@ -481,108 +573,118 @@
             "🔤 用英文描述"
         ];
 
-        // --- 全新精選「誰是臥底」題庫（250+ 組） ---
+        // --- 全新精選「誰是臥底」題庫（附帶自動分類標籤 cat） ---
         const RAW_UNDERCOVER_BANK = [
-            { civilian: "蘋果", undercover: "水梨" }, { civilian: "西瓜", undercover: "哈密瓜" }, { civilian: "草莓", undercover: "櫻桃" },
-            { civilian: "牙刷", undercover: "牙膏" }, { civilian: "鉛筆", undercover: "原子筆" }, { civilian: "橡皮擦", undercover: "立可白" },
-            { civilian: "書包", undercover: "行李箱" }, { civilian: "貓咪", undercover: "狗狗" }, { civilian: "老虎", undercover: "獅子" },
-            { civilian: "公車", undercover: "捷運" }, { civilian: "腳踏車", undercover: "機車" }, { civilian: "太陽", undercover: "月亮" },
-            { civilian: "雨傘", undercover: "雨衣" }, { civilian: "冰淇淋", undercover: "冰棒" }, { civilian: "襪子", undercover: "手套" },
-            { civilian: "枕頭", undercover: "棉被" }, { civilian: "筷子", undercover: "湯匙" }, { civilian: "杯子", undercover: "碗" },
-            { civilian: "籃球", undercover: "足球" }, { civilian: "鋼琴", undercover: "吉他" }, { civilian: "床", undercover: "沙發" },
-            { civilian: "電視", undercover: "電腦" }, { civilian: "眼鏡", undercover: "墨鏡" }, { civilian: "帽子", undercover: "安全帽" },
-            { civilian: "蛋糕", undercover: "麵包" }, { civilian: "牛奶", undercover: "豆漿" }, { civilian: "恐龍", undercover: "鱷魚" },
-            { civilian: "海豚", undercover: "鯨魚" }, { civilian: "熊貓", undercover: "無尾熊" }, { civilian: "王子", undercover: "公主" },
-            { civilian: "水餃", undercover: "鍋貼" }, { civilian: "小籠包", undercover: "湯包" }, { civilian: "滷肉飯", undercover: "雞肉飯" },
-            { civilian: "牛肉麵", undercover: "拉麵" }, { civilian: "蚵仔煎", undercover: "蚵仔麵線" }, { civilian: "臭豆腐", undercover: "麻辣鴨血" },
-            { civilian: "雞排", undercover: "鹽酥雞" }, { civilian: "燒肉", undercover: "火鍋" }, { civilian: "壽司", undercover: "生魚片" },
-            { civilian: "披薩", undercover: "蔥油餅" }, { civilian: "漢堡", undercover: "三明治" }, { civilian: "薯條", undercover: "洋芋片" },
-            { civilian: "泡麵", undercover: "科學麵" }, { civilian: "蛋餅", undercover: "蘿蔔糕" }, { civilian: "飯糰", undercover: "粽子" },
-            { civilian: "肉圓", undercover: "碗粿" }, { civilian: "刈包", undercover: "潤餅" }, { civilian: "豆花", undercover: "仙草" },
-            { civilian: "芒果冰", undercover: "雪花冰" }, { civilian: "鳳梨酥", undercover: "太陽餅" }, { civilian: "蛋塔", undercover: "泡芙" },
-            { civilian: "鬆餅", undercover: "可麗餅" }, { civilian: "麻糬", undercover: "湯圓" }, { civilian: "咖哩飯", undercover: "燴飯" },
-            { civilian: "炒飯", undercover: "炒麵" }, { civilian: "烤地瓜", undercover: "烤玉米" }, { civilian: "香腸", undercover: "熱狗" },
-            { civilian: "甜不辣", undercover: "關東煮" }, { civilian: "布丁", undercover: "奶酪" }, { civilian: "鐵板燒", undercover: "牛排" },
-            { civilian: "珍珠奶茶", undercover: "波霸奶茶" }, { civilian: "紅茶", undercover: "綠茶" }, { civilian: "咖啡", undercover: "奶茶" },
-            { civilian: "拿鐵", undercover: "卡布奇諾" }, { civilian: "可樂", undercover: "汽水" }, { civilian: "啤酒", undercover: "調酒" },
-            { civilian: "紅酒", undercover: "白酒" }, { civilian: "高粱", undercover: "威士忌" }, { civilian: "米漿", undercover: "杏仁茶" },
-            { civilian: "養樂多", undercover: "優酪乳" }, { civilian: "椰子水", undercover: "運動飲料" }, { civilian: "冬瓜茶", undercover: "青草茶" },
-            { civilian: "柳橙汁", undercover: "蘋果汁" }, { civilian: "熱可可", undercover: "熱牛奶" }, { civilian: "木瓜牛奶", undercover: "香蕉牛奶" },
-            { civilian: "礦泉水", undercover: "氣泡水" }, { civilian: "抹茶拿鐵", undercover: "黑糖鮮奶" }, { civilian: "烏龍茶", undercover: "鐵觀音" },
-            { civilian: "冰沙", undercover: "奶昔" }, { civilian: "紅豆湯", undercover: "綠豆湯" },
-            { civilian: "洗髮精", undercover: "沐浴乳" }, { civilian: "衛生紙", undercover: "濕紙巾" }, { civilian: "吹風機", undercover: "電風扇" },
-            { civilian: "冰箱", undercover: "冷氣" }, { civilian: "洗衣機", undercover: "烘衣機" }, { civilian: "微波爐", undercover: "烤箱" },
-            { civilian: "電鍋", undercover: "快煮壺" }, { civilian: "掃把", undercover: "拖把" }, { civilian: "吸塵器", undercover: "掃地機器人" },
-            { civilian: "檯燈", undercover: "手電筒" }, { civilian: "手錶", undercover: "鬧鐘" }, { civilian: "口罩", undercover: "面膜" },
-            { civilian: "拖鞋", undercover: "涼鞋" }, { civilian: "外套", undercover: "背心" }, { civilian: "皮帶", undercover: "領帶" },
-            { civilian: "耳環", undercover: "項鍊" }, { civilian: "戒指", undercover: "手環" }, { civilian: "錢包", undercover: "悠遊卡夾" },
-            { civilian: "鑰匙", undercover: "門禁卡" }, { civilian: "手機", undercover: "平板" }, { civilian: "耳機", undercover: "喇叭" },
-            { civilian: "充電器", undercover: "行動電源" }, { civilian: "遙控器", undercover: "遊戲手把" }, { civilian: "膠帶", undercover: "膠水" },
-            { civilian: "剪刀", undercover: "美工刀" }, { civilian: "衣架", undercover: "曬衣夾" }, { civilian: "牙線", undercover: "牙籤" },
-            { civilian: "指甲剪", undercover: "夾子" },
-            { civilian: "企鵝", undercover: "北極熊" }, { civilian: "長頸鹿", undercover: "斑馬" }, { civilian: "大象", undercover: "河馬" },
-            { civilian: "兔子", undercover: "倉鼠" }, { civilian: "松鼠", undercover: "老鼠" }, { civilian: "蝴蝶", undercover: "蛾" },
-            { civilian: "蚊子", undercover: "蒼蠅" }, { civilian: "蟑螂", undercover: "蜘蛛" }, { civilian: "青蛙", undercover: "蟾蜍" },
-            { civilian: "烏龜", undercover: "蝸牛" }, { civilian: "麻雀", undercover: "烏鴉" }, { civilian: "老鷹", undercover: "貓頭鷹" },
-            { civilian: "孔雀", undercover: "火雞" }, { civilian: "雞", undercover: "鴨" }, { civilian: "綿羊", undercover: "山羊" },
-            { civilian: "乳牛", undercover: "水牛" }, { civilian: "馬", undercover: "驢子" }, { civilian: "狐狸", undercover: "狼" },
-            { civilian: "猴子", undercover: "猩猩" }, { civilian: "鯊魚", undercover: "食人魚" }, { civilian: "章魚", undercover: "魷魚" },
-            { civilian: "螃蟹", undercover: "龍蝦" }, { civilian: "金魚", undercover: "錦鯉" }, { civilian: "水母", undercover: "海星" },
-            { civilian: "蛇", undercover: "蚯蚓" }, { civilian: "刺蝟", undercover: "豪豬" }, { civilian: "浣熊", undercover: "狸貓" },
-            { civilian: "柴犬", undercover: "柯基" },
-            { civilian: "學校", undercover: "補習班" }, { civilian: "醫院", undercover: "診所" }, { civilian: "圖書館", undercover: "書店" },
-            { civilian: "電影院", undercover: "KTV" }, { civilian: "夜市", undercover: "菜市場" }, { civilian: "便利商店", undercover: "超市" },
-            { civilian: "百貨公司", undercover: "Outlet" }, { civilian: "動物園", undercover: "水族館" }, { civilian: "遊樂園", undercover: "公園" },
-            { civilian: "海邊", undercover: "游泳池" }, { civilian: "露營區", undercover: "民宿" }, { civilian: "機場", undercover: "火車站" },
-            { civilian: "健身房", undercover: "瑜珈教室" }, { civilian: "咖啡廳", undercover: "早餐店" }, { civilian: "酒吧", undercover: "夜店" },
-            { civilian: "廟", undercover: "教堂" }, { civilian: "警察局", undercover: "消防局" }, { civilian: "郵局", undercover: "銀行" },
-            { civilian: "辦公室", undercover: "會議室" }, { civilian: "廁所", undercover: "浴室" }, { civilian: "廚房", undercover: "餐廳" },
-            { civilian: "頂樓", undercover: "陽台" }, { civilian: "溫泉", undercover: "三溫暖" }, { civilian: "監獄", undercover: "宿舍" },
-            { civilian: "網咖", undercover: "電子遊樂場" }, { civilian: "婚宴會館", undercover: "飯店" },
-            { civilian: "醫生", undercover: "護理師" }, { civilian: "老師", undercover: "教授" }, { civilian: "警察", undercover: "保全" },
-            { civilian: "消防員", undercover: "救生員" }, { civilian: "廚師", undercover: "麵包師傅" }, { civilian: "律師", undercover: "法官" },
-            { civilian: "會計師", undercover: "銀行行員" }, { civilian: "工程師", undercover: "設計師" }, { civilian: "歌手", undercover: "演員" },
-            { civilian: "主持人", undercover: "記者" }, { civilian: "YouTuber", undercover: "網紅" }, { civilian: "外送員", undercover: "快遞員" },
-            { civilian: "計程車司機", undercover: "公車司機" }, { civilian: "機師", undercover: "空服員" }, { civilian: "美髮師", undercover: "化妝師" },
-            { civilian: "牙醫", undercover: "獸醫" }, { civilian: "農夫", undercover: "漁夫" }, { civilian: "軍人", undercover: "替代役" },
-            { civilian: "房仲", undercover: "保險業務" }, { civilian: "健身教練", undercover: "體育老師" }, { civilian: "攝影師", undercover: "導演" },
-            { civilian: "作家", undercover: "編輯" }, { civilian: "魔術師", undercover: "小丑" }, { civilian: "總經理", undercover: "董事長" },
-            { civilian: "業務", undercover: "客服" },
-            { civilian: "7-11", undercover: "全家" }, { civilian: "悠遊卡", undercover: "一卡通" }, { civilian: "台北 101", undercover: "高雄 85 大樓" },
-            { civilian: "九份", undercover: "淡水" }, { civilian: "墾丁", undercover: "綠島" }, { civilian: "日月潭", undercover: "阿里山" },
-            { civilian: "士林夜市", undercover: "饒河夜市" }, { civilian: "高鐵", undercover: "台鐵" }, { civilian: "YouBike", undercover: "共享機車" },
-            { civilian: "統一發票", undercover: "刮刮樂" }, { civilian: "健保卡", undercover: "身分證" }, { civilian: "颱風假", undercover: "連假" },
-            { civilian: "中元普渡", undercover: "清明掃墓" }, { civilian: "中秋烤肉", undercover: "端午划龍舟" }, { civilian: "媽祖遶境", undercover: "元宵燈會" },
-            { civilian: "八點檔", undercover: "韓劇" }, { civilian: "台灣啤酒", undercover: "金牌啤酒" }, { civilian: "乖乖", undercover: "可樂果" },
-            { civilian: "夾娃娃機", undercover: "扭蛋" }, { civilian: "Uber Eats", undercover: "foodpanda" }, { civilian: "好市多", undercover: "家樂福" },
-            { civilian: "紅包", undercover: "禮金" }, { civilian: "尾牙", undercover: "春酒" }, { civilian: "學測", undercover: "會考" },
-            { civilian: "台語", undercover: "客語" }, { civilian: "麥當勞", undercover: "摩斯漢堡" }, { civilian: "誠品", undercover: "金石堂" },
-            { civilian: "垃圾車", undercover: "資源回收車" },
-            { civilian: "蜘蛛人", undercover: "蝙蝠俠" }, { civilian: "鋼鐵人", undercover: "美國隊長" }, { civilian: "白雪公主", undercover: "灰姑娘" },
-            { civilian: "睡美人", undercover: "長髮公主" }, { civilian: "孫悟空", undercover: "豬八戒" }, { civilian: "瑪利歐", undercover: "路易吉" },
-            { civilian: "米老鼠", undercover: "唐老鴨" }, { civilian: "蠟筆小新", undercover: "櫻桃小丸子" }, { civilian: "海綿寶寶", undercover: "派大星" },
-            { civilian: "柯南", undercover: "金田一" }, { civilian: "聖誕老人", undercover: "土地公" }, { civilian: "月老", undercover: "邱比特" },
-            { civilian: "牛郎", undercover: "織女" }, { civilian: "皮卡丘", undercover: "伊布" }, { civilian: "龍貓", undercover: "無臉男" },
-            { civilian: "貝多芬", undercover: "莫札特" }, { civilian: "愛因斯坦", undercover: "牛頓" }, { civilian: "孔子", undercover: "孟子" },
-            { civilian: "李白", undercover: "杜甫" }, { civilian: "達文西", undercover: "畢卡索" }, { civilian: "福爾摩斯", undercover: "華生" },
-            { civilian: "吸血鬼", undercover: "狼人" }, { civilian: "天使", undercover: "仙女" }, { civilian: "海盜", undercover: "忍者" },
-            { civilian: "國王", undercover: "皇后" }, { civilian: "鬼", undercover: "殭屍" },
-            { civilian: "榴槤", undercover: "臭襪子" }, { civilian: "放屁", undercover: "打嗝" }, { civilian: "腳臭", undercover: "口臭" },
-            { civilian: "鼻屎", undercover: "耳屎" }, { civilian: "挖鼻孔", undercover: "剔牙" }, { civilian: "禿頭", undercover: "光頭" },
-            { civilian: "雙下巴", undercover: "啤酒肚" }, { civilian: "打呼", undercover: "磨牙" }, { civilian: "便祕", undercover: "拉肚子" },
-            { civilian: "放鳥", undercover: "遲到" }, { civilian: "減肥", undercover: "健身" }, { civilian: "星期一", undercover: "月底" },
-            { civilian: "加班", undercover: "補班" }, { civilian: "媽媽", undercover: "教官" }, { civilian: "喝醉", undercover: "暈車" },
-            { civilian: "自拍", undercover: "修圖" }, { civilian: "社畜", undercover: "工具人" }, { civilian: "網美", undercover: "直播主" },
-            { civilian: "中樂透", undercover: "撿到錢" }, { civilian: "宿醉", undercover: "起床氣" }, { civilian: "素顏", undercover: "沒睡飽" },
-            { civilian: "鏡子", undercover: "玻璃" }, { civilian: "反射", undercover: "折射" }, { civilian: "夢想", undercover: "理想" },
-            { civilian: "回憶", undercover: "記憶" }, { civilian: "嫉妒", undercover: "羨慕" }, { civilian: "勇氣", undercover: "衝動" },
-            { civilian: "浪漫", undercover: "浪費" }, { civilian: "寂寞", undercover: "孤單" }, { civilian: "緣分", undercover: "命運" },
-            { civilian: "運氣", undercover: "實力" }, { civilian: "誠實", undercover: "坦白" }, { civilian: "謊言", undercover: "祕密" },
-            { civilian: "感冒", undercover: "過敏" }, { civilian: "雲", undercover: "霧" }, { civilian: "影子", undercover: "倒影" },
-            { civilian: "早餐", undercover: "早午餐" }, { civilian: "午睡", undercover: "發呆" }, { civilian: "等待", undercover: "期待" },
-            { civilian: "計畫", undercover: "目標" }, { civilian: "靈感", undercover: "直覺" }, { civilian: "懷舊", undercover: "復古" },
-            { civilian: "自由", undercover: "放假" }, { civilian: "時間", undercover: "金錢" }, { civilian: "演唱會", undercover: "音樂祭" },
-            { civilian: "打雷", undercover: "閃電" }, { civilian: "地震", undercover: "颱風" }
+            { civilian: "蘋果", undercover: "水梨", cat: "甜點水果" }, { civilian: "西瓜", undercover: "哈密瓜", cat: "甜點水果" }, { civilian: "草莓", undercover: "櫻桃", cat: "甜點水果" },
+            { civilian: "牙刷", undercover: "牙膏", cat: "生活3C" }, { civilian: "鉛筆", undercover: "原子筆", cat: "生活3C" }, { civilian: "橡皮擦", undercover: "立可白", cat: "生活3C" },
+            { civilian: "書包", undercover: "行李箱", cat: "生活3C" }, { civilian: "貓咪", undercover: "狗狗", cat: "動物世界" }, { civilian: "老虎", undercover: "獅子", cat: "動物世界" },
+            { civilian: "公車", undercover: "捷運", cat: "台灣在地" }, { civilian: "腳踏車", undercover: "機車", cat: "台灣在地" }, { civilian: "太陽", undercover: "月亮", cat: "抽象概念" },
+            { civilian: "雨傘", undercover: "雨衣", cat: "生活3C" }, { civilian: "冰淇淋", undercover: "冰棒", cat: "甜點水果" }, { civilian: "襪子", undercover: "手套", cat: "生活3C" },
+            { civilian: "枕頭", undercover: "棉被", cat: "生活3C" }, { civilian: "筷子", undercover: "湯匙", cat: "生活3C" }, { civilian: "杯子", undercover: "碗", cat: "生活3C" },
+            { civilian: "籃球", undercover: "足球", cat: "生活3C" }, { civilian: "鋼琴", undercover: "吉他", cat: "生活3C" }, { civilian: "床", undercover: "沙發", cat: "生活3C" },
+            { civilian: "電視", undercover: "電腦", cat: "生活3C" }, { civilian: "眼鏡", undercover: "墨鏡", cat: "生活3C" }, { civilian: "帽子", undercover: "安全帽", cat: "生活3C" },
+            { civilian: "蛋糕", undercover: "麵包", cat: "甜點水果" }, { civilian: "牛奶", undercover: "豆漿", cat: "手搖飲品" }, { civilian: "恐龍", undercover: "鱷魚", cat: "動物世界" },
+            { civilian: "海豚", undercover: "鯨魚", cat: "動物世界" }, { civilian: "熊貓", undercover: "無尾熊", cat: "動物世界" }, { civilian: "王子", undercover: "公主", cat: "卡通人物" },
+
+            { civilian: "水餃", undercover: "鍋貼", cat: "小吃主食" }, { civilian: "小籠包", undercover: "湯包", cat: "小吃主食" }, { civilian: "滷肉飯", undercover: "雞肉飯", cat: "小吃主食" },
+            { civilian: "牛肉麵", undercover: "拉麵", cat: "小吃主食" }, { civilian: "蚵仔煎", undercover: "蚵仔麵線", cat: "小吃主食" }, { civilian: "臭豆腐", undercover: "麻辣鴨血", cat: "小吃主食" },
+            { civilian: "雞排", undercover: "鹽酥雞", cat: "小吃主食" }, { civilian: "燒肉", undercover: "火鍋", cat: "小吃主食" }, { civilian: "壽司", undercover: "生魚片", cat: "小吃主食" },
+            { civilian: "披薩", undercover: "蔥油餅", cat: "小吃主食" }, { civilian: "漢堡", undercover: "三明治", cat: "小吃主食" }, { civilian: "薯條", undercover: "洋芋片", cat: "甜點水果" },
+            { civilian: "泡麵", undercover: "科學麵", cat: "甜點水果" }, { civilian: "蛋餅", undercover: "蘿蔔糕", cat: "小吃主食" }, { civilian: "飯糰", undercover: "粽子", cat: "小吃主食" },
+            { civilian: "肉圓", undercover: "碗粿", cat: "小吃主食" }, { civilian: "刈包", undercover: "潤餅", cat: "小吃主食" }, { civilian: "豆花", undercover: "仙草", cat: "甜點水果" },
+            { civilian: "芒果冰", undercover: "雪花冰", cat: "甜點水果" }, { civilian: "鳳梨酥", undercover: "太陽餅", cat: "甜點水果" }, { civilian: "蛋塔", undercover: "泡芙", cat: "甜點水果" },
+            { civilian: "鬆餅", undercover: "可麗餅", cat: "甜點水果" }, { civilian: "麻糬", undercover: "湯圓", cat: "甜點水果" }, { civilian: "咖哩飯", undercover: "燴飯", cat: "小吃主食" },
+            { civilian: "炒飯", undercover: "炒麵", cat: "小吃主食" }, { civilian: "烤地瓜", undercover: "烤玉米", cat: "甜點水果" }, { civilian: "香腸", undercover: "熱狗", cat: "小吃主食" },
+            { civilian: "甜不辣", undercover: "關東煮", cat: "小吃主食" }, { civilian: "布丁", undercover: "奶酪", cat: "甜點水果" }, { civilian: "鐵板燒", undercover: "牛排", cat: "小吃主食" },
+
+            { civilian: "珍珠奶茶", undercover: "波霸奶茶", cat: "手搖飲品" }, { civilian: "紅茶", undercover: "綠茶", cat: "手搖飲品" }, { civilian: "咖啡", undercover: "奶茶", cat: "手搖飲品" },
+            { civilian: "拿鐵", undercover: "卡布奇諾", cat: "手搖飲品" }, { civilian: "可樂", undercover: "汽水", cat: "手搖飲品" }, { civilian: "啤酒", undercover: "調酒", cat: "手搖飲品" },
+            { civilian: "紅酒", undercover: "白酒", cat: "手搖飲品" }, { civilian: "高粱", undercover: "威士忌", cat: "手搖飲品" }, { civilian: "米漿", undercover: "杏仁茶", cat: "手搖飲品" },
+            { civilian: "養樂多", undercover: "優酪乳", cat: "手搖飲品" }, { civilian: "椰子水", undercover: "運動飲料", cat: "手搖飲品" }, { civilian: "冬瓜茶", undercover: "青草茶", cat: "手搖飲品" },
+            { civilian: "柳橙汁", undercover: "蘋果汁", cat: "手搖飲品" }, { civilian: "熱可可", undercover: "熱牛奶", cat: "手搖飲品" }, { civilian: "木瓜牛奶", undercover: "香蕉牛奶", cat: "手搖飲品" },
+            { civilian: "礦泉水", undercover: "氣泡水", cat: "手搖飲品" }, { civilian: "抹茶拿鐵", undercover: "黑糖鮮奶", cat: "手搖飲品" }, { civilian: "烏龍茶", undercover: "鐵觀音", cat: "手搖飲品" },
+            { civilian: "冰沙", undercover: "奶昔", cat: "手搖飲品" }, { civilian: "紅豆湯", undercover: "綠豆湯", cat: "手搖飲品" },
+
+            { civilian: "洗髮精", undercover: "沐浴乳", cat: "生活3C" }, { civilian: "衛生紙", undercover: "濕紙巾", cat: "生活3C" }, { civilian: "吹風機", undercover: "電風扇", cat: "生活3C" },
+            { civilian: "冰箱", undercover: "冷氣", cat: "生活3C" }, { civilian: "洗衣機", undercover: "烘衣機", cat: "生活3C" }, { civilian: "微波爐", undercover: "烤箱", cat: "生活3C" },
+            { civilian: "電鍋", undercover: "快煮壺", cat: "生活3C" }, { civilian: "掃把", undercover: "拖把", cat: "生活3C" }, { civilian: "吸塵器", undercover: "掃地機器人", cat: "生活3C" },
+            { civilian: "檯燈", undercover: "手電筒", cat: "生活3C" }, { civilian: "手錶", undercover: "鬧鐘", cat: "生活3C" }, { civilian: "口罩", undercover: "面膜", cat: "生活3C" },
+            { civilian: "拖鞋", undercover: "涼鞋", cat: "生活3C" }, { civilian: "外套", undercover: "背心", cat: "生活3C" }, { civilian: "皮帶", undercover: "領帶", cat: "生活3C" },
+            { civilian: "耳環", undercover: "項鍊", cat: "生活3C" }, { civilian: "戒指", undercover: "手環", cat: "生活3C" }, { civilian: "錢包", undercover: "悠遊卡夾", cat: "生活3C" },
+            { civilian: "鑰匙", undercover: "門禁卡", cat: "生活3C" }, { civilian: "手機", undercover: "平板", cat: "生活3C" }, { civilian: "耳機", undercover: "喇叭", cat: "生活3C" },
+            { civilian: "充電器", undercover: "行動電源", cat: "生活3C" }, { civilian: "遙控器", undercover: "遊戲手把", cat: "生活3C" }, { civilian: "膠帶", undercover: "膠水", cat: "生活3C" },
+            { civilian: "剪刀", undercover: "美工刀", cat: "生活3C" }, { civilian: "衣架", undercover: "曬衣夾", cat: "生活3C" }, { civilian: "牙線", undercover: "牙籤", cat: "生活3C" },
+            { civilian: "指甲剪", undercover: "夾子", cat: "生活3C" },
+
+            { civilian: "企鵝", undercover: "北極熊", cat: "動物世界" }, { civilian: "長頸鹿", undercover: "斑馬", cat: "動物世界" }, { civilian: "大象", undercover: "河馬", cat: "動物世界" },
+            { civilian: "兔子", undercover: "倉鼠", cat: "動物世界" }, { civilian: "松鼠", undercover: "老鼠", cat: "動物世界" }, { civilian: "蝴蝶", undercover: "蛾", cat: "動物世界" },
+            { civilian: "蚊子", undercover: "蒼蠅", cat: "動物世界" }, { civilian: "蟑螂", undercover: "蜘蛛", cat: "動物世界" }, { civilian: "青蛙", undercover: "蟾蜍", cat: "動物世界" },
+            { civilian: "烏龜", undercover: "蝸牛", cat: "動物世界" }, { civilian: "麻雀", undercover: "烏鴉", cat: "動物世界" }, { civilian: "老鷹", undercover: "貓頭鷹", cat: "動物世界" },
+            { civilian: "孔雀", undercover: "火雞", cat: "動物世界" }, { civilian: "雞", undercover: "鴨", cat: "動物世界" }, { civilian: "綿羊", undercover: "山羊", cat: "動物世界" },
+            { civilian: "乳牛", undercover: "水牛", cat: "動物世界" }, { civilian: "馬", undercover: "驢子", cat: "動物世界" }, { civilian: "狐狸", undercover: "狼", cat: "動物世界" },
+            { civilian: "猴子", undercover: "猩猩", cat: "動物世界" }, { civilian: "鯊魚", undercover: "食人魚", cat: "動物世界" }, { civilian: "章魚", undercover: "魷魚", cat: "動物世界" },
+            { civilian: "螃蟹", undercover: "龍蝦", cat: "動物世界" }, { civilian: "金魚", undercover: "錦鯉", cat: "動物世界" }, { civilian: "水母", undercover: "海星", cat: "動物世界" },
+            { civilian: "蛇", undercover: "蚯蚓", cat: "動物世界" }, { civilian: "刺蝟", undercover: "豪豬", cat: "動物世界" }, { civilian: "浣熊", undercover: "狸貓", cat: "動物世界" },
+            { civilian: "柴犬", undercover: "柯基", cat: "動物世界" },
+
+            { civilian: "學校", undercover: "補習班", cat: "地點場所" }, { civilian: "醫院", undercover: "診所", cat: "地點場所" }, { civilian: "圖書館", undercover: "書店", cat: "地點場所" },
+            { civilian: "電影院", undercover: "KTV", cat: "地點場所" }, { civilian: "夜市", undercover: "菜市場", cat: "地點場所" }, { civilian: "便利商店", undercover: "超市", cat: "地點場所" },
+            { civilian: "百貨公司", undercover: "Outlet", cat: "地點場所" }, { civilian: "動物園", undercover: "水族館", cat: "地點場所" }, { civilian: "遊樂園", undercover: "公園", cat: "地點場所" },
+            { civilian: "海邊", undercover: "游泳池", cat: "地點場所" }, { civilian: "露營區", undercover: "民宿", cat: "地點場所" }, { civilian: "機場", undercover: "火車站", cat: "地點場所" },
+            { civilian: "健身房", undercover: "瑜珈教室", cat: "地點場所" }, { civilian: "咖啡廳", undercover: "早餐店", cat: "地點場所" }, { civilian: "酒吧", undercover: "夜店", cat: "地點場所" },
+            { civilian: "廟", undercover: "教堂", cat: "地點場所" }, { civilian: "警察局", undercover: "消防局", cat: "地點場所" }, { civilian: "郵局", undercover: "銀行", cat: "地點場所" },
+            { civilian: "辦公室", undercover: "會議室", cat: "地點場所" }, { civilian: "廁所", undercover: "浴室", cat: "地點場所" }, { civilian: "廚房", undercover: "餐廳", cat: "地點場所" },
+            { civilian: "頂樓", undercover: "陽台", cat: "地點場所" }, { civilian: "溫泉", undercover: "三溫暖", cat: "地點場所" }, { civilian: "監獄", undercover: "宿舍", cat: "地點場所" },
+            { civilian: "網咖", undercover: "電子遊樂場", cat: "地點場所" }, { civilian: "婚宴會館", undercover: "飯店", cat: "地點場所" },
+
+            { civilian: "醫生", undercover: "護理師", cat: "職業角色" }, { civilian: "老師", undercover: "教授", cat: "職業角色" }, { civilian: "警察", undercover: "保全", cat: "職業角色" },
+            { civilian: "消防員", undercover: "救生員", cat: "職業角色" }, { civilian: "廚師", undercover: "麵包師傅", cat: "職業角色" }, { civilian: "律師", undercover: "法官", cat: "職業角色" },
+            { civilian: "會計師", undercover: "銀行行員", cat: "職業角色" }, { civilian: "工程師", undercover: "設計師", cat: "職業角色" }, { civilian: "歌手", undercover: "演員", cat: "職業角色" },
+            { civilian: "主持人", undercover: "記者", cat: "職業角色" }, { civilian: "YouTuber", undercover: "網紅", cat: "職業角色" }, { civilian: "外送員", undercover: "快遞員", cat: "職業角色" },
+            { civilian: "計程車司機", undercover: "公車司機", cat: "職業角色" }, { civilian: "機師", undercover: "空服員", cat: "職業角色" }, { civilian: "美髮師", undercover: "化妝師", cat: "職業角色" },
+            { civilian: "牙醫", undercover: "獸醫", cat: "職業角色" }, { civilian: "農夫", undercover: "漁夫", cat: "職業角色" }, { civilian: "軍人", undercover: "替代役", cat: "職業角色" },
+            { civilian: "房仲", undercover: "保險業務", cat: "職業角色" }, { civilian: "健身教練", undercover: "體育老師", cat: "職業角色" }, { civilian: "攝影師", undercover: "導演", cat: "職業角色" },
+            { civilian: "作家", undercover: "編輯", cat: "職業角色" }, { civilian: "魔術師", undercover: "小丑", cat: "職業角色" }, { civilian: "總經理", undercover: "董事長", cat: "職業角色" },
+            { civilian: "業務", undercover: "客服", cat: "職業角色" },
+
+            { civilian: "7-11", undercover: "全家", cat: "台灣在地" }, { civilian: "悠遊卡", undercover: "一卡通", cat: "台灣在地" }, { civilian: "台北 101", undercover: "高雄 85 大樓", cat: "台灣在地" },
+            { civilian: "九份", undercover: "淡水", cat: "台灣在地" }, { civilian: "墾丁", undercover: "綠島", cat: "台灣在地" }, { civilian: "日月潭", undercover: "阿里山", cat: "台灣在地" },
+            { civilian: "士林夜市", undercover: "饒河夜市", cat: "台灣在地" }, { civilian: "高鐵", undercover: "台鐵", cat: "台灣在地" }, { civilian: "YouBike", undercover: "共享機車", cat: "台灣在地" },
+            { civilian: "統一發票", undercover: "刮刮樂", cat: "台灣在地" }, { civilian: "健保卡", undercover: "身分證", cat: "台灣在地" }, { civilian: "颱風假", undercover: "連假", cat: "台灣在地" },
+            { civilian: "中元普渡", undercover: "清明掃墓", cat: "台灣在地" }, { civilian: "中秋烤肉", undercover: "端午划龍舟", cat: "台灣在地" }, { civilian: "媽祖遶境", undercover: "元宵燈會", cat: "台灣在地" },
+            { civilian: "八點檔", undercover: "韓劇", cat: "台灣在地" }, { civilian: "台灣啤酒", undercover: "金牌啤酒", cat: "台灣在地" }, { civilian: "乖乖", undercover: "可樂果", cat: "台灣在地" },
+            { civilian: "夾娃娃機", undercover: "扭蛋", cat: "台灣在地" }, { civilian: "Uber Eats", undercover: "foodpanda", cat: "台灣在地" }, { civilian: "好市多", undercover: "家樂福", cat: "台灣在地" },
+            { civilian: "紅包", undercover: "禮金", cat: "台灣在地" }, { civilian: "尾牙", undercover: "春酒", cat: "台灣在地" }, { civilian: "學測", undercover: "會考", cat: "台灣在地" },
+            { civilian: "台語", undercover: "客語", cat: "台灣在地" }, { civilian: "麥當勞", undercover: "摩斯漢堡", cat: "台灣在地" }, { civilian: "誠品", undercover: "金石堂", cat: "台灣在地" },
+            { civilian: "垃圾車", undercover: "資源回收車", cat: "台灣在地" },
+
+            { civilian: "蜘蛛人", undercover: "蝙蝠俠", cat: "卡通人物" }, { civilian: "鋼鐵人", undercover: "美國隊長", cat: "卡通人物" }, { civilian: "白雪公主", undercover: "灰姑娘", cat: "卡通人物" },
+            { civilian: "睡美人", undercover: "長髮公主", cat: "卡通人物" }, { civilian: "孫悟空", undercover: "豬八戒", cat: "卡通人物" }, { civilian: "瑪利歐", undercover: "路易吉", cat: "卡通人物" },
+            { civilian: "米老鼠", undercover: "唐老鴨", cat: "卡通人物" }, { civilian: "蠟筆小新", undercover: "櫻桃小丸子", cat: "卡通人物" }, { civilian: "海綿寶寶", undercover: "派大星", cat: "卡通人物" },
+            { civilian: "柯南", undercover: "金田一", cat: "卡通人物" }, { civilian: "聖誕老人", undercover: "土地公", cat: "卡通人物" }, { civilian: "月老", undercover: "邱比特", cat: "卡通人物" },
+            { civilian: "牛郎", undercover: "織女", cat: "卡通人物" }, { civilian: "皮卡丘", undercover: "伊布", cat: "卡通人物" }, { civilian: "龍貓", undercover: "無臉男", cat: "卡通人物" },
+            { civilian: "貝多芬", undercover: "莫札特", cat: "卡通人物" }, { civilian: "愛因斯坦", undercover: "牛頓", cat: "卡通人物" }, { civilian: "孔子", undercover: "孟子", cat: "卡通人物" },
+            { civilian: "李白", undercover: "杜甫", cat: "卡通人物" }, { civilian: "達文西", undercover: "畢卡索", cat: "卡通人物" }, { civilian: "福爾摩斯", undercover: "華生", cat: "卡通人物" },
+            { civilian: "吸血鬼", undercover: "狼人", cat: "卡通人物" }, { civilian: "天使", undercover: "仙女", cat: "卡通人物" }, { civilian: "海盜", undercover: "忍者", cat: "卡通人物" },
+            { civilian: "國王", undercover: "皇后", cat: "卡通人物" }, { civilian: "鬼", undercover: "殭屍", cat: "卡通人物" },
+
+            { civilian: "榴槤", undercover: "臭襪子", cat: "職場爆笑" }, { civilian: "放屁", undercover: "打嗝", cat: "職場爆笑" }, { civilian: "腳臭", undercover: "口臭", cat: "職場爆笑" },
+            { civilian: "鼻屎", undercover: "耳屎", cat: "職場爆笑" }, { civilian: "挖鼻孔", undercover: "剔牙", cat: "職場爆笑" }, { civilian: "禿頭", undercover: "光頭", cat: "職場爆笑" },
+            { civilian: "雙下巴", undercover: "啤酒肚", cat: "職場爆笑" }, { civilian: "打呼", undercover: "磨牙", cat: "職場爆笑" }, { civilian: "便祕", undercover: "拉肚子", cat: "職場爆笑" },
+            { civilian: "放鳥", undercover: "遲到", cat: "職場爆笑" }, { civilian: "減肥", undercover: "健身", cat: "職場爆笑" }, { civilian: "星期一", undercover: "月底", cat: "職場爆笑" },
+            { civilian: "加班", undercover: "補班", cat: "職場爆笑" }, { civilian: "媽媽", undercover: "教官", cat: "職場爆笑" }, { civilian: "喝醉", undercover: "暈車", cat: "職場爆笑" },
+            { civilian: "自拍", undercover: "修圖", cat: "職場爆笑" }, { civilian: "社畜", undercover: "工具人", cat: "職場爆笑" }, { civilian: "網美", undercover: "直播主", cat: "職場爆笑" },
+            { civilian: "中樂透", undercover: "撿到錢", cat: "職場爆笑" }, { civilian: "宿醉", undercover: "起床氣", cat: "職場爆笑" }, { civilian: "素顏", undercover: "沒睡飽", cat: "職場爆笑" },
+
+            { civilian: "鏡子", undercover: "玻璃", cat: "抽象概念" }, { civilian: "反射", undercover: "折射", cat: "抽象概念" }, { civilian: "夢想", undercover: "理想", cat: "抽象概念" },
+            { civilian: "回憶", undercover: "記憶", cat: "抽象概念" }, { civilian: "嫉妒", undercover: "羨慕", cat: "抽象概念" }, { civilian: "勇氣", undercover: "衝動", cat: "抽象概念" },
+            { civilian: "浪漫", undercover: "浪費", cat: "抽象概念" }, { civilian: "寂寞", undercover: "孤單", cat: "抽象概念" }, { civilian: "緣分", undercover: "命運", cat: "抽象概念" },
+            { civilian: "運氣", undercover: "實力", cat: "抽象概念" }, { civilian: "誠實", undercover: "坦白", cat: "抽象概念" }, { civilian: "謊言", undercover: "祕密", cat: "抽象概念" },
+            { civilian: "感冒", undercover: "過敏", cat: "抽象概念" }, { civilian: "雲", undercover: "霧", cat: "抽象概念" }, { civilian: "影子", undercover: "倒影", cat: "抽象概念" },
+            { civilian: "早餐", undercover: "早午餐", cat: "抽象概念" }, { civilian: "午睡", undercover: "發呆", cat: "抽象概念" }, { civilian: "等待", undercover: "期待", cat: "抽象概念" },
+            { civilian: "計畫", undercover: "目標", cat: "抽象概念" }, { civilian: "靈感", undercover: "直覺", cat: "抽象概念" }, { civilian: "懷舊", undercover: "復古", cat: "抽象概念" },
+            { civilian: "自由", undercover: "放假", cat: "抽象概念" }, { civilian: "時間", undercover: "金錢", cat: "抽象概念" }, { civilian: "演唱會", undercover: "音樂祭", cat: "抽象概念" },
+            { civilian: "打雷", undercover: "閃電", cat: "抽象概念" }, { civilian: "地震", undercover: "颱風", cat: "抽象概念" }
         ];
 
         let gameState = {};
@@ -809,7 +911,7 @@
             }
         }
 
-        // --- 老闆雙籤筒抽籤邏輯（一年以上籤筒自動包含主持人 host） ---
+        // --- 老闆雙籤筒抽籤邏輯 ---
         function switchDrawCategory(cat) {
             currentDrawCat = cat;
             document.querySelectorAll('.draw-tab-btn').forEach(btn => {
@@ -998,8 +1100,21 @@
             used.push(originalIndex);
             db.ref('partyState/usedUC').set(used);
 
+            // 每次開新局自動隨機選一個起始提問索引
+            const catPrompts = UC_HOST_PROMPTS[chosenPair.cat] || UC_HOST_PROMPTS["抽象概念"];
+            currentPromptIndex = Math.floor(Math.random() * catPrompts.length);
+
             const ucIndex = Math.floor(Math.random() * current.players.length);
             db.ref('partyState/undercover').update({ started: true, pair: chosenPair, undercoverPlayer: current.players[ucIndex] });
+        }
+
+        function nextUCPrompt() {
+            const ucState = gameState.undercover;
+            if (!ucState || !ucState.pair) return;
+            const cat = ucState.pair.cat || "抽象概念";
+            const prompts = UC_HOST_PROMPTS[cat] || UC_HOST_PROMPTS["抽象概念"];
+            currentPromptIndex = (currentPromptIndex + 1) % prompts.length;
+            renderUCDisplay();
         }
 
         function renderUCDisplay() {
@@ -1021,17 +1136,36 @@
             }
 
             if (isHost) {
+                const cat = ucState.pair.cat || "抽象概念";
+                const prompts = UC_HOST_PROMPTS[cat] || UC_HOST_PROMPTS["抽象概念"];
+                const activePrompt = prompts[currentPromptIndex % prompts.length];
+
                 card.innerHTML = `
-                    <p class="text-xs text-crimson font-bold mb-1">👑 主持人控場視角</p>
-                    <p class="text-sm text-gray-800">平民詞彙：<strong>${ucState.pair.civilian}</strong></p>
-                    <p class="text-sm text-crimson font-bold mt-1">卧底是：<strong>${ucState.undercoverPlayer}</strong>（詞彙：${ucState.pair.undercover}）</p>
+                    <div class="w-full space-y-3">
+                        <div>
+                            <p class="text-xs text-crimson font-bold mb-1">👑 主持人控場視角（題型：${cat}）</p>
+                            <p class="text-sm text-gray-800">平民詞彙：<strong>${ucState.pair.civilian}</strong></p>
+                            <p class="text-sm text-crimson font-bold mt-1">臥底是：<strong>${ucState.undercoverPlayer}</strong>（詞彙：${ucState.pair.undercover}）</p>
+                        </div>
+
+                        <!-- 主持人專屬提問提示卡（僅主持人可見） -->
+                        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-left space-y-2 shadow-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-black text-amber-900">💡 主持人引導提問參考（僅妳看得到）：</span>
+                                <button onclick="nextUCPrompt()" class="bg-amber-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg hover:bg-amber-700 transition shadow-sm">🔄 換一組問法</button>
+                            </div>
+                            <p class="text-sm font-bold text-gray-800 leading-relaxed bg-white p-2.5 rounded-xl border border-amber-200">
+                                「${activePrompt}」
+                            </p>
+                        </div>
+                    </div>
                 `;
             } else if (ucState.players.includes(myIdentity)) {
                 const myWord = (myIdentity === ucState.undercoverPlayer) ? ucState.pair.undercover : ucState.pair.civilian;
                 card.innerHTML = `
                     <p class="text-xs text-gray-500 font-bold">您的專屬詞彙（請妥善保密）：</p>
                     <p class="text-3xl font-black text-crimson my-2 tracking-wide">${myWord}</p>
-                    <p class="text-xs text-gray-400">請準備輪流進行描述！</p>
+                    <p class="text-xs text-gray-400">請準備回答主持人提問或輪流描述！</p>
                 `;
             } else {
                 card.innerHTML = `

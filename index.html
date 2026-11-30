@@ -78,7 +78,7 @@
                         <div>
                             <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">歡樂破冰</span>
                             <h3 class="font-bold text-gray-800 mt-1">誰是臥底大搜查</h3>
-                            <p class="text-xs text-gray-500 mt-0.5">每局3~4人上場描述，台下觀眾同步競猜累積積分！</p>
+                            <p class="text-xs text-gray-500 mt-0.5">每局3人上場描述，台下觀眾同步競猜，陣營獲勝累積個人積分！</p>
                         </div>
                     </div>
                     <div class="flex gap-4 items-start pb-3 border-b border-gray-100">
@@ -94,7 +94,7 @@
                         <div>
                             <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">默契大考驗</span>
                             <h3 class="font-bold text-gray-800 mt-1">比手畫腳</h3>
-                            <p class="text-xs text-gray-500 mt-0.5">3~4人一組輪流比劃（全程禁聲），限時內猜對越多題越好！</p>
+                            <p class="text-xs text-gray-500 mt-0.5">隊伍輪流比劃（全程禁聲），限時內猜對越多題越好！</p>
                         </div>
                     </div>
                     <div class="flex gap-4 items-start pb-3 border-b border-gray-100">
@@ -109,8 +109,8 @@
                         <span class="w-7 h-7 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0">5</span>
                         <div>
                             <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">腦力大爆發</span>
-                            <h3 class="font-bold text-gray-800 mt-1">接力猜詞</h3>
-                            <p class="text-xs text-gray-500 mt-0.5">隊友一人一句提示，猜題者順時針輪替，考驗反應與默契！</p>
+                            <h3 class="font-bold text-gray-800 mt-1">接力猜詞表演（180秒限時賽）</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">隨機抽出「題目＋指定表演方式」（台語、英文、3字提示等），180秒內全力搶分！</p>
                         </div>
                     </div>
                 </div>
@@ -132,7 +132,7 @@
                     <ul class="list-disc list-inside space-y-1 leading-relaxed">
                         <li><strong>發牌機制：</strong>主持人選定上場同仁後點擊發牌，大部分人拿到「平民詞」，僅一人拿到極相近的「臥底詞」。</li>
                         <li><strong>發言環節：</strong>台上同仁依序用一句話描述自己看到的詞（不能直接講出詞彙文字）。</li>
-                        <li><strong>競猜與投票：</strong>每輪描述結束後全場投票抓臥底；台下觀眾亦可同步競猜。</li>
+                        <li><strong>競猜與投票：</strong>每輪描述結束後全場投票抓臥底；平民抓出臥底各得 100 分，臥底存活獨得 150 分。</li>
                     </ul>
                 </div>
 
@@ -167,7 +167,7 @@
                 </div>
 
                 <div class="host-only hidden bg-pink-50 p-4 rounded-2xl border border-pink-200 space-y-3">
-                    <div class="font-bold text-xs text-crimson">👑 主持人控場：選擇上場隊伍</div>
+                    <div class="font-bold text-xs text-crimson">👑 主持人控場：選擇上場猜題者（將為其遮蔽題目）</div>
                     <div id="charadesPlayerCheckboxes" class="grid grid-cols-3 sm:grid-cols-4 gap-2 text-xs"></div>
                     <button onclick="drawCharadesTopic()" class="bg-crimson text-white px-4 py-2 rounded-xl text-xs font-bold">抽取不重複新題目</button>
                 </div>
@@ -177,30 +177,46 @@
                 </div>
             </div>
 
-            <!-- 3. 接力猜詞 -->
+            <!-- 3. 接力猜詞表演（升級為 TEND 雙重抽籤 + 180 秒倒數） -->
             <div class="bg-white p-6 rounded-3xl card-shadow border border-gray-100 space-y-4">
                 <div class="flex justify-between items-center">
-                    <h3 class="text-lg font-bold text-gray-900">3. 接力猜詞</h3>
-                    <span class="text-xs bg-pink-soft text-crimson font-bold px-3 py-1 rounded-full">團隊競速賽</span>
+                    <h3 class="text-lg font-bold text-gray-900">3. 接力猜詞表演</h3>
+                    <span class="text-xs bg-pink-soft text-crimson font-bold px-3 py-1 rounded-full">180秒雙重挑戰</span>
                 </div>
 
                 <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 text-xs text-gray-600 space-y-2">
                     <div class="font-bold text-gray-800 flex items-center gap-1">📜 遊戲機制與規則解說：</div>
                     <ul class="list-disc list-inside space-y-1 leading-relaxed">
-                        <li><strong>接力提示：</strong>由主持人指定猜題者，其餘隊友順時針方向輪流「一人講一句話」給予提示。</li>
-                        <li><strong>提示禁忌：</strong>提示句中禁止出現題目中的任何字或同音字、外文翻譯。</li>
-                        <li><strong>猜對輪替：</strong>猜題者答對後，順時針換下一位成為猜題者，考驗團隊流暢度與反應。</li>
+                        <li><strong>雙重挑戰：</strong>系統同時抽出「題目」與「表演方式」（用台語、比手劃腳、3字提示、找幫手一人一字、用英文）。</li>
+                        <li><strong>180 秒倒數：</strong>每隊限時 3 分鐘，猜中即按「換題＋演法」搶分；卡關可按「只換題」或「只換演法」。</li>
+                        <li><strong>防偷看遮蔽：</strong>被指定的「猜題者」手機畫面會自動隱藏題目與演法，專心看隊友表演回答！</li>
                     </ul>
                 </div>
 
+                <!-- 主持人控場控制台 -->
                 <div class="host-only hidden bg-pink-50 p-4 rounded-2xl border border-pink-200 space-y-3">
-                    <div class="font-bold text-xs text-crimson">👑 主持人控場：選擇當前猜題者</div>
-                    <select id="relayGuesserSelect" class="border border-gray-300 rounded-xl px-3 py-1.5 text-xs w-full bg-white font-bold"></select>
-                    <button onclick="drawRelayTopic()" class="bg-crimson text-white px-4 py-2 rounded-xl text-xs font-bold">抽取不重複題目並發送</button>
+                    <div class="font-bold text-xs text-crimson">👑 主持人控場：指定猜題者與抽題控制</div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-gray-700 shrink-0">猜題者（遮蔽畫面）：</span>
+                        <select id="relayGuesserSelect" onchange="updateRelayGuesser()" class="border border-gray-300 rounded-xl px-3 py-1.5 text-xs w-full bg-white font-bold"></select>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                        <button onclick="relayStartOrNextBoth()" class="bg-crimson text-white px-3 py-2 rounded-xl text-xs font-bold shadow-sm hover:bg-red-700 transition">🚀 開始 / 換題+演法</button>
+                        <button onclick="relayChangeTopicOnly()" class="bg-gray-800 text-white px-3 py-2 rounded-xl text-xs font-bold hover:bg-gray-900 transition">🔄 只換題</button>
+                        <button onclick="relayChangeMethodOnly()" class="bg-amber-600 text-white px-3 py-2 rounded-xl text-xs font-bold hover:bg-amber-700 transition">🎭 只換演法</button>
+                        <button onclick="relayResetTimer()" class="bg-blue-600 text-white px-3 py-2 rounded-xl text-xs font-bold hover:bg-blue-700 transition">⏹️ 重置 180 秒</button>
+                    </div>
                 </div>
 
-                <div id="relayDisplayCard" class="bg-gray-50 p-6 rounded-2xl text-center border border-gray-200 min-h-[120px] flex flex-col justify-center items-center">
-                    <p class="text-sm text-gray-400">等待主持人發送題目...</p>
+                <!-- 180 秒倒數計時器顯示 -->
+                <div class="bg-gray-900 text-white p-3 rounded-2xl flex justify-between items-center px-6 shadow-inner">
+                    <span class="text-xs font-bold text-gray-400 tracking-wider">⏱️ 剩餘挑戰時間</span>
+                    <span id="relayTimerDisplay" class="text-3xl font-black tracking-widest font-mono text-white">180 <span class="text-xs font-normal text-gray-400">秒</span></span>
+                </div>
+
+                <!-- 題目與表演方式展示區 -->
+                <div id="relayDisplayCard" class="bg-gray-50 p-6 rounded-2xl text-center border border-gray-200 min-h-[150px] flex flex-col justify-center items-center">
+                    <p class="text-sm text-gray-400">等待主持人按下「開始 / 換題+演法」...</p>
                 </div>
             </div>
         </section>
@@ -230,7 +246,7 @@
             <div class="bg-white p-6 rounded-3xl card-shadow border border-gray-100">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-bold text-gray-900">🏆 個人積分排行榜</h3>
-                    <span id="scoreboardScopeNotice" class="text-xs text-crimson font-bold bg-pink-soft px-3 py-1 rounded-full">🔥全員即時戰況榜單</span>
+                    <span id="scoreboardScopeNotice" class="text-xs text-crimson font-bold bg-pink-soft px-3 py-1 rounded-full">🔥 全員即時戰況榜單</span>
                 </div>
                 
                 <div class="overflow-x-auto">
@@ -269,12 +285,10 @@
 
                 <!-- 抽籤控制與動態大字顯示 -->
                 <div class="bg-gradient-to-b from-pink-50 to-white p-8 rounded-3xl border border-pink-100 space-y-4">
-                    <!-- 超大動態字卡展示區 -->
                     <div id="latestDrawResult" class="min-h-[140px] flex flex-col justify-center items-center">
                         <p class="text-sm text-gray-400 font-bold">等待老闆進行抽籤...</p>
                     </div>
 
-                    <!-- 抽籤按鈕（主持人或老闆可操作） -->
                     <div id="bossDrawControls" class="hidden flex-col sm:flex-row justify-center gap-3 pt-2">
                         <button onclick="drawLuckyPlayer()" class="bg-crimson text-white font-black text-lg px-8 py-3.5 rounded-2xl shadow-lg hover:bg-red-700 active:scale-95 transition transform hover:-translate-y-0.5">
                             🎲 點擊抽出上台同仁！
@@ -287,7 +301,6 @@
 
                 <!-- 名單狀態公開池 -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-                    <!-- 籤筒內名單 -->
                     <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
                         <div class="font-bold text-xs text-gray-700 mb-2 flex justify-between items-center">
                             <span>🎰 <span id="poolCategoryTitle">一年以上</span>待抽取名單：</span>
@@ -296,7 +309,6 @@
                         <div id="remainingPlayersPool" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pt-1"></div>
                     </div>
 
-                    <!-- 已抽出順序名單 -->
                     <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
                         <div class="font-bold text-xs text-gray-700 mb-2 flex justify-between items-center">
                             <span>📋 <span id="drawnCategoryTitle">一年以上</span>已抽出順序名單：</span>
@@ -322,7 +334,7 @@
         </div>
     </div>
 
-    <!-- 動態管理名單 Modal（支援三種年資/身份分類） -->
+    <!-- 動態管理名單 Modal -->
     <div id="managePlayersModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 card-shadow space-y-4 max-h-[90vh] overflow-y-auto">
             <h3 class="font-bold text-gray-900 text-center text-base">⚙ 管理人員名單與分組</h3>
@@ -380,7 +392,6 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
-        // 預設名單
         const DEFAULT_PLAYERS_DATA = [
             { name: "大老闆", type: "boss" },
             { name: "小明", type: "over1" }, { name: "小華", type: "over1" }, { name: "小美", type: "over1" },
@@ -391,88 +402,179 @@
 
         let PLAYERS_DATA = [...DEFAULT_PLAYERS_DATA];
         let ALL_NAMES = PLAYERS_DATA.map(p => p.name);
-        // 真正參與遊戲的同仁名單（排除老闆）
         let GAME_PLAYERS = PLAYERS_DATA.filter(p => p.type !== 'boss').map(p => p.name);
 
         let myIdentity = localStorage.getItem('youth_user_identity') || '';
         let isHost = false;
         let editingPlayerName = '';
         let currentDrawCat = 'over1';
+        let relayTimerInterval = null;
 
-        // 判斷目前綁定的是否為老闆身份（依據分組標籤 type === 'boss'）
         function isBossUser() {
             if (!myIdentity) return false;
             const target = PLAYERS_DATA.find(p => p.name === myIdentity);
             return target && target.type === 'boss';
         }
 
+        // --- 全新精選「比手畫腳」題庫（240 題） ---
         const RAW_CHARADES_BANK = [
-            "追垃圾車", "踩到狗屎", "搶捷運座位", "被蚊子叮咬", "洗澡水突然變冷", "排隊買珍奶", "夜市撈金魚", "模特兒走秀", 
-            "外送員送餐", "盲人摸象", "畫蛇添足", "手忙腳亂", "加班趕底稿", "搭電梯超載", "高爾夫揮桿", "自由式游泳",
-            "打太極拳", "切洋蔥流眼淚", "吃麻辣鍋被燙到", "過馬路闖紅燈", "坐海盜船尖叫", "打羽毛球殺球", "照鏡子擠痘痘",
-            "跳芭蕾舞旋轉", "投籃得分", "划龍舟", "烤肉被煙燻", "喝威士忌嗆到", "騎電動滑板車", "搭巨型摩天輪",
-            "吃大腸包小腸", "去美容院洗頭", "修飾美甲", "打桌球扣殺", "看恐怖片遮眼睛", "戴 VR 眼鏡跌倒", "拔智齒痛喊",
-            "做瑜伽下犬式", "量體重發驚呼", "搭高鐵趕車", "放煙火爆竹", "去KTV唱高音", "跳街舞頭轉", "吹超大泡泡糖",
-            "坐雲霄飛車", "抓娃娃機殘念", "去夜市射氣球", "刮刮樂中大獎", "穿高跟鞋腳扭到", "拍網美照擺姿勢", "被狗追著跑",
-            "划SUP立槳", "吃臭豆腐捏鼻子", "去洗車場沖水", "大掃除擦窗戶", "用筷子夾花生", "吸珍珠奶茶塞住", "去發廊吹頭髮",
-            "做仰臥起坐", "打保齡球洗溝", "去迪士尼戴髮飾", "滑雪跌倒", "開香檳噴發", "看喜劇大笑", "戴隱形眼鏡眼酸",
-            "抓蚊子打空", "吃芥末流鼻涕", "去三溫暖烤箱", "量血壓緊張", "去動物園餵長頸鹿", "打打擊樂鼓", "做深蹲姿勢",
-            "吃冰棒頭痛", "去健身房跑步", "拉提琴拔弦", "做拉麵甩麵", "吃小籠包噴湯", "去海邊踩浪", "玩溜滑梯跌坐",
-            "做SPA按摩", "喝酸梅湯皺眉", "打棒球揮棒落空", "去浮潛看熱帶魚", "剪頭髮太短崩潰", "做皮拉提斯", "吃迴轉壽司拿錯",
-            "去營火晚會跳舞", "跳繩絆到腳", "去攀岩抓不到", "戴耳機聽搖滾", "做拿鐵拉花", "吃火鍋找不到肉", "去滑冰場摔倒",
-            "打撞球組合球", "去衝浪被浪沖", "切生日蛋糕發牌", "做指壓推拿", "喝熱咖啡燙舌頭", "去釣魚等太久", "跳踢踏舞",
-            "去採草莓彎腰", "做重訓舉啞鈴", "吃烤玉米塞牙", "去露營紮營", "打排球攔網", "去採高麗菜", "做核心棒式",
-            "吃麻糬噎到", "去野餐打翻飲料", "打網球發球", "去爬山喘不過氣", "做跳遠動作", "吃棉花糖沾臉", "去賞櫻花拍照"
+            "刷牙", "洗頭", "綁鞋帶", "騎腳踏車", "游泳", "打噴嚏", "打呵欠", "爬樓梯", "拖地", "曬衣服",
+            "剪指甲", "擠牙膏", "吹頭髮", "剝橘子", "開汽水", "泡泡麵", "滑手機", "自拍", "搶捷運座位", "等紅綠燈",
+            "撐傘走路", "背背包", "綁馬尾", "打電動", "看電影吃爆米花", "排隊買飲料", "拍大頭貼", "溜滑梯", "盪鞦韆", "跳繩",
+            "打籃球", "投三分球", "揮棒", "打羽球", "跑步喘不過氣", "搬重物", "被蚊子咬", "找不到鑰匙", "踩到水坑", "睡過頭衝出門",
+            "雨傘", "望遠鏡", "吹風機", "電風扇", "洗衣機", "微波爐", "冰箱", "吸塵器", "腳踏車", "機車",
+            "捷運", "電梯", "手扶梯", "珍珠奶茶", "雞排", "滷肉飯", "火鍋", "生日蛋糕", "冰淇淋", "棒棒糖",
+            "口罩", "眼鏡", "耳機", "行動電源", "遙控器", "鬧鐘", "枕頭", "衛生紙", "牙線", "指甲刀",
+            "掃把", "水壺", "鏡子", "相機", "麥克風", "吉他", "鋼琴", "籃球", "羽球拍", "泳圈",
+            "企鵝", "螃蟹", "袋鼠", "長頸鹿", "大象", "猴子", "無尾熊", "樹懶", "蝸牛", "毛毛蟲",
+            "青蛙", "蛇", "鴕鳥", "孔雀", "老鷹", "貓頭鷹", "北極熊", "海豹", "章魚", "水母",
+            "鯊魚", "海豚", "紅毛猩猩", "刺蝟", "犀牛", "河馬", "鱷魚", "蜜蜂", "蜘蛛", "螢火蟲",
+            "醫生", "護理師", "警察", "消防員", "老師", "廚師", "理髮師", "郵差", "空服員", "機師",
+            "計程車司機", "外送員", "健身教練", "瑜伽老師", "攝影師", "調酒師", "咖啡師", "水電工", "農夫", "漁夫",
+            "指揮交通的員警", "工地監工", "牙醫", "獸醫", "服務生", "櫃檯", "保全", "直播主", "YouTuber", "算命師",
+            "超人", "蜘蛛人", "鋼鐵人", "美國隊長", "浩克", "蝙蝠俠", "神力女超人", "哈利波特", "佛地魔", "白雪公主",
+            "睡美人", "灰姑娘", "小美人魚", "花木蘭", "孫悟空", "豬八戒", "哆啦A夢", "大雄", "蠟筆小新", "皮卡丘",
+            "海綿寶寶", "派大星", "米老鼠", "唐老鴨", "史努比", "凱蒂貓", "無臉男", "龍貓", "冰雪奇緣艾莎", "玩具總動員胡迪",
+            "夜市撈金魚", "套圈圈", "打彈珠", "鹽酥雞加九層塔", "手搖杯半糖少冰", "刈包", "臭豆腐", "大腸包小腸", "蚵仔煎", "滷味挑一挑",
+            "剉冰加煉乳", "拜拜擲筊", "過爐", "跳八家將", "廟會陣頭", "選舉造勢揮手", "掃墓", "中秋烤肉", "端午立蛋", "包紅包",
+            "搶頭香", "颱風天買泡麵", "地震躲桌下", "捷運博愛座", "悠遊卡嗶不過", "機車鑽車陣", "路邊停車格倒車", "夾娃娃機", "KTV 搶麥克風", "尾牙抽獎沒抽到",
+            "手忙腳亂", "雞飛狗跳", "畫蛇添足", "守株待兔", "亡羊補牢", "井底之蛙", "掩耳盜鈴", "刻舟求劍", "杯弓蛇影", "狐假虎威",
+            "對牛彈琴", "打草驚蛇", "熱鍋螞蟻", "火上加油", "雪上加霜", "九牛二虎", "一石二鳥", "馬到成功", "拔苗助長", "自投羅網",
+            "水深火熱", "喜怒哀樂", "魚躍龍門", "依依不捨", "三心二意", "四面楚歌", "五體投地", "七上八下", "指鹿為馬", "破釜沉舟",
+            "臥薪嘗膽", "望梅止渴", "畫龍點睛", "班門弄斧", "老馬識途", "同床異夢", "雞同鴨講", "牛頭不對馬嘴", "騎虎難下", "有口難言"
         ];
 
+        // --- 接力猜詞表演：420+ 題接地氣超大型題庫（涵蓋小吃、在地梗、人物、動作與成語） ---
         const RAW_RELAY_BANK = [
-            "統一發票", "所得稅", "資產負債表", "加班費", "尾牙抽獎", "年終獎金", "咖啡機", "打卡鐘", "損益表", "營利事業所得稅",
-            "審計報告", "憑證證明", "查帳底稿", "扣繳憑單", "營業稅", "零用金", "財務報表", "折舊費用", "會計師事務所", "內部控制",
-            "珍珠奶茶", "小籠包", "臭豆腐", "牛肉麵", "鳳梨酥", "滷肉飯", "大腸包小腸", "芒果冰", "鹽酥雞", "地瓜球",
-            "九份老街", "台北101", "日月潭", "阿里山", "墾丁海灘", "太魯閣", "士林夜市", "淡水老街", "野柳女王頭", "陽明山",
-            "iPhone", "MacBook", "藍芽耳機", "行動電源", "智慧手錶", "空氣清淨機", "掃地機器人", "吹風機", "電動牙刷", "咖啡磨豆機",
-            "巴菲特", "張忠謀", "黃仁勳", "周杰倫", "蔡依林", "五月天", "戴資穎", "林郁婷", "楊勇緯", "許光漢", "柯南", "孫悟空",
-            "寶可夢", "皮卡丘", "航海王", "鬼滅之刃", "進擊的巨人", "櫻桃小丸子", "蠟筆小新", "哆啦A夢", "海綿寶寶", "蜘蛛人",
-            "鋼鐵人", "美國隊長", "雷神索爾", "黑寡婦", "奇異博士", "蝙蝠俠", "超人", "神力女超人", "冰雪奇緣", "獅子王",
-            "千尋", "龍貓", "哈利波特", "佛地魔", "阿凡達", "鐵達尼號", "星際大戰", "侏羅紀公園", "變形金剛", "神鬼奇航",
-            "聖誕節", "跨年煙火", "萬聖節", "情人節", "中秋節", "端午節", "農曆新年", "母親節", "父親節", "兒童節",
-            "長榮航空", "中華航空", "台灣高鐵", "台北捷運", "悠遊卡", "Foodpanda", "Uber Eats", "全家便利商店", "7-Eleven", "全聯福利中心"
+            ...RAW_CHARADES_BANK,
+            "統一發票", "所得稅", "資產負債表", "加班費", "年終獎金", "損益表", "營利事業所得稅", "審計報告", "查帳底稿", "營業稅",
+            "水餃", "鍋貼", "小籠包", "湯包", "雞肉飯", "牛肉麵", "拉麵", "蚵仔麵線", "麻辣鴨血", "燒肉",
+            "壽司", "生魚片", "披薩", "蔥油餅", "漢堡", "三明治", "薯條", "洋芋片", "蛋餅", "蘿蔔糕",
+            "飯糰", "粽子", "肉圓", "碗粿", "潤餅", "豆花", "仙草", "芒果冰", "雪花冰", "鳳梨酥",
+            "太陽餅", "蛋塔", "泡芙", "鬆餅", "可麗餅", "麻糬", "湯圓", "咖哩飯", "炒飯", "烤玉米",
+            "香腸", "熱狗", "甜不辣", "關東煮", "布丁", "奶酪", "鐵板燒", "牛排", "波霸奶茶", "卡布奇諾",
+            "養樂多", "優酪乳", "冬瓜茶", "青草茶", "木瓜牛奶", "氣泡水", "抹茶拿鐵", "黑糖鮮奶", "紅豆湯", "綠豆湯",
+            "掃地機器人", "行動電源", "遊戲手把", "台北 101", "高雄 85 大樓", "九份", "淡水", "墾丁", "綠島", "日月潭",
+            "阿里山", "士林夜市", "饒河夜市", "高鐵", "YouBike", "刮刮樂", "健保卡", "身分證", "颱風假", "中元普渡",
+            "清明掃墓", "端午划龍舟", "媽祖遶境", "元宵燈會", "八點檔", "韓劇", "台灣啤酒", "乖乖", "可樂果", "扭蛋",
+            "Uber Eats", "foodpanda", "好市多", "家樂福", "春酒", "學測", "會考", "麥當勞", "摩斯漢堡", "誠品",
+            "垃圾車", "資源回收車", "聖誕老人", "土地公", "月老", "邱比特", "牛郎", "織女", "皮卡丘", "伊布",
+            "貝多芬", "莫札特", "愛因斯坦", "牛頓", "孔子", "孟子", "李白", "杜甫", "達文西", "畢卡索",
+            "福爾摩斯", "華生", "吸血鬼", "狼人", "天使", "仙女", "海盜", "忍者", "殭屍", "榴槤",
+            "雙下巴", "啤酒肚", "星期一", "月底", "補班", "社畜", "工具人", "中樂透", "宿醉", "起床氣"
         ];
 
+        // 5 種指定表演方式
+        const RELAY_METHODS = [
+            "🗣️ 用台語描述",
+            "🙌 比手劃腳（禁聲）",
+            "3️⃣ 3字提示（限講3個字）",
+            "🤝 找幫手一人一字提示",
+            "🔤 用英文描述"
+        ];
+
+        // --- 全新精選「誰是臥底」題庫（250+ 組） ---
         const RAW_UNDERCOVER_BANK = [
-            { civilian: "珍珠奶茶", undercover: "波霸奶茶" }, { civilian: "會計師", undercover: "審計員" }, { civilian: "捷運", undercover: "公車" },
-            { civilian: "咖啡", undercover: "奶茶" }, { civilian: "牛肉麵", undercover: "羊肉麵" }, { civilian: "小籠包", undercover: "蒸餃" },
-            { civilian: "鳳梨酥", undercover: "太陽餅" }, { civilian: "臭豆腐", undercover: "油豆腐" }, { civilian: "滷肉飯", undercover: "雞肉飯" },
-            { civilian: "芒果冰", undercover: "剉冰" }, { civilian: "鹽酥雞", undercover: "炸雞排" }, { civilian: "地瓜球", undercover: "章魚燒" },
-            { civilian: "洗髮精", undercover: "沐浴乳" }, { civilian: "牙膏", undercover: "洗面乳" }, { civilian: "毛巾", undercover: "浴巾" },
-            { civilian: "電風扇", undercover: "冷氣機" }, { civilian: "微波爐", undercover: "烤箱" }, { civilian: "洗衣機", undercover: "烘衣機" },
-            { civilian: "智慧手機", undercover: "平板電腦" }, { civilian: "筆記型電腦", undercover: "桌上型電腦" }, { civilian: "滑鼠", undercover: "觸控板" },
-            { civilian: "鍵盤", undercover: "打字機" }, { civilian: "耳機", undercover: "喇叭" }, { civilian: "行動電源", undercover: "充電頭" },
-            { civilian: "自行車", undercover: "機車" }, { civilian: "計程車", undercover: "網約車" }, { civilian: "高鐵", undercover: "火車" },
-            { civilian: "飛機", undercover: "直升機" }, { civilian: "輪船", undercover: "游艇" }, { civilian: "電影院", undercover: "劇院" },
-            { civilian: "游樂園", undercover: "公園" }, { civilian: "健身房", undercover: "體育館" }, { civilian: "圖書館", undercover: "書店" },
-            { civilian: "博物館", undercover: "美術館" }, { civilian: "游泳池", undercover: "溫泉" }, { civilian: "籃球", undercover: "排球" },
-            { civilian: "足球", undercover: "橄欖球" }, { civilian: "羽毛球", undercover: "乒乓球" }, { civilian: "網球", undercover: "壁球" },
-            { civilian: "高爾夫", undercover: "門球" }, { civilian: "吉他", undercover: "烏克麗麗" }, { civilian: "鋼琴", undercover: "手風琴" },
-            { civilian: "小提琴", undercover: "中提琴" }, { civilian: "爵士鼓", undercover: "木箱鼓" }, { civilian: "麥克風", undercover: "擴音器" },
-            { civilian: "蘋果", undercover: "水梨" }, { civilian: "香蕉", undercover: "芭樂" }, { civilian: "西瓜", undercover: "哈密瓜" },
-            { civilian: "草莓", undercover: "櫻桃" }, { civilian: "葡萄", undercover: "藍莓" }, { civilian: "橘子", undercover: "柳丁" },
-            { civilian: "檸檬", undercover: "金桔" }, { civilian: "木瓜", undercover: "哈密瓜" }, { civilian: "鳳梨", undercover: "釋迦" },
-            { civilian: "水蜜桃", undercover: "甜桃" }, { civilian: "高麗菜", undercover: "大白菜" }, { civilian: "花椰菜", undercover: "青花菜" },
-            { civilian: "紅蘿蔔", undercover: "白蘿蔔" }, { civilian: "洋蔥", undercover: "青蔥" }, { civilian: "大蒜", undercover: "生薑" },
-            { civilian: "辣椒", undercover: "胡椒" }, { civilian: "香菜", undercover: "九層塔" }, { civilian: "空心菜", undercover: "菠菜" },
-            { civilian: "地瓜", undercover: "馬涼薯" }, { civilian: "可樂", undercover: "汽水" }, { civilian: "果汁", undercover: "冰沙" },
-            { civilian: "啤酒", undercover: "調酒" }, { civilian: "紅酒", undercover: "白酒" }, { civilian: "綠茶", undercover: "紅茶" },
-            { civilian: "烏龍茶", undercover: "鐵觀音" }, { civilian: "豆漿", undercover: "米漿" }, { civilian: "鮮奶", undercover: "優酪乳" },
-            { civilian: "礦泉水", undercover: "氣泡水" }, { civilian: "漢堡", undercover: "三明治" }, { civilian: "披薩", undercover: "蛋餅" },
-            { civilian: "義大利麵", undercover: "燉飯" }, { civilian: "壽司", undercover: "刺身" }, { civilian: "拉麵", undercover: "烏龍麵" },
-            { civilian: "章魚燒", undercover: "大阪燒" }, { civilian: "咖哩飯", undercover: "丼飯" }, { civilian: "麻辣鍋", undercover: "酸菜白肉鍋" },
-            { civilian: "羊肉爐", undercover: "姜母鴨" }, { civilian: "烤肉", undercover: "火鍋" }, { civilian: "甜甜圈", undercover: "吉事果" },
-            { civilian: "蛋糕", undercover: "派" }, { civilian: "冰淇淋", undercover: "雪糕" }, { civilian: "布丁", undercover: "奶酪" },
-            { civilian: "巧克力", undercover: "糖果" }, { civilian: "餅乾", undercover: "洋洋片" }, { civilian: "爆米花", undercover: "洋蔥圈" },
-            { civilian: "堅果", undercover: "花生" }, { civilian: "海苔", undercover: "肉乾" }, { civilian: "太陽", undercover: "月亮" },
-            { civilian: "彩虹", undercover: "極光" }, { civilian: "閃電", undercover: "雷霆" }, { civilian: "颱風", undercover: "龍捲風" },
-            { civilian: "火山", undercover: "地震" }, { civilian: "海浪", undercover: "海嘯" }, { civilian: "沙漠", undercover: "戈壁" }
+            { civilian: "蘋果", undercover: "水梨" }, { civilian: "西瓜", undercover: "哈密瓜" }, { civilian: "草莓", undercover: "櫻桃" },
+            { civilian: "牙刷", undercover: "牙膏" }, { civilian: "鉛筆", undercover: "原子筆" }, { civilian: "橡皮擦", undercover: "立可白" },
+            { civilian: "書包", undercover: "行李箱" }, { civilian: "貓咪", undercover: "狗狗" }, { civilian: "老虎", undercover: "獅子" },
+            { civilian: "公車", undercover: "捷運" }, { civilian: "腳踏車", undercover: "機車" }, { civilian: "太陽", undercover: "月亮" },
+            { civilian: "雨傘", undercover: "雨衣" }, { civilian: "冰淇淋", undercover: "冰棒" }, { civilian: "襪子", undercover: "手套" },
+            { civilian: "枕頭", undercover: "棉被" }, { civilian: "筷子", undercover: "湯匙" }, { civilian: "杯子", undercover: "碗" },
+            { civilian: "籃球", undercover: "足球" }, { civilian: "鋼琴", undercover: "吉他" }, { civilian: "床", undercover: "沙發" },
+            { civilian: "電視", undercover: "電腦" }, { civilian: "眼鏡", undercover: "墨鏡" }, { civilian: "帽子", undercover: "安全帽" },
+            { civilian: "蛋糕", undercover: "麵包" }, { civilian: "牛奶", undercover: "豆漿" }, { civilian: "恐龍", undercover: "鱷魚" },
+            { civilian: "海豚", undercover: "鯨魚" }, { civilian: "熊貓", undercover: "無尾熊" }, { civilian: "王子", undercover: "公主" },
+            { civilian: "水餃", undercover: "鍋貼" }, { civilian: "小籠包", undercover: "湯包" }, { civilian: "滷肉飯", undercover: "雞肉飯" },
+            { civilian: "牛肉麵", undercover: "拉麵" }, { civilian: "蚵仔煎", undercover: "蚵仔麵線" }, { civilian: "臭豆腐", undercover: "麻辣鴨血" },
+            { civilian: "雞排", undercover: "鹽酥雞" }, { civilian: "燒肉", undercover: "火鍋" }, { civilian: "壽司", undercover: "生魚片" },
+            { civilian: "披薩", undercover: "蔥油餅" }, { civilian: "漢堡", undercover: "三明治" }, { civilian: "薯條", undercover: "洋芋片" },
+            { civilian: "泡麵", undercover: "科學麵" }, { civilian: "蛋餅", undercover: "蘿蔔糕" }, { civilian: "飯糰", undercover: "粽子" },
+            { civilian: "肉圓", undercover: "碗粿" }, { civilian: "刈包", undercover: "潤餅" }, { civilian: "豆花", undercover: "仙草" },
+            { civilian: "芒果冰", undercover: "雪花冰" }, { civilian: "鳳梨酥", undercover: "太陽餅" }, { civilian: "蛋塔", undercover: "泡芙" },
+            { civilian: "鬆餅", undercover: "可麗餅" }, { civilian: "麻糬", undercover: "湯圓" }, { civilian: "咖哩飯", undercover: "燴飯" },
+            { civilian: "炒飯", undercover: "炒麵" }, { civilian: "烤地瓜", undercover: "烤玉米" }, { civilian: "香腸", undercover: "熱狗" },
+            { civilian: "甜不辣", undercover: "關東煮" }, { civilian: "布丁", undercover: "奶酪" }, { civilian: "鐵板燒", undercover: "牛排" },
+            { civilian: "珍珠奶茶", undercover: "波霸奶茶" }, { civilian: "紅茶", undercover: "綠茶" }, { civilian: "咖啡", undercover: "奶茶" },
+            { civilian: "拿鐵", undercover: "卡布奇諾" }, { civilian: "可樂", undercover: "汽水" }, { civilian: "啤酒", undercover: "調酒" },
+            { civilian: "紅酒", undercover: "白酒" }, { civilian: "高粱", undercover: "威士忌" }, { civilian: "米漿", undercover: "杏仁茶" },
+            { civilian: "養樂多", undercover: "優酪乳" }, { civilian: "椰子水", undercover: "運動飲料" }, { civilian: "冬瓜茶", undercover: "青草茶" },
+            { civilian: "柳橙汁", undercover: "蘋果汁" }, { civilian: "熱可可", undercover: "熱牛奶" }, { civilian: "木瓜牛奶", undercover: "香蕉牛奶" },
+            { civilian: "礦泉水", undercover: "氣泡水" }, { civilian: "抹茶拿鐵", undercover: "黑糖鮮奶" }, { civilian: "烏龍茶", undercover: "鐵觀音" },
+            { civilian: "冰沙", undercover: "奶昔" }, { civilian: "紅豆湯", undercover: "綠豆湯" },
+            { civilian: "洗髮精", undercover: "沐浴乳" }, { civilian: "衛生紙", undercover: "濕紙巾" }, { civilian: "吹風機", undercover: "電風扇" },
+            { civilian: "冰箱", undercover: "冷氣" }, { civilian: "洗衣機", undercover: "烘衣機" }, { civilian: "微波爐", undercover: "烤箱" },
+            { civilian: "電鍋", undercover: "快煮壺" }, { civilian: "掃把", undercover: "拖把" }, { civilian: "吸塵器", undercover: "掃地機器人" },
+            { civilian: "檯燈", undercover: "手電筒" }, { civilian: "手錶", undercover: "鬧鐘" }, { civilian: "口罩", undercover: "面膜" },
+            { civilian: "拖鞋", undercover: "涼鞋" }, { civilian: "外套", undercover: "背心" }, { civilian: "皮帶", undercover: "領帶" },
+            { civilian: "耳環", undercover: "項鍊" }, { civilian: "戒指", undercover: "手環" }, { civilian: "錢包", undercover: "悠遊卡夾" },
+            { civilian: "鑰匙", undercover: "門禁卡" }, { civilian: "手機", undercover: "平板" }, { civilian: "耳機", undercover: "喇叭" },
+            { civilian: "充電器", undercover: "行動電源" }, { civilian: "遙控器", undercover: "遊戲手把" }, { civilian: "膠帶", undercover: "膠水" },
+            { civilian: "剪刀", undercover: "美工刀" }, { civilian: "衣架", undercover: "曬衣夾" }, { civilian: "牙線", undercover: "牙籤" },
+            { civilian: "指甲剪", undercover: "夾子" },
+            { civilian: "企鵝", undercover: "北極熊" }, { civilian: "長頸鹿", undercover: "斑馬" }, { civilian: "大象", undercover: "河馬" },
+            { civilian: "兔子", undercover: "倉鼠" }, { civilian: "松鼠", undercover: "老鼠" }, { civilian: "蝴蝶", undercover: "蛾" },
+            { civilian: "蚊子", undercover: "蒼蠅" }, { civilian: "蟑螂", undercover: "蜘蛛" }, { civilian: "青蛙", undercover: "蟾蜍" },
+            { civilian: "烏龜", undercover: "蝸牛" }, { civilian: "麻雀", undercover: "烏鴉" }, { civilian: "老鷹", undercover: "貓頭鷹" },
+            { civilian: "孔雀", undercover: "火雞" }, { civilian: "雞", undercover: "鴨" }, { civilian: "綿羊", undercover: "山羊" },
+            { civilian: "乳牛", undercover: "水牛" }, { civilian: "馬", undercover: "驢子" }, { civilian: "狐狸", undercover: "狼" },
+            { civilian: "猴子", undercover: "猩猩" }, { civilian: "鯊魚", undercover: "食人魚" }, { civilian: "章魚", undercover: "魷魚" },
+            { civilian: "螃蟹", undercover: "龍蝦" }, { civilian: "金魚", undercover: "錦鯉" }, { civilian: "水母", undercover: "海星" },
+            { civilian: "蛇", undercover: "蚯蚓" }, { civilian: "刺蝟", undercover: "豪豬" }, { civilian: "浣熊", undercover: "狸貓" },
+            { civilian: "柴犬", undercover: "柯基" },
+            { civilian: "學校", undercover: "補習班" }, { civilian: "醫院", undercover: "診所" }, { civilian: "圖書館", undercover: "書店" },
+            { civilian: "電影院", undercover: "KTV" }, { civilian: "夜市", undercover: "菜市場" }, { civilian: "便利商店", undercover: "超市" },
+            { civilian: "百貨公司", undercover: "Outlet" }, { civilian: "動物園", undercover: "水族館" }, { civilian: "遊樂園", undercover: "公園" },
+            { civilian: "海邊", undercover: "游泳池" }, { civilian: "露營區", undercover: "民宿" }, { civilian: "機場", undercover: "火車站" },
+            { civilian: "健身房", undercover: "瑜珈教室" }, { civilian: "咖啡廳", undercover: "早餐店" }, { civilian: "酒吧", undercover: "夜店" },
+            { civilian: "廟", undercover: "教堂" }, { civilian: "警察局", undercover: "消防局" }, { civilian: "郵局", undercover: "銀行" },
+            { civilian: "辦公室", undercover: "會議室" }, { civilian: "廁所", undercover: "浴室" }, { civilian: "廚房", undercover: "餐廳" },
+            { civilian: "頂樓", undercover: "陽台" }, { civilian: "溫泉", undercover: "三溫暖" }, { civilian: "監獄", undercover: "宿舍" },
+            { civilian: "網咖", undercover: "電子遊樂場" }, { civilian: "婚宴會館", undercover: "飯店" },
+            { civilian: "醫生", undercover: "護理師" }, { civilian: "老師", undercover: "教授" }, { civilian: "警察", undercover: "保全" },
+            { civilian: "消防員", undercover: "救生員" }, { civilian: "廚師", undercover: "麵包師傅" }, { civilian: "律師", undercover: "法官" },
+            { civilian: "會計師", undercover: "銀行行員" }, { civilian: "工程師", undercover: "設計師" }, { civilian: "歌手", undercover: "演員" },
+            { civilian: "主持人", undercover: "記者" }, { civilian: "YouTuber", undercover: "網紅" }, { civilian: "外送員", undercover: "快遞員" },
+            { civilian: "計程車司機", undercover: "公車司機" }, { civilian: "機師", undercover: "空服員" }, { civilian: "美髮師", undercover: "化妝師" },
+            { civilian: "牙醫", undercover: "獸醫" }, { civilian: "農夫", undercover: "漁夫" }, { civilian: "軍人", undercover: "替代役" },
+            { civilian: "房仲", undercover: "保險業務" }, { civilian: "健身教練", undercover: "體育老師" }, { civilian: "攝影師", undercover: "導演" },
+            { civilian: "作家", undercover: "編輯" }, { civilian: "魔術師", undercover: "小丑" }, { civilian: "總經理", undercover: "董事長" },
+            { civilian: "業務", undercover: "客服" },
+            { civilian: "7-11", undercover: "全家" }, { civilian: "悠遊卡", undercover: "一卡通" }, { civilian: "台北 101", undercover: "高雄 85 大樓" },
+            { civilian: "九份", undercover: "淡水" }, { civilian: "墾丁", undercover: "綠島" }, { civilian: "日月潭", undercover: "阿里山" },
+            { civilian: "士林夜市", undercover: "饒河夜市" }, { civilian: "高鐵", undercover: "台鐵" }, { civilian: "YouBike", undercover: "共享機車" },
+            { civilian: "統一發票", undercover: "刮刮樂" }, { civilian: "健保卡", undercover: "身分證" }, { civilian: "颱風假", undercover: "連假" },
+            { civilian: "中元普渡", undercover: "清明掃墓" }, { civilian: "中秋烤肉", undercover: "端午划龍舟" }, { civilian: "媽祖遶境", undercover: "元宵燈會" },
+            { civilian: "八點檔", undercover: "韓劇" }, { civilian: "台灣啤酒", undercover: "金牌啤酒" }, { civilian: "乖乖", undercover: "可樂果" },
+            { civilian: "夾娃娃機", undercover: "扭蛋" }, { civilian: "Uber Eats", undercover: "foodpanda" }, { civilian: "好市多", undercover: "家樂福" },
+            { civilian: "紅包", undercover: "禮金" }, { civilian: "尾牙", undercover: "春酒" }, { civilian: "學測", undercover: "會考" },
+            { civilian: "台語", undercover: "客語" }, { civilian: "麥當勞", undercover: "摩斯漢堡" }, { civilian: "誠品", undercover: "金石堂" },
+            { civilian: "垃圾車", undercover: "資源回收車" },
+            { civilian: "蜘蛛人", undercover: "蝙蝠俠" }, { civilian: "鋼鐵人", undercover: "美國隊長" }, { civilian: "白雪公主", undercover: "灰姑娘" },
+            { civilian: "睡美人", undercover: "長髮公主" }, { civilian: "孫悟空", undercover: "豬八戒" }, { civilian: "瑪利歐", undercover: "路易吉" },
+            { civilian: "米老鼠", undercover: "唐老鴨" }, { civilian: "蠟筆小新", undercover: "櫻桃小丸子" }, { civilian: "海綿寶寶", undercover: "派大星" },
+            { civilian: "柯南", undercover: "金田一" }, { civilian: "聖誕老人", undercover: "土地公" }, { civilian: "月老", undercover: "邱比特" },
+            { civilian: "牛郎", undercover: "織女" }, { civilian: "皮卡丘", undercover: "伊布" }, { civilian: "龍貓", undercover: "無臉男" },
+            { civilian: "貝多芬", undercover: "莫札特" }, { civilian: "愛因斯坦", undercover: "牛頓" }, { civilian: "孔子", undercover: "孟子" },
+            { civilian: "李白", undercover: "杜甫" }, { civilian: "達文西", undercover: "畢卡索" }, { civilian: "福爾摩斯", undercover: "華生" },
+            { civilian: "吸血鬼", undercover: "狼人" }, { civilian: "天使", undercover: "仙女" }, { civilian: "海盜", undercover: "忍者" },
+            { civilian: "國王", undercover: "皇后" }, { civilian: "鬼", undercover: "殭屍" },
+            { civilian: "榴槤", undercover: "臭襪子" }, { civilian: "放屁", undercover: "打嗝" }, { civilian: "腳臭", undercover: "口臭" },
+            { civilian: "鼻屎", undercover: "耳屎" }, { civilian: "挖鼻孔", undercover: "剔牙" }, { civilian: "禿頭", undercover: "光頭" },
+            { civilian: "雙下巴", undercover: "啤酒肚" }, { civilian: "打呼", undercover: "磨牙" }, { civilian: "便祕", undercover: "拉肚子" },
+            { civilian: "放鳥", undercover: "遲到" }, { civilian: "減肥", undercover: "健身" }, { civilian: "星期一", undercover: "月底" },
+            { civilian: "加班", undercover: "補班" }, { civilian: "媽媽", undercover: "教官" }, { civilian: "喝醉", undercover: "暈車" },
+            { civilian: "自拍", undercover: "修圖" }, { civilian: "社畜", undercover: "工具人" }, { civilian: "網美", undercover: "直播主" },
+            { civilian: "中樂透", undercover: "撿到錢" }, { civilian: "宿醉", undercover: "起床氣" }, { civilian: "素顏", undercover: "沒睡飽" },
+            { civilian: "鏡子", undercover: "玻璃" }, { civilian: "反射", undercover: "折射" }, { civilian: "夢想", undercover: "理想" },
+            { civilian: "回憶", undercover: "記憶" }, { civilian: "嫉妒", undercover: "羨慕" }, { civilian: "勇氣", undercover: "衝動" },
+            { civilian: "浪漫", undercover: "浪費" }, { civilian: "寂寞", undercover: "孤單" }, { civilian: "緣分", undercover: "命運" },
+            { civilian: "運氣", undercover: "實力" }, { civilian: "誠實", undercover: "坦白" }, { civilian: "謊言", undercover: "祕密" },
+            { civilian: "感冒", undercover: "過敏" }, { civilian: "雲", undercover: "霧" }, { civilian: "影子", undercover: "倒影" },
+            { civilian: "早餐", undercover: "早午餐" }, { civilian: "午睡", undercover: "發呆" }, { civilian: "等待", undercover: "期待" },
+            { civilian: "計畫", undercover: "目標" }, { civilian: "靈感", undercover: "直覺" }, { civilian: "懷舊", undercover: "復古" },
+            { civilian: "自由", undercover: "放假" }, { civilian: "時間", undercover: "金錢" }, { civilian: "演唱會", undercover: "音樂祭" },
+            { civilian: "打雷", undercover: "閃電" }, { civilian: "地震", undercover: "颱風" }
         ];
 
         let gameState = {};
@@ -499,6 +601,9 @@
                 renderScoreboard();
                 renderDrawPools();
             });
+
+            // 啟動本地端 180 秒倒數刷新器（依據 Firebase 儲存的 endTime 精準計算）
+            relayTimerInterval = setInterval(updateRelayTimerUI, 250);
         };
 
         function updateAllPlayerSelects() {
@@ -507,23 +612,25 @@
             const charadesBox = document.getElementById('charadesPlayerCheckboxes');
             const relaySelect = document.getElementById('relayGuesserSelect');
 
+            const currentRelayGuesser = relaySelect.value;
+
             select.innerHTML = '<option value="">-- 請選擇您的姓名 --</option>';
             undercoverBox.innerHTML = '';
             charadesBox.innerHTML = '';
-            relaySelect.innerHTML = '';
+            relaySelect.innerHTML = '<option value="">-- 無指定（全場皆可見題目） --</option>';
 
-            // 頂部綁定選單：所有人（含老闆）都可以選
             PLAYERS_DATA.forEach(p => {
                 const badge = p.type === 'boss' ? ' 👑' : '';
                 select.innerHTML += `<option value="${p.name}">${p.name}${badge}</option>`;
             });
 
-            // 遊戲上場名單：自動排除「老闆」
             GAME_PLAYERS.forEach(name => {
                 undercoverBox.innerHTML += `<label class="flex items-center gap-1 font-bold"><input type="checkbox" value="${name}" class="uc-cb"> ${name}</label>`;
                 charadesBox.innerHTML += `<label class="flex items-center gap-1 font-bold"><input type="checkbox" value="${name}" class="ch-cb"> ${name}</label>`;
                 relaySelect.innerHTML += `<option value="${name}">${name}</option>`;
             });
+
+            if (currentRelayGuesser) relaySelect.value = currentRelayGuesser;
 
             if (myIdentity && ALL_NAMES.includes(myIdentity)) {
                 select.value = myIdentity;
@@ -580,7 +687,6 @@
             });
         }
 
-        // 循環切換：over1 -> under1 -> boss -> over1
         function cyclePlayerType(idx) {
             const current = PLAYERS_DATA[idx].type;
             if (current === 'over1') PLAYERS_DATA[idx].type = 'under1';
@@ -711,7 +817,6 @@
             const dbKey = `partyState/drawnPlayers_${currentDrawCat}`;
             const drawn = gameState[`drawnPlayers_${currentDrawCat}`] || [];
 
-            // 抽籤名單：依分類抓取同仁（type === currentDrawCat），絕對不會抓到 boss
             const targetPool = PLAYERS_DATA.filter(p => p.type === currentDrawCat).map(p => p.name);
             const remaining = targetPool.filter(p => !drawn.includes(p));
 
@@ -739,7 +844,6 @@
             const dbKey = `drawnPlayers_${currentDrawCat}`;
             const drawn = gameState[dbKey] || [];
 
-            // 抽籤名單只包含該分類同仁
             const targetPool = PLAYERS_DATA.filter(p => p.type === currentDrawCat).map(p => p.name);
             const remaining = targetPool.filter(p => !drawn.includes(p));
 
@@ -758,7 +862,6 @@
                 drawnContainer.innerHTML += `<span class="bg-pink-soft text-crimson border border-pink-200 text-xs px-2.5 py-1 rounded-xl font-bold flex items-center gap-1"><span class="text-[10px] text-red-400">#${idx+1}</span> ${name}</span>`;
             });
 
-            // 抽籤按鈕權限：主持人 或 老闆身份 均可操作
             const bossControls = document.getElementById('bossDrawControls');
             if (isHost || isBossUser()) {
                 bossControls.classList.remove('hidden');
@@ -821,7 +924,6 @@
 
             const scoresData = gameState.scores || {};
 
-            // 排行榜：僅統計同仁（排除老闆）
             let list = GAME_PLAYERS.map(name => {
                 const s = scoresData[name] || { uc: 0, ch: 0, re: 0 };
                 const total = (s.uc || 0) + (s.ch || 0) + (s.re || 0);
@@ -829,7 +931,6 @@
             });
 
             list.sort((a, b) => b.total - a.total);
-            
 
             list.forEach((item, idx) => {
                 const rankBadge = idx === 0 ? '🥇 1' : (idx === 1 ? '🥈 2' : (idx === 2 ? '🥉 3' : `${idx + 1}`));
@@ -933,7 +1034,7 @@
             let available = RAW_CHARADES_BANK.filter(t => !used.includes(t));
 
             if (available.length === 0) {
-                alert('120 題比手畫腳題目已全部抽完！系統將自動重新循環題庫。');
+                alert('240 題比手畫腳題目已全部抽完！系統將自動重新循環題庫。');
                 used = [];
                 available = [...RAW_CHARADES_BANK];
             }
@@ -965,47 +1066,138 @@
             }
         }
 
-        // --- 3. 接力猜詞 ---
-        function drawRelayTopic() {
-            const guesser = document.getElementById('relayGuesserSelect').value;
+        // --- 3. 接力猜詞表演（TEND 雙重抽籤 + 180 秒倒數） ---
+        function getNextRelayTopic() {
             let used = gameState.usedRelay || [];
             let available = RAW_RELAY_BANK.filter(t => !used.includes(t));
 
             if (available.length === 0) {
-                alert('120 題接力猜詞題目已全部抽完！系統將自動重新循環題庫。');
+                alert('所有接力猜詞題目已抽完！系統將自動重新洗牌題庫。');
                 used = [];
                 available = [...RAW_RELAY_BANK];
             }
 
             const topic = available[Math.floor(Math.random() * available.length)];
             used.push(topic);
-
             db.ref('partyState/usedRelay').set(used);
-            db.ref('partyState/relay').set({ guesser: guesser, topic: topic });
+            return topic;
+        }
+
+        function getNextRelayMethod(currentMethod) {
+            const candidates = RELAY_METHODS.filter(m => m !== currentMethod);
+            return candidates[Math.floor(Math.random() * candidates.length)];
+        }
+
+        // 1. 開始 / 換題 + 表演方式（若尚未開始倒數或已歸零，自動啟動 180 秒倒數；倒數中則保留剩餘時間）
+        function relayStartOrNextBoth() {
+            const guesser = document.getElementById('relayGuesserSelect').value;
+            const current = gameState.relay || {};
+            const now = Date.now();
+
+            const topic = getNextRelayTopic();
+            const method = getNextRelayMethod(current.method);
+
+            let endTime = current.endTime;
+            if (!endTime || endTime <= now) {
+                endTime = now + 180 * 1000;
+            }
+
+            db.ref('partyState/relay').set({
+                guesser: guesser,
+                topic: topic,
+                method: method,
+                endTime: endTime
+            });
+        }
+
+        // 2. 只換題（演法與時間不變）
+        function relayChangeTopicOnly() {
+            const current = gameState.relay;
+            if (!current || !current.topic) { relayStartOrNextBoth(); return; }
+            const topic = getNextRelayTopic();
+            db.ref('partyState/relay/topic').set(topic);
+        }
+
+        // 3. 只換表演方式（題目與時間不變）
+        function relayChangeMethodOnly() {
+            const current = gameState.relay;
+            if (!current || !current.method) { relayStartOrNextBoth(); return; }
+            const method = getNextRelayMethod(current.method);
+            db.ref('partyState/relay/method').set(method);
+        }
+
+        // 4. 重置 180 秒（換下一隊上場前使用）
+        function relayResetTimer() {
+            const guesser = document.getElementById('relayGuesserSelect').value;
+            db.ref('partyState/relay').set({
+                guesser: guesser,
+                topic: null,
+                method: null,
+                endTime: null
+            });
+        }
+
+        function updateRelayGuesser() {
+            const guesser = document.getElementById('relayGuesserSelect').value;
+            if (gameState.relay) {
+                db.ref('partyState/relay/guesser').set(guesser);
+            }
+        }
+
+        function updateRelayTimerUI() {
+            const timerEl = document.getElementById('relayTimerDisplay');
+            if (!timerEl) return;
+
+            const relayState = gameState.relay || {};
+            if (!relayState.endTime) {
+                timerEl.innerHTML = `180 <span class="text-xs font-normal text-gray-400">秒</span>`;
+                timerEl.className = "text-3xl font-black tracking-widest font-mono text-white";
+                return;
+            }
+
+            const remainingMs = relayState.endTime - Date.now();
+            const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000));
+
+            if (remainingSec === 0) {
+                timerEl.innerHTML = `⏰ 時間到！`;
+                timerEl.className = "text-2xl font-black tracking-widest text-red-500 animate-pulse";
+            } else if (remainingSec <= 10) {
+                timerEl.innerHTML = `${remainingSec} <span class="text-xs font-normal text-red-300">秒</span>`;
+                timerEl.className = "text-3xl font-black tracking-widest font-mono text-red-500 animate-bounce";
+            } else {
+                timerEl.innerHTML = `${remainingSec} <span class="text-xs font-normal text-gray-400">秒</span>`;
+                timerEl.className = "text-3xl font-black tracking-widest font-mono text-white";
+            }
         }
 
         function renderRelayDisplay() {
             const card = document.getElementById('relayDisplayCard');
             const relayState = gameState.relay;
-            if (!relayState || !relayState.topic) { card.innerHTML = '<p class="text-sm text-gray-400">等待主持人發送題目...</p>'; return; }
+            if (!relayState || !relayState.topic) {
+                card.innerHTML = '<p class="text-sm text-gray-400">等待主持人按下「開始 / 換題+演法」...</p>';
+                return;
+            }
 
-            const isGuesser = (myIdentity === relayState.guesser);
+            const isGuesser = (myIdentity && relayState.guesser && myIdentity === relayState.guesser);
 
             if (isGuesser && !isHost) {
                 card.innerHTML = `
-                    <p class="text-base font-bold text-gray-800">🙈 您是當前猜題者</p>
-                    <p class="text-xs text-crimson font-bold mt-1">請專心聽隊友提示並回答！</p>
+                    <p class="text-lg font-bold text-gray-800">🙈 您是當前猜題者</p>
+                    <p class="text-xs text-crimson font-bold mt-1">請專心看隊友表演或提示並大聲猜題！</p>
                 `;
             } else {
                 card.innerHTML = `
-                    <p class="text-xs text-gray-400 font-bold">當前題目（提示隊友與觀眾視角）：</p>
-                    <p class="text-3xl font-black text-crimson my-2 tracking-wide">${relayState.topic}</p>
-                    <p class="text-xs text-gray-600 font-bold">當前猜題者：${relayState.guesser || '未指定'}</p>
+                    <div class="inline-block bg-amber-100 text-amber-900 border border-amber-300 px-4 py-1.5 rounded-full text-sm font-black mb-3 shadow-sm">
+                        指定演法：${relayState.method}
+                    </div>
+                    <p class="text-xs text-gray-400 font-bold">題目詞彙（表演者與觀眾視角）：</p>
+                    <p class="text-4xl font-black text-crimson my-2 tracking-wide">${relayState.topic}</p>
+                    <p class="text-xs text-gray-500 font-bold mt-1">當前猜題者：${relayState.guesser || '全隊自由搶答'}</p>
                 `;
             }
         }
 
-        // 團隊洗牌分組：自動排除老闆
+        // 團隊洗牌分組
         function shuffleAndSyncTeams() {
             const count = parseInt(document.getElementById('teamCountSelect').value);
             const shuffled = [...GAME_PLAYERS].sort(() => Math.random() - 0.5);

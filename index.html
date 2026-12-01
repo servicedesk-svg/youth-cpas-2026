@@ -78,7 +78,7 @@
                         <div>
                             <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">歡樂破冰</span>
                             <h3 class="font-bold text-gray-800 mt-1">誰是臥底大搜查</h3>
-                            <p class="text-xs text-gray-500 mt-0.5">每局3人上場描述，台下觀眾同步競猜，陣營獲勝累積個人積分！</p>
+                            <p class="text-xs text-gray-500 mt-0.5">每局3~4人上場描述互猜，台下觀眾同步線上投票競猜累積個人積分！</p>
                         </div>
                     </div>
                     <div class="flex gap-4 items-start pb-3 border-b border-gray-100">
@@ -130,14 +130,14 @@
                 <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 text-xs text-gray-600 space-y-2">
                     <div class="font-bold text-gray-800 flex items-center gap-1">📜 遊戲機制與規則解說：</div>
                     <ul class="list-disc list-inside space-y-1 leading-relaxed">
-                        <li><strong>發牌機制：</strong>主持人選定上場同仁後點擊發牌，大部分人拿到「平民詞」，僅一人拿到極相近的「臥底詞」。</li>
-                        <li><strong>發言環節：</strong>台上同仁依序用一句話描述自己看到的詞（不能直接講出詞彙文字）。</li>
-                        <li><strong>計分規則：</strong>每輪描述結束後全場投票抓臥底；平民成功抓出臥底各得 <strong>100 分</strong>，臥底存活獲勝獨得 <strong>150 分</strong>。</li>
+                        <li><strong>發牌機制：</strong>主持人選定 3~4 位上場同仁後點擊發牌，大部分人拿到「平民詞」，僅一人拿到極相近的「臥底詞」。</li>
+                        <li><strong>發言與互猜：</strong>台上同仁依序描述或回答主持人問題（不能直接講出詞彙文字），最後互相指出心中的臥底。</li>
+                        <li><strong>計分規則：</strong>平民成功抓出臥底各得 <strong>100 分</strong>，臥底存活獲勝獨得 <strong>150 分</strong>；<strong>台下觀眾同步線上投票，猜中臥底者每人加 20 分！</strong></li>
                     </ul>
                 </div>
 
                 <div class="host-only hidden bg-pink-50 p-4 rounded-2xl border border-pink-200 space-y-3">
-                    <div class="font-bold text-xs text-crimson">👑 主持人控場：選擇上場名單</div>
+                    <div class="font-bold text-xs text-crimson">👑 主持人控場：選擇上場名單（可選 3～4 人以上）</div>
                     <div id="undercoverPlayerCheckboxes" class="grid grid-cols-3 sm:grid-cols-4 gap-2 text-xs"></div>
                     <div class="flex gap-2 pt-1">
                         <button onclick="sendUndercoverLobby()" class="bg-gray-800 text-white px-3 py-1.5 rounded-xl text-xs font-bold">1. 發送邀請</button>
@@ -425,7 +425,7 @@
             return target && target.type === 'host';
         }
 
-        // --- 主持人專屬「誰是臥底」多樣化提問庫（按分類自動對應） ---
+        // --- 主持人專屬「誰是臥底」多樣化提問庫 ---
         const UC_HOST_PROMPTS = {
             "小吃主食": [
                 "【暖身】吃這道食物時，通常是用筷子、湯匙，還是直接用手拿？",
@@ -573,7 +573,7 @@
             "🔤 用英文描述"
         ];
 
-        // --- 全新精選「誰是臥底」題庫（附帶自動分類標籤 cat） ---
+        // --- 全新精選「誰是臥底」題庫（250+ 組） ---
         const RAW_UNDERCOVER_BANK = [
             { civilian: "蘋果", undercover: "水梨", cat: "甜點水果" }, { civilian: "西瓜", undercover: "哈密瓜", cat: "甜點水果" }, { civilian: "草莓", undercover: "櫻桃", cat: "甜點水果" },
             { civilian: "牙刷", undercover: "牙膏", cat: "生活3C" }, { civilian: "鉛筆", undercover: "原子筆", cat: "生活3C" }, { civilian: "橡皮擦", undercover: "立可白", cat: "生活3C" },
@@ -1064,11 +1064,11 @@
             });
         }
 
-        // --- 1. 誰是臥底 ---
+        // --- 1. 誰是臥底（支援 3~4+ 人彈性上場 + 台下觀眾線上投票 + 後台統計猜中名單） ---
         function sendUndercoverLobby() {
             const selected = Array.from(document.querySelectorAll('.uc-cb:checked')).map(cb => cb.value);
             if (selected.length < 3) { alert('請至少選擇 3 位上場夥伴！'); return; }
-            db.ref('partyState/undercover').set({ players: selected, started: false, readyPlayers: [] });
+            db.ref('partyState/undercover').set({ players: selected, started: false, readyPlayers: [], audienceVotes: {} });
         }
 
         function joinUCLobby() {
@@ -1100,12 +1100,43 @@
             used.push(originalIndex);
             db.ref('partyState/usedUC').set(used);
 
-            // 每次開新局自動隨機選一個起始提問索引
             const catPrompts = UC_HOST_PROMPTS[chosenPair.cat] || UC_HOST_PROMPTS["抽象概念"];
             currentPromptIndex = Math.floor(Math.random() * catPrompts.length);
 
             const ucIndex = Math.floor(Math.random() * current.players.length);
-            db.ref('partyState/undercover').update({ started: true, pair: chosenPair, undercoverPlayer: current.players[ucIndex] });
+            db.ref('partyState/undercover').update({
+                started: true,
+                pair: chosenPair,
+                undercoverPlayer: current.players[ucIndex],
+                audienceVotes: {}
+            });
+        }
+
+        function submitAudienceVote(suspectName) {
+            if (!myIdentity) {
+                alert('請先在上方選擇您的姓名綁定身份才能投票喔！');
+                return;
+            }
+            const ucState = gameState.undercover;
+            if (!ucState || !ucState.started) return;
+
+            if (ucState.players.includes(myIdentity)) {
+                alert('您是本局台上玩家，不能參與台下觀眾投票喔！');
+                return;
+            }
+            if (isBossUser() || isHostIdentityUser() || isHost) {
+                alert('老闆與主持人不參與積分競賽投票喔！');
+                return;
+            }
+
+            if (ucState.audienceVotes && ucState.audienceVotes[myIdentity]) {
+                alert('您本局已經投過票囉！');
+                return;
+            }
+
+            if (confirm(`確定要投票指認「${suspectName}」是本局臥底嗎？（送出後無法更改）`)) {
+                db.ref(`partyState/undercover/audienceVotes/${myIdentity}`).set(suspectName);
+            }
         }
 
         function nextUCPrompt() {
@@ -1128,27 +1159,34 @@
                 const isInvited = ucState.players.includes(myIdentity);
                 const isReady = readyList.includes(myIdentity);
                 card.innerHTML = `
-                    <p class="text-sm font-bold text-gray-800 mb-2">本局上場玩家：${ucState.players.join(', ')}</p>
+                    <p class="text-sm font-bold text-gray-800 mb-2">本局上場玩家（共 ${ucState.players.length} 人）：${ucState.players.join(', ')}</p>
                     <p class="text-xs text-crimson font-bold mb-3">準備入場進度：${readyList.length} / ${ucState.players.length}</p>
-                    ${isInvited ? (isReady ? '<span class="text-xs text-green-600 font-bold bg-green-50 px-3 py-1 rounded-full border border-green-200">✓ 已成功入場，等待主持人發牌</span>' : `<button onclick="joinUCLobby()" class="bg-crimson text-white px-5 py-2 rounded-xl text-xs font-bold shadow-md hover:bg-red-700 transition">點擊確認入場</button>`) : '<span class="text-xs text-gray-400">您是台下觀眾，請準備看台上表現競猜！</span>'}
+                    ${isInvited ? (isReady ? '<span class="text-xs text-green-600 font-bold bg-green-50 px-3 py-1 rounded-full border border-green-200">✓ 已成功入場，等待主持人發牌</span>' : `<button onclick="joinUCLobby()" class="bg-crimson text-white px-5 py-2 rounded-xl text-xs font-bold shadow-md hover:bg-red-700 transition">點擊確認入場</button>`) : '<span class="text-xs text-gray-400">您是台下觀眾，發牌後即可在此進行線上投票競猜！</span>'}
                 `;
                 return;
             }
+
+            const votes = ucState.audienceVotes || {};
 
             if (isHost) {
                 const cat = ucState.pair.cat || "抽象概念";
                 const prompts = UC_HOST_PROMPTS[cat] || UC_HOST_PROMPTS["抽象概念"];
                 const activePrompt = prompts[currentPromptIndex % prompts.length];
 
+                // 統計台下觀眾投票結果
+                const allVoters = Object.keys(votes);
+                const correctVoters = allVoters.filter(voter => votes[voter] === ucState.undercoverPlayer);
+                const wrongVoters = allVoters.filter(voter => votes[voter] !== ucState.undercoverPlayer);
+
                 card.innerHTML = `
                     <div class="w-full space-y-3">
                         <div>
-                            <p class="text-xs text-crimson font-bold mb-1">👑 主持人控場視角（題型：${cat}）</p>
+                            <p class="text-xs text-crimson font-bold mb-1">👑 主持人控場視角（本局 ${ucState.players.length} 人・題型：${cat}）</p>
                             <p class="text-sm text-gray-800">平民詞彙：<strong>${ucState.pair.civilian}</strong></p>
                             <p class="text-sm text-crimson font-bold mt-1">臥底是：<strong>${ucState.undercoverPlayer}</strong>（詞彙：${ucState.pair.undercover}）</p>
                         </div>
 
-                        <!-- 主持人專屬提問提示卡（僅主持人可見） -->
+                        <!-- 主持人專屬提問提示卡 -->
                         <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-left space-y-2 shadow-sm">
                             <div class="flex justify-between items-center">
                                 <span class="text-xs font-black text-amber-900">💡 主持人引導提問參考（僅妳看得到）：</span>
@@ -1158,6 +1196,20 @@
                                 「${activePrompt}」
                             </p>
                         </div>
+
+                        <!-- 台下觀眾即時投票與猜中名單統計 -->
+                        <div class="bg-white border border-gray-200 rounded-2xl p-3.5 text-left space-y-2 shadow-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-black text-gray-800">🗳️ 台下觀眾線上競猜統計（共 ${allVoters.length} 人投票）</span>
+                            </div>
+                            <div class="bg-green-50 border border-green-200 rounded-xl p-2.5">
+                                <p class="text-xs font-bold text-green-800 mb-1">🎯 猜中臥底名單（可自行至排行榜 +20 分）：</p>
+                                <p class="text-sm font-black text-green-700">
+                                    ${correctVoters.length > 0 ? correctVoters.join('、') : '<span class="text-xs font-normal text-gray-400">尚無人猜中或等待觀眾投票中...</span>'}
+                                </p>
+                            </div>
+                            ${wrongVoters.length > 0 ? `<p class="text-[11px] text-gray-400">❌ 投錯名單：${wrongVoters.map(v => `${v}(投${votes[v]})`).join('、')}</p>` : ''}
+                        </div>
                     </div>
                 `;
             } else if (ucState.players.includes(myIdentity)) {
@@ -1165,13 +1217,54 @@
                 card.innerHTML = `
                     <p class="text-xs text-gray-500 font-bold">您的專屬詞彙（請妥善保密）：</p>
                     <p class="text-3xl font-black text-crimson my-2 tracking-wide">${myWord}</p>
-                    <p class="text-xs text-gray-400">請準備回答主持人提問或輪流描述！</p>
+                    <p class="text-xs text-gray-400">請準備回答主持人提問並觀察其他玩家！</p>
                 `;
             } else {
-                card.innerHTML = `
-                    <p class="text-base font-bold text-gray-800">🕵️ 遊戲熱烈進行中！</p>
-                    <p class="text-xs text-gray-500 mt-1">台下觀眾請認真觀察發言，準備找出臥底！</p>
-                `;
+                // 台下觀眾視角：顯示線上投票面板
+                if (!myIdentity) {
+                    card.innerHTML = `
+                        <p class="text-base font-bold text-gray-800">🕵️ 遊戲熱烈進行中！</p>
+                        <p class="text-xs text-crimson font-bold mt-1">請先在網頁最上方選擇您的姓名綁定身份，即可參與投票加分！</p>
+                    `;
+                    return;
+                }
+
+                if (isBossUser() || isHostIdentityUser()) {
+                    card.innerHTML = `
+                        <p class="text-base font-bold text-gray-800">🕵️ 遊戲熱烈進行中！</p>
+                        <p class="text-xs text-gray-500 mt-1">本局上場玩家：${ucState.players.join('、')}</p>
+                    `;
+                    return;
+                }
+
+                const myVote = votes[myIdentity];
+                if (myVote) {
+                    card.innerHTML = `
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-green-600 bg-green-50 border border-green-200 px-3 py-1 rounded-full inline-block">✓ 您已完成本局競猜投票</p>
+                            <p class="text-base font-bold text-gray-800">您指認的臥底是：<span class="text-crimson font-black text-xl">${myVote}</span></p>
+                            <p class="text-xs text-gray-400">請等待台上揭曉底牌，猜中即可獲得 +20 分！</p>
+                        </div>
+                    `;
+                } else {
+                    const voteButtons = ucState.players.map(playerName => `
+                        <button onclick="submitAudienceVote('${playerName}')" class="bg-white hover:bg-crimson hover:text-white text-gray-800 border-2 border-crimson font-black text-sm px-4 py-2.5 rounded-xl transition shadow-sm active:scale-95">
+                            👉 ${playerName}
+                        </button>
+                    `).join('');
+
+                    card.innerHTML = `
+                        <div class="w-full space-y-3">
+                            <div>
+                                <p class="text-base font-bold text-gray-900">🕵️ 台下觀眾競猜投票（猜中 +20 分）</p>
+                                <p class="text-xs text-gray-500 mt-0.5">聽完發言後，點擊你認為是「臥底」的玩家（每人限投一票）：</p>
+                            </div>
+                            <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+                                ${voteButtons}
+                            </div>
+                        </div>
+                    `;
+                }
             }
         }
 

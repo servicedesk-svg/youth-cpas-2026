@@ -1064,11 +1064,11 @@
             });
         }
 
-        // --- 1. 誰是臥底（支援 3~4+ 人彈性上場 + 台下觀眾線上投票 + 後台統計猜中名單） ---
+        // --- 1. 誰是臥底（支援 3~4+ 人彈性上場 + 台下觀眾線上投票 + 一鍵派發猜中分數） ---
         function sendUndercoverLobby() {
             const selected = Array.from(document.querySelectorAll('.uc-cb:checked')).map(cb => cb.value);
             if (selected.length < 3) { alert('請至少選擇 3 位上場夥伴！'); return; }
-            db.ref('partyState/undercover').set({ players: selected, started: false, readyPlayers: [], audienceVotes: {} });
+            db.ref('partyState/undercover').set({ players: selected, started: false, readyPlayers: [], audienceVotes: {}, audienceBonusAwarded: false });
         }
 
         function joinUCLobby() {
@@ -1108,7 +1108,41 @@
                 started: true,
                 pair: chosenPair,
                 undercoverPlayer: current.players[ucIndex],
-                audienceVotes: {}
+                audienceVotes: {},
+                audienceBonusAwarded: false
+            });
+        }
+
+        function awardAudienceBonus() {
+            const ucState = gameState.undercover;
+            if (!ucState || !ucState.started) return;
+            if (ucState.audienceBonusAwarded) {
+                alert('本局的觀眾猜中加分已經派發過囉！');
+                return;
+            }
+
+            const votes = ucState.audienceVotes || {};
+            const correctVoters = Object.keys(votes).filter(voter => votes[voter] === ucState.undercoverPlayer);
+
+            if (correctVoters.length === 0) {
+                alert('目前尚無觀眾猜中臥底，無法派發加分！');
+                return;
+            }
+
+            if (!confirm(`確定要為以下 ${correctVoters.length} 位猜中臥底的觀眾各加 20 分嗎？\n\n名單：${correctVoters.join('、')}`)) {
+                return;
+            }
+
+            const updates = {};
+            const scoresData = gameState.scores || {};
+            correctVoters.forEach(name => {
+                const currentScore = scoresData[name] || { uc: 0, ch: 0, re: 0 };
+                updates[`partyState/scores/${name}/uc`] = (currentScore.uc || 0) + 20;
+            });
+            updates['partyState/undercover/audienceBonusAwarded'] = true;
+
+            db.ref().update(updates, () => {
+                alert(`已成功為 ${correctVoters.join('、')} 各加 20 分！`);
             });
         }
 
@@ -1173,10 +1207,18 @@
                 const prompts = UC_HOST_PROMPTS[cat] || UC_HOST_PROMPTS["抽象概念"];
                 const activePrompt = prompts[currentPromptIndex % prompts.length];
 
-                // 統計台下觀眾投票結果
                 const allVoters = Object.keys(votes);
                 const correctVoters = allVoters.filter(voter => votes[voter] === ucState.undercoverPlayer);
                 const wrongVoters = allVoters.filter(voter => votes[voter] !== ucState.undercoverPlayer);
+
+                let awardBtnHtml = '';
+                if (correctVoters.length > 0) {
+                    if (ucState.audienceBonusAwarded) {
+                        awardBtnHtml = `<span class="bg-gray-200 text-gray-600 text-[11px] font-bold px-2.5 py-1 rounded-lg">✓ 本局已派發加分</span>`;
+                    } else {
+                        awardBtnHtml = `<button onclick="awardAudienceBonus()" class="bg-green-600 text-white text-[11px] font-bold px-3 py-1 rounded-lg hover:bg-green-700 transition shadow-sm animate-pulse">⚡ 一鍵全員 +20 分</button>`;
+                    }
+                }
 
                 card.innerHTML = `
                     <div class="w-full space-y-3">
@@ -1202,8 +1244,11 @@
                             <div class="flex justify-between items-center">
                                 <span class="text-xs font-black text-gray-800">🗳️ 台下觀眾線上競猜統計（共 ${allVoters.length} 人投票）</span>
                             </div>
-                            <div class="bg-green-50 border border-green-200 rounded-xl p-2.5">
-                                <p class="text-xs font-bold text-green-800 mb-1">🎯 猜中臥底名單（可自行至排行榜 +20 分）：</p>
+                            <div class="bg-green-50 border border-green-200 rounded-xl p-2.5 space-y-1.5">
+                                <div class="flex justify-between items-center gap-2">
+                                    <p class="text-xs font-bold text-green-800">🎯 猜中臥底名單：</p>
+                                    ${awardBtnHtml}
+                                </div>
                                 <p class="text-sm font-black text-green-700">
                                     ${correctVoters.length > 0 ? correctVoters.join('、') : '<span class="text-xs font-normal text-gray-400">尚無人猜中或等待觀眾投票中...</span>'}
                                 </p>

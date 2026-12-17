@@ -42,7 +42,7 @@
         <div class="max-w-5xl mx-auto px-3.5 py-2 grid grid-cols-2 sm:flex gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium border-t border-gray-100 bg-gray-50/70 sm:bg-transparent">
             <button onclick="switchTab('flow')" id="tab-flow" class="nav-btn active px-3 py-2 sm:px-3.5 rounded-xl transition text-center">📋 流程與摸彩</button>
             <button onclick="switchTab('games')" id="tab-games" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎮 遊戲機制</button>
-            <button onclick="switchTab('bonus')" id="tab-bonus" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-amber-800 bg-amber-50 sm:bg-amber-50/80 border border-amber-200 hover:bg-amber-100 transition text-center font-bold">🔥 加碼賽</button>
+            <button onclick="switchTab('bonus')" id="tab-bonus" class="nav-btn bonus-feature hidden px-3 py-2 sm:px-3.5 rounded-xl text-amber-800 bg-amber-50 sm:bg-amber-50/80 border border-amber-200 hover:bg-amber-100 transition text-center font-bold">🔥 加碼賽</button>
             <button onclick="switchTab('teams')" id="tab-teams" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎲 隨機分組</button>
             <button onclick="switchTab('scoreboard')" id="tab-scoreboard" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🏆 排行榜</button>
             <button onclick="switchTab('draw')" id="tab-draw" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎰 線上抽籤</button>
@@ -51,7 +51,7 @@
 
     <main class="max-w-5xl mx-auto px-3.5 sm:px-4 pt-4 sm:pt-6 flex-grow w-full">
 
-        <!-- 身份選擇 -->
+        <!-- 身份選擇與主持人控制列 -->
         <div class="bg-white p-3.5 sm:p-4 rounded-2xl card-shadow border border-gray-100 mb-5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2.5">
             <div class="text-xs sm:text-sm">
                 <span class="font-bold text-gray-800">📲 請選擇您的姓名綁定手機身份：</span>
@@ -63,6 +63,7 @@
                 </select>
                 <button onclick="toggleManagePlayersModal()" class="host-only hidden bg-gray-800 text-white px-3 py-2.5 rounded-xl text-xs font-bold shrink-0 flex-1 sm:flex-none">⚙️ 管理名單</button>
                 <button onclick="resetAllGameData()" class="host-only hidden bg-blue-600 text-white px-3 py-2.5 rounded-xl text-xs font-bold shrink-0 shadow-sm hover:bg-blue-700 flex-1 sm:flex-none">🧹 一鍵清空重置</button>
+                <button onclick="toggleBonusUnlock()" id="toggleBonusUnlockBtn" class="host-only hidden bg-amber-500 text-gray-900 px-3 py-2.5 rounded-xl text-xs font-black shrink-0 shadow-sm hover:bg-amber-400 flex-1 sm:flex-none">🔓 啟動加碼賽</button>
             </div>
         </div>
 
@@ -113,7 +114,7 @@
                             <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">隨機抽出「題目＋指定表演方式」，180秒內每猜對 1 題全隊每人各得 30 分！</p>
                         </div>
                     </div>
-                    <div class="flex gap-3 sm:gap-4 items-start">
+                    <div class="flex gap-3 sm:gap-4 items-start bonus-feature hidden">
                         <span class="w-7 h-7 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">★</span>
                         <div>
                             <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">終極加碼賽</span>
@@ -306,7 +307,7 @@
                     <button onclick="changeScoreSort('uc')" id="sortBtn-uc" class="sort-btn py-2 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center transition">🕵️ 臥底</button>
                     <button onclick="changeScoreSort('ch')" id="sortBtn-ch" class="sort-btn py-2 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center transition">🙌 比手</button>
                     <button onclick="changeScoreSort('re')" id="sortBtn-re" class="sort-btn py-2 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center transition">🎭 接力</button>
-                    <button onclick="changeScoreSort('bo')" id="sortBtn-bo" class="sort-btn py-2 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center transition">🔥 加碼</button>
+                    <button onclick="changeScoreSort('bo')" id="sortBtn-bo" class="sort-btn bonus-feature hidden py-2 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center transition">🔥 加碼</button>
                 </div>
                 <div class="overflow-x-auto -mx-1 sm:mx-0">
                     <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
@@ -317,7 +318,7 @@
                                 <th class="py-2.5 px-1 sm:p-3 text-center">臥底</th>
                                 <th class="py-2.5 px-1 sm:p-3 text-center">比手</th>
                                 <th class="py-2.5 px-1 sm:p-3 text-center">接力</th>
-                                <th class="py-2.5 px-1 sm:p-3 text-center text-amber-700">加碼</th>
+                                <th class="py-2.5 px-1 sm:p-3 text-center text-amber-700 bonus-feature hidden">加碼</th>
                                 <th class="py-2.5 px-1 sm:p-3 font-bold text-crimson text-right sm:text-center">總分</th>
                                 <th class="py-2.5 px-1 sm:p-3 host-only hidden text-center">操作</th>
                             </tr>
@@ -419,7 +420,6 @@
     </div>
 
     <script>
-
         const firebaseConfig = {
             apiKey: "AIzaSyDxjghJe3PDp9R3ni9wx09ZDXd6tgT2t4Y",
             authDomain: "youth-cpas-2026.firebaseapp.com",
@@ -490,6 +490,7 @@
 
         let myIdentity = localStorage.getItem('youth_user_identity') || '';
         let isHost = false;
+        let isBonusUnlocked = false;
         let editingPlayerName = '';
         let currentDrawCat = 'over1';
         let relayTimerInterval = null;
@@ -576,6 +577,36 @@
             { cat: "職場爆笑", a: "年終獎金", b: "尾牙抽獎" }, { cat: "職場爆笑", a: "特休", b: "病假" }, { cat: "職場爆笑", a: "加薪", b: "升遷" },
             { cat: "職場爆笑", a: "報帳", b: "請款" }, { cat: "抽象概念", a: "單戀", b: "曖昧" }, { cat: "抽象概念", a: "減肥", b: "健身" }
         ];
+
+        // --- 加碼賽全場解鎖開關（預設隱藏） ---
+        function toggleBonusUnlock() {
+            if (!isHost) return;
+            const next = !isBonusUnlocked;
+            db.ref('config/bonusUnlocked').set(next);
+            showToast(next ? '🎉 已向全場啟動「加碼賽」與排行榜加碼欄！' : '🙈 已將「加碼賽」重新隱藏');
+        }
+
+        db.ref('config/bonusUnlocked').on('value', (snap) => {
+            isBonusUnlocked = !!snap.val();
+            const btn = document.getElementById('toggleBonusUnlockBtn');
+            if (btn) {
+                btn.innerText = isBonusUnlocked ? '🙈 隱藏加碼賽' : '🔓 啟動加碼賽';
+                btn.className = isBonusUnlocked
+                    ? 'host-only ' + (isHost ? '' : 'hidden') + ' bg-gray-600 text-white px-3 py-2.5 rounded-xl text-xs font-black shrink-0 shadow-sm flex-1 sm:flex-none'
+                    : 'host-only ' + (isHost ? '' : 'hidden') + ' bg-amber-500 text-gray-900 px-3 py-2.5 rounded-xl text-xs font-black shrink-0 shadow-sm hover:bg-amber-400 flex-1 sm:flex-none';
+            }
+            document.querySelectorAll('.bonus-feature').forEach(el => {
+                if (isBonusUnlocked) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+            if (!isBonusUnlocked) {
+                if (document.getElementById('page-bonus') && !document.getElementById('page-bonus').classList.contains('hidden')) {
+                    switchTab('flow');
+                }
+                if (currentScoreSort === 'bo') changeScoreSort('total');
+            }
+            renderScoreboard(lastScoresData);
+        });
 
         // --- Firebase 動態名單監聽 ---
         db.ref('config/playersData').on('value', (snap) => {
@@ -688,6 +719,7 @@
             db.ref('games/charades').set(null);
             db.ref('games/relay').set(null);
             db.ref('games/storeGuess').set({ currentIndex: 0, showImage: false, buzzOpen: false, revealed: false, buzzers: {} });
+            db.ref('config/bonusUnlocked').set(false);
             db.ref('draws/over1').set({ remaining: [], drawn: [], latest: null });
             db.ref('draws/under1').set({ remaining: [], drawn: [], latest: null });
             lastScoreAction = null; hostPeekStoreAnswer = false;
@@ -994,7 +1026,7 @@
             grid.innerHTML = teams.length === 0 ? `<p class="text-sm text-gray-400 col-span-2 text-center py-4">等待主持人洗牌分組...</p>` : teams.map((m, i) => `<div class="bg-gray-50 p-4 rounded-2xl border"><h4 class="font-bold text-crimson text-sm mb-2">第 ${i + 1} 隊</h4><div class="flex flex-wrap gap-1.5">${m.map(n => `<span class="bg-white border px-2.5 py-1 rounded-lg text-xs font-bold">${n}</span>`).join('')}</div></div>`).join('');
         });
 
-        // --- 排行榜 ---
+        // --- 排行榜（含加碼欄動態隱藏／顯示） ---
         let lastScoresData = {};
         function changeScoreSort(k) {
             currentScoreSort = k;
@@ -1005,9 +1037,11 @@
         function renderScoreboard(data) {
             const list = GAME_PLAYERS.map(name => {
                 const r = data[name] || { uc: 0, ch: 0, re: 0, bo: 0 };
-                return { name, uc: r.uc || 0, ch: r.ch || 0, re: r.re || 0, bo: r.bo || 0, total: (r.uc || 0) + (r.ch || 0) + (r.re || 0) + (r.bo || 0) };
+                const uc = r.uc || 0, ch = r.ch || 0, re = r.re || 0, bo = r.bo || 0;
+                const total = isBonusUnlocked ? (uc + ch + re + bo) : (uc + ch + re);
+                return { name, uc, ch, re, bo, total };
             }).sort((a, b) => (b[currentScoreSort] - a[currentScoreSort]) || (b.total - a.total));
-            document.getElementById('scoreboardTableBody').innerHTML = list.map((p, i) => `<tr><td class="py-2.5 px-1 sm:p-3 font-bold">${i + 1}</td><td class="py-2.5 px-1 sm:p-3 font-bold">${p.name}</td><td class="py-2.5 px-1 sm:p-3 text-center">${p.uc}</td><td class="py-2.5 px-1 sm:p-3 text-center">${p.ch}</td><td class="py-2.5 px-1 sm:p-3 text-center">${p.re}</td><td class="py-2.5 px-1 sm:p-3 text-center text-amber-700 font-bold">${p.bo}</td><td class="py-2.5 px-1 sm:p-3 font-black text-crimson text-right sm:text-center">${p.total}</td><td class="py-2.5 px-1 sm:p-3 host-only ${isHost ? '' : 'hidden'} text-center"><button onclick="openEditScoreModal('${p.name}', ${p.uc}, ${p.ch}, ${p.re}, ${p.bo})" class="bg-gray-800 text-white px-2 py-1 rounded text-[10px]">修改</button></td></tr>`).join('');
+            document.getElementById('scoreboardTableBody').innerHTML = list.map((p, i) => `<tr><td class="py-2.5 px-1 sm:p-3 font-bold">${i + 1}</td><td class="py-2.5 px-1 sm:p-3 font-bold">${p.name}</td><td class="py-2.5 px-1 sm:p-3 text-center">${p.uc}</td><td class="py-2.5 px-1 sm:p-3 text-center">${p.ch}</td><td class="py-2.5 px-1 sm:p-3 text-center">${p.re}</td><td class="py-2.5 px-1 sm:p-3 text-center text-amber-700 font-bold bonus-feature ${isBonusUnlocked ? '' : 'hidden'}">${p.bo}</td><td class="py-2.5 px-1 sm:p-3 font-black text-crimson text-right sm:text-center">${p.total}</td><td class="py-2.5 px-1 sm:p-3 host-only ${isHost ? '' : 'hidden'} text-center"><button onclick="openEditScoreModal('${p.name}', ${p.uc}, ${p.ch}, ${p.re}, ${p.bo})" class="bg-gray-800 text-white px-2 py-1 rounded text-[10px]">修改</button></td></tr>`).join('');
         }
         function openEditScoreModal(n, uc, ch, re, bo) {
             editingPlayerName = n; document.getElementById('editScorePlayerName').innerText = n;

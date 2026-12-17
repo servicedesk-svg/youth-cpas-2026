@@ -40,13 +40,14 @@
             </div>
         </div>
 
-        <!-- 導覽頁籤 -->
+        <!-- 導覽頁籤（含獨立「🔥 加碼賽」頁籤） -->
         <div class="max-w-5xl mx-auto px-3.5 py-2 grid grid-cols-2 sm:flex gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium border-t border-gray-100 bg-gray-50/70 sm:bg-transparent">
-            <button onclick="switchTab('flow')" id="tab-flow" class="nav-btn active px-3 py-2 sm:px-4 rounded-xl transition text-center">📋 盛會流程與摸彩</button>
-            <button onclick="switchTab('games')" id="tab-games" class="nav-btn px-3 py-2 sm:px-4 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎮 遊戲機制與加碼賽</button>
-            <button onclick="switchTab('teams')" id="tab-teams" class="nav-btn px-3 py-2 sm:px-4 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎲 團隊隨機分組器</button>
-            <button onclick="switchTab('scoreboard')" id="tab-scoreboard" class="nav-btn px-3 py-2 sm:px-4 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🏆 個人積分排行榜</button>
-            <button onclick="switchTab('draw')" id="tab-draw" class="nav-btn col-span-2 sm:col-span-1 px-3 py-2 sm:px-4 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎰 老闆線上抽籤筒</button>
+            <button onclick="switchTab('flow')" id="tab-flow" class="nav-btn active px-3 py-2 sm:px-3.5 rounded-xl transition text-center">📋 流程與摸彩</button>
+            <button onclick="switchTab('games')" id="tab-games" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎮 遊戲機制</button>
+            <button onclick="switchTab('bonus')" id="tab-bonus" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-amber-800 bg-amber-50 sm:bg-amber-50/80 border border-amber-200 hover:bg-amber-100 transition text-center font-bold">🔥 加碼賽</button>
+            <button onclick="switchTab('teams')" id="tab-teams" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎲 隨機分組</button>
+            <button onclick="switchTab('scoreboard')" id="tab-scoreboard" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🏆 排行榜</button>
+            <button onclick="switchTab('draw')" id="tab-draw" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎰 線上抽籤</button>
         </div>
     </header>
 
@@ -119,14 +120,14 @@
                         <div>
                             <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">終極加碼賽</span>
                             <h3 class="font-bold text-gray-800 mt-1 text-sm sm:text-base">看店面猜店名（即時搶答）</h3>
-                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">20 家去招牌店面圖大挑戰！主持人開放搶答後，依手機按下的先後順序作答，揭曉時同步切換有字原版圖！</p>
+                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">20 家去招牌店面圖大挑戰！請點選上方「<strong>🔥 加碼賽</strong>」專屬頁籤進行大畫面搶答，揭曉時同步切換有字原版圖！</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 頁籤二：遊戲機制與工具 -->
+        <!-- 頁籤二：遊戲機制與工具（三大主遊戲） -->
         <section id="page-games" class="space-y-6 hidden">
             
             <!-- 1. 誰是臥底 -->
@@ -270,78 +271,74 @@
                 </div>
             </div>
 
-            <!-- 4. 加碼賽：看店面猜店名（即時搶答 + 揭曉切換 _ans 原版圖） -->
+        </section>
+
+        <!-- 獨立頁籤：🔥 加碼賽（預設隱藏圖片 + 大畫面看店面猜店名） -->
+        <section id="page-bonus" class="space-y-4 hidden">
             <div class="bg-white p-4 sm:p-6 rounded-3xl card-shadow border-2 border-amber-300 space-y-4">
-                <div class="flex justify-between items-center">
-                    <h3 class="text-base sm:text-lg font-bold text-gray-900">🔥 加碼賽：看店面猜店名</h3>
-                    <span class="text-xs bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full">即時搶答賽</span>
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <h2 class="text-lg sm:text-xl font-black text-gray-900 flex items-center gap-2">🔥 加碼賽：看店面猜店名</h2>
+                    <div class="flex items-center gap-2 text-xs font-bold">
+                        <span id="storeQuestionBadge" class="bg-gray-800 text-white px-3 py-1 rounded-full">第 00 題（測試題）</span>
+                        <span id="storeBuzzStatusBadge" class="bg-gray-200 text-gray-600 px-3 py-1 rounded-full">🔒 搶答尚未開放</span>
+                    </div>
                 </div>
 
-                <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200 text-xs text-gray-700 space-y-1">
-                    <div class="font-bold text-amber-900">📜 遊戲規則：</div>
-                    <p>畫面上顯示<strong>去掉招牌文字</strong>的台灣連鎖店門面圖。等主持人按下<strong>「🚦 開放搶答」</strong>後，手機搶答鈕立即解鎖，依系統收到點擊的<strong>先後順序</strong>輪流作答，答錯換下一位！揭曉答案時全場將同步切換成<strong>有字原版圖</strong>。</p>
+                <!-- 主持人專屬控制列（新增「🎬 顯示圖片」按鈕） -->
+                <div class="host-only hidden bg-pink-50 p-3.5 rounded-2xl border border-pink-200 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-xs text-crimson">👑 主持人控場：切換題目與搶答開關</span>
+                        <select id="storeQuestionSelect" onchange="selectStoreQuestion(this.value)" class="border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs bg-white font-bold"></select>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <button onclick="prevStoreQuestion()" class="bg-gray-700 text-white py-2.5 rounded-xl text-xs font-bold">⬅️ 上一題</button>
+                        <button onclick="nextStoreQuestion()" class="bg-gray-800 text-white py-2.5 rounded-xl text-xs font-bold">下一題 ➡️</button>
+                        <button onclick="toggleStoreImageVisible()" id="storeImgToggleBtn" class="bg-blue-600 text-white py-2.5 rounded-xl text-xs font-black shadow-sm">🎬 顯示圖片</button>
+                        <button onclick="toggleStoreBuzzOpen()" id="storeBuzzToggleBtn" class="bg-emerald-600 text-white py-2.5 rounded-xl text-xs font-black shadow-sm">🚦 開放搶答</button>
+                        <button onclick="toggleStoreReveal()" id="storeRevealBtn" class="bg-crimson text-white py-2.5 rounded-xl text-xs font-black shadow-sm col-span-2 sm:col-span-1">📢 揭曉答案</button>
+                    </div>
                 </div>
 
-                <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-                    <!-- 左側：圖片展示、主持人切題與手機搶答區 -->
-                    <div class="flex-1 space-y-3.5">
-                        
-                        <!-- 主持人專屬控制列 -->
-                        <div class="host-only hidden bg-pink-50 p-3.5 rounded-2xl border border-pink-200 space-y-2.5">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="font-bold text-xs text-crimson">👑 主持人控場：切換題目與搶答開關</span>
-                                <select id="storeQuestionSelect" onchange="selectStoreQuestion(this.value)" class="border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs bg-white font-bold"></select>
-                            </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                                <button onclick="prevStoreQuestion()" class="bg-gray-700 text-white py-2.5 rounded-xl text-xs font-bold">⬅️ 上一題</button>
-                                <button onclick="nextStoreQuestion()" class="bg-gray-800 text-white py-2.5 rounded-xl text-xs font-bold">下一題 ➡️</button>
-                                <button onclick="toggleStoreBuzzOpen()" id="storeBuzzToggleBtn" class="bg-emerald-600 text-white py-2.5 rounded-xl text-xs font-black shadow-sm">🚦 開放搶答</button>
-                                <button onclick="toggleStoreReveal()" id="storeRevealBtn" class="bg-crimson text-white py-2.5 rounded-xl text-xs font-black shadow-sm">📢 揭曉答案</button>
-                            </div>
-                        </div>
+                <!-- 超大店面圖片展示區（預設遮蔽、不預先載入圖片） -->
+                <div class="w-full rounded-2xl overflow-hidden bg-gray-100 border border-gray-300 shadow-inner flex flex-col items-center justify-center relative min-h-[240px] sm:min-h-[380px]">
+                    <div id="storeWaitingBox" class="text-center p-8 space-y-2">
+                        <p class="text-4xl">🙈</p>
+                        <p class="text-base sm:text-lg font-black text-gray-700">準備好了嗎？</p>
+                        <p class="text-xs sm:text-sm text-gray-500 font-bold">等待主持人亮出題目圖片…</p>
+                    </div>
+                    <img id="storeImageDisplay" src="" alt="店面圖" class="hidden w-full h-auto object-contain max-h-[540px]" onerror="handleStoreImgError(this)">
+                    <p id="storeImgErrorMsg" class="hidden text-xs text-red-600 font-bold p-4 text-center"></p>
+                    <span id="storeAnsImgBadge" class="hidden absolute top-3 right-3 bg-crimson text-white text-xs font-black px-3 py-1 rounded-full shadow-lg">✨ 原版有字圖</span>
+                </div>
 
-                        <!-- 題目圖片與答案顯示卡片 -->
-                        <div class="bg-gray-50 p-3.5 sm:p-5 rounded-2xl border border-gray-200 text-center space-y-3">
-                            <div class="flex justify-between items-center text-xs font-bold">
-                                <span id="storeQuestionBadge" class="bg-gray-800 text-white px-3 py-1 rounded-full">第 0 題（測試題）</span>
-                                <span id="storeBuzzStatusBadge" class="bg-gray-200 text-gray-600 px-3 py-1 rounded-full">🔒 搶答尚未開放</span>
-                            </div>
+                <!-- 主持人專屬：預設遮蔽答案（按一下顯示、再按一下隱藏） -->
+                <div class="host-only hidden">
+                    <button onclick="toggleHostPeekStoreAnswer()" id="hostPeekStoreAnswerBtn" class="w-full py-3.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-amber-300 font-bold text-xs sm:text-sm border border-gray-600 transition">
+                        👁️ 點一下顯示答案（僅主持人平板可見）
+                    </button>
+                </div>
 
-                            <div class="w-full max-w-lg mx-auto rounded-2xl overflow-hidden bg-gray-200 border border-gray-300 shadow-inner min-h-[180px] flex items-center justify-center relative">
-                                <img id="storeImageDisplay" src="stores/00.jpg" alt="店面圖" class="w-full h-auto object-contain max-h-[360px]" onerror="this.alt='圖片尚未上傳至 GitHub stores 資料夾'">
-                                <span id="storeAnsImgBadge" class="hidden absolute top-2 right-2 bg-crimson text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow">✨ 原版有字圖</span>
-                            </div>
+                <!-- 全場同步揭曉答案區塊 -->
+                <div id="storeRevealedAnswerBox" class="hidden bg-crimson text-white py-4 px-4 rounded-2xl shadow-lg text-center">
+                    <p class="text-xs text-pink-200 font-bold">🎉 正確答案揭曉</p>
+                    <p id="storeRevealedAnswerText" class="text-3xl sm:text-4xl font-black tracking-wide mt-1"></p>
+                </div>
 
-                            <!-- 主持人專屬：預設遮蔽答案（按一下顯示、再按一下隱藏） -->
-                            <div class="host-only hidden">
-                                <button onclick="toggleHostPeekStoreAnswer()" id="hostPeekStoreAnswerBtn" class="w-full py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-amber-300 font-bold text-xs sm:text-sm border border-gray-600 transition">
-                                    👁️ 點一下顯示答案（僅主持人平板可見）
-                                </button>
-                            </div>
-
-                            <!-- 全場同步揭曉答案區塊 -->
-                            <div id="storeRevealedAnswerBox" class="hidden bg-crimson text-white py-3.5 px-4 rounded-2xl shadow-lg">
-                                <p class="text-xs text-pink-200 font-bold">🎉 正確答案揭曉</p>
-                                <p id="storeRevealedAnswerText" class="text-2xl sm:text-3xl font-black tracking-wide mt-0.5"></p>
-                            </div>
-
-                            <!-- 參賽同仁手機專用：超大搶答按鈕 -->
-                            <div id="playerBuzzArea" class="pt-1">
-                                <button onclick="submitStoreBuzz()" id="playerBuzzBtn" disabled class="w-full py-5 rounded-2xl font-black text-xl tracking-widest transition shadow-md bg-gray-300 text-gray-500 cursor-not-allowed">
-                                    🔒 等待主持人開放搶答…
-                                </button>
-                            </div>
-                        </div>
+                <!-- 下方雙欄：超大搶答按鈕 + 即時搶答排序名單 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch pt-1">
+                    <div class="flex flex-col justify-center">
+                        <button onclick="submitStoreBuzz()" id="playerBuzzBtn" disabled class="w-full h-full min-h-[110px] py-6 rounded-2xl font-black text-xl sm:text-2xl tracking-widest transition shadow-md bg-gray-300 text-gray-500 cursor-not-allowed">
+                            🔒 等待主持人開放搶答…
+                        </button>
                     </div>
 
-                    <!-- 最右側：即時搶答排序名單 & 主持人手動給分區 -->
-                    <div class="lg:w-72 shrink-0 bg-gray-900 text-white p-3.5 sm:p-4 rounded-2xl flex flex-col justify-between gap-3 shadow-lg">
+                    <div class="bg-gray-900 text-white p-4 rounded-2xl flex flex-col justify-between gap-3 shadow-lg">
                         <div class="flex justify-between items-center border-b border-gray-700 pb-2">
                             <span class="text-xs font-black text-amber-400 tracking-wider">⚡ 即時搶答排序名單</span>
-                            <button onclick="clearStoreBuzzers()" class="host-only hidden text-[11px] bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded-lg font-bold">清空重搶</button>
+                            <button onclick="clearStoreBuzzers()" class="host-only hidden text-[11px] bg-gray-700 hover:bg-gray-600 text-gray-200 px-2.5 py-1 rounded-lg font-bold">清空重搶</button>
                         </div>
 
-                        <div id="storeBuzzOrderList" class="space-y-2 flex-grow max-h-72 overflow-y-auto pr-1">
+                        <div id="storeBuzzOrderList" class="space-y-2 flex-grow max-h-60 overflow-y-auto pr-1">
                             <p class="text-xs text-gray-400 text-center py-6">尚無人搶答</p>
                         </div>
 
@@ -351,7 +348,6 @@
                     </div>
                 </div>
             </div>
-
         </section>
 
         <!-- 頁籤三：團隊分組 -->
@@ -553,28 +549,45 @@
 
         // --- 最新最終定案：加碼賽看店面猜店名清單（00 測試題，01~20 固定順序） ---
         const STORE_QUESTIONS = [
-            { num: "00", file: "stores/00.jpg", ansFile: "stores/00_ans.jpg", name: "7-11" },
-            { num: "01", file: "stores/01.jpg", ansFile: "stores/01_ans.jpg", name: "全聯福利中心" },
-            { num: "02", file: "stores/02.jpg", ansFile: "stores/02_ans.jpg", name: "美廉社" },
-            { num: "03", file: "stores/03.jpg", ansFile: "stores/03_ans.jpg", name: "屈臣氏 Watsons" },
-            { num: "04", file: "stores/04.jpg", ansFile: "stores/04_ans.jpg", name: "康是美 COSMED" },
-            { num: "05", file: "stores/05.jpg", ansFile: "stores/05_ans.jpg", name: "寶雅 POYA" },
-            { num: "06", file: "stores/06.jpg", ansFile: "stores/06_ans.jpg", name: "50嵐" },
-            { num: "07", file: "stores/07.jpg", ansFile: "stores/07_ans.jpg", name: "迷客夏 Milksha" },
-            { num: "08", file: "stores/08.jpg", ansFile: "stores/08_ans.jpg", name: "得正 OOLONG TEA" },
-            { num: "09", file: "stores/09.jpg", ansFile: "stores/09_ans.jpg", name: "清心福全" },
-            { num: "10", file: "stores/10.jpg", ansFile: "stores/10_ans.jpg", name: "路易莎 Louisa Coffee" },
-            { num: "11", file: "stores/11.jpg", ansFile: "stores/11_ans.jpg", name: "星巴克 Starbucks" },
-            { num: "12", file: "stores/12.jpg", ansFile: "stores/12_ans.jpg", name: "八方雲集" },
-            { num: "13", file: "stores/13.jpg", ansFile: "stores/13_ans.jpg", name: "麥當勞 McDonald's" },
-            { num: "14", file: "stores/14.jpg", ansFile: "stores/14_ans.jpg", name: "爭鮮迴轉壽司" },
-            { num: "15", file: "stores/15.jpg", ansFile: "stores/15_ans.jpg", name: "藏壽司 Kura Sushi" },
-            { num: "16", file: "stores/16.jpg", ansFile: "stores/16_ans.jpg", name: "摩斯漢堡 MOS Burger" },
-            { num: "17", file: "stores/17.jpg", ansFile: "stores/17_ans.jpg", name: "頂呱呱 TKK" },
-            { num: "18", file: "stores/18.jpg", ansFile: "stores/18_ans.jpg", name: "NET" },
-            { num: "19", file: "stores/19.jpg", ansFile: "stores/19_ans.jpg", name: "UNIQLO" },
-            { num: "20", file: "stores/20.jpg", ansFile: "stores/20_ans.jpg", name: "大創 DAISO" }
+            { num: "00", base: "stores/00", name: "7-11" },
+            { num: "01", base: "stores/01", name: "全聯福利中心" },
+            { num: "02", base: "stores/02", name: "美廉社" },
+            { num: "03", base: "stores/03", name: "屈臣氏 Watsons" },
+            { num: "04", base: "stores/04", name: "康是美 COSMED" },
+            { num: "05", base: "stores/05", name: "寶雅 POYA" },
+            { num: "06", base: "stores/06", name: "50嵐" },
+            { num: "07", base: "stores/07", name: "迷客夏 Milksha" },
+            { num: "08", base: "stores/08", name: "得正 OOLONG TEA" },
+            { num: "09", base: "stores/09", name: "清心福全" },
+            { num: "10", base: "stores/10", name: "路易莎 Louisa Coffee" },
+            { num: "11", base: "stores/11", name: "星巴克 Starbucks" },
+            { num: "12", base: "stores/12", name: "八方雲集" },
+            { num: "13", base: "stores/13", name: "麥當勞 McDonald's" },
+            { num: "14", base: "stores/14", name: "爭鮮迴轉壽司" },
+            { num: "15", base: "stores/15", name: "藏壽司 Kura Sushi" },
+            { num: "16", base: "stores/16", name: "摩斯漢堡 MOS Burger" },
+            { num: "17", base: "stores/17", name: "頂呱呱 TKK" },
+            { num: "18", base: "stores/18", name: "NET" },
+            { num: "19", base: "stores/19", name: "UNIQLO" },
+            { num: "20", base: "stores/20", name: "大創 DAISO" }
         ];
+
+        const IMG_EXT_CANDIDATES = ['.jpg', '.JPG', '.png', '.PNG', '.jpeg'];
+        function handleStoreImgError(imgEl) {
+            const base = imgEl.dataset.basePath;
+            const tryIdx = parseInt(imgEl.dataset.tryIdx || '0') + 1;
+            if (base && tryIdx < IMG_EXT_CANDIDATES.length) {
+                imgEl.dataset.tryIdx = tryIdx;
+                imgEl.src = base + IMG_EXT_CANDIDATES[tryIdx];
+            } else {
+                const msgEl = document.getElementById('storeImgErrorMsg');
+                imgEl.classList.add('hidden');
+                if (msgEl) {
+                    msgEl.innerText = `⚠️ 找不到圖片檔案：${base}.jpg（請確認 GitHub stores 資料夾內是否有該編號圖片且已部署完成）`;
+                    msgEl.classList.remove('hidden');
+                }
+            }
+        }
 
         let PLAYERS_DATA = [...DEFAULT_PLAYERS_DATA];
         let ALL_NAMES = PLAYERS_DATA.map(p => p.name);
@@ -588,7 +601,7 @@
         let currentPromptIndex = 0;
         let lastScoreAction = null;
         let currentScoreSort = 'total';
-        let hostPeekStoreAnswer = false; // 主持人平板預設遮蔽答案
+        let hostPeekStoreAnswer = false;
 
         function showToast(msg) {
             const toast = document.getElementById('toastBanner');
@@ -770,7 +783,6 @@
             const reSel = document.getElementById('relayGuesserSelect');
             reSel.innerHTML = '<option value="">-- 選擇本回合猜題者 --</option>' + GAME_PLAYERS.map(n => `<option value="${n}">${n}</option>`).join('');
 
-            // 初始化加碼賽題目下拉選單
             const stSel = document.getElementById('storeQuestionSelect');
             if (stSel && stSel.options.length === 0) {
                 stSel.innerHTML = STORE_QUESTIONS.map((q, idx) => `<option value="${idx}">${q.num} - ${q.num === '00' ? '測試題' : '正式題'}</option>`).join('');
@@ -825,7 +837,7 @@
         }
 
         function switchTab(tabId) {
-            ['flow', 'games', 'teams', 'scoreboard', 'draw'].forEach(id => {
+            ['flow', 'games', 'bonus', 'teams', 'scoreboard', 'draw'].forEach(id => {
                 document.getElementById(`page-${id}`).classList.add('hidden');
                 document.getElementById(`tab-${id}`).classList.remove('active');
             });
@@ -842,7 +854,7 @@
             db.ref('games/undercover').set(null);
             db.ref('games/charades').set(null);
             db.ref('games/relay').set(null);
-            db.ref('games/storeGuess').set({ currentIndex: 0, buzzOpen: false, revealed: false, buzzers: {} });
+            db.ref('games/storeGuess').set({ currentIndex: 0, showImage: false, buzzOpen: false, revealed: false, buzzers: {} });
             db.ref('usedData').set(null);
             db.ref('draws/over1').set({ remaining: [], drawn: [], latest: null });
             db.ref('draws/under1').set({ remaining: [], drawn: [], latest: null });
@@ -971,627 +983,4 @@
             });
         }
 
-        function revealUndercoverAnswer() { db.ref('games/undercover/revealed').set(true); }
-        function castVote(targetPlayer) {
-            if (!myIdentity) return alert('請先選擇您的姓名！');
-            if (lastUCData && lastUCData.selectedPlayers.includes(myIdentity)) return alert('上場同仁無法參與台下投票競猜！');
-            if (isBossUser() || isHostIdentityUser()) return alert('老闆／主持人不參與競猜喔！');
-            db.ref(`games/undercover/votes/${myIdentity}`).set(targetPlayer);
-        }
-
-        function switchPrompt(direction) {
-            if (!lastUCData || !lastUCData.category) return;
-            const list = UC_HOST_PROMPTS[lastUCData.category] || UC_HOST_PROMPTS["生活3C"];
-            currentPromptIndex = (currentPromptIndex + direction + list.length) % list.length;
-            renderUndercoverCard(lastUCData);
-        }
-
-        function renderUCQuickScoreButtons(data) {
-            const container = document.getElementById('ucQuickScoreButtons');
-            if (!container) return;
-            if (!data || data.status !== 'playing') {
-                container.innerHTML = `<p class="text-xs text-gray-400 text-center">開牌後顯示結算按鈕</p>`;
-                return;
-            }
-            const civs = data.selectedPlayers.filter(p => p !== data.spyName);
-            const spy = data.spyName;
-            const votes = data.votes || {};
-            const correctVoters = Object.keys(votes).filter(voter => votes[voter] === spy);
-
-            container.innerHTML = `
-                <button onclick='ucWinCivilians(${JSON.stringify(civs)})' class="w-full py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition">
-                    🎉 平民勝<br><span class="text-[10px] font-normal text-emerald-100">${civs.join('、')} 各+100</span>
-                </button>
-                <button onclick='ucWinSpy(${JSON.stringify([spy])})' class="w-full py-2.5 px-2 rounded-xl bg-crimson hover:bg-red-600 text-white font-bold text-xs shadow transition">
-                    🕵️ 臥底勝<br><span class="text-[10px] font-normal text-pink-100">${spy} +150</span>
-                </button>
-                <button onclick='ucBonusVoters(${JSON.stringify(correctVoters)})' class="w-full py-2.5 px-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-900 font-bold text-xs shadow transition">
-                    🗳️ 猜中投票<br><span class="text-[10px] font-normal text-gray-800">${correctVoters.length}人 各+20</span>
-                </button>
-            `;
-        }
-
-        function ucWinCivilians(civs) { quickAddPoints(civs, 'uc', 100, '平民抓出臥底'); }
-        function ucWinSpy(spyArr) { quickAddPoints(spyArr, 'uc', 150, '臥底存活獲勝'); }
-        function ucBonusVoters(voters) {
-            if (!voters || voters.length === 0) return alert('本局沒有台下觀眾猜中臥底喔！');
-            quickAddPoints(voters, 'uc', 20, `猜中投票 ${voters.length}人`);
-        }
-
-        db.ref('games/undercover').on('value', (snap) => {
-            lastUCData = snap.val();
-            lastUCVotes = (lastUCData && lastUCData.votes) ? lastUCData.votes : {};
-            renderUndercoverCard(lastUCData);
-            renderUCQuickScoreButtons(lastUCData);
-        });
-
-        function renderUndercoverCard(data) {
-            const card = document.getElementById('undercoverDisplayCard');
-            if (!data) { card.innerHTML = `<p class="text-sm text-gray-400">等待主持人啟動遊戲...</p>`; return; }
-
-            if (data.status === 'lobby') {
-                card.innerHTML = `<p class="text-sm font-bold text-gray-800">⏳ 邀請已發送，請以下上場同仁準備：</p><p class="text-crimson font-black mt-2 text-lg">${data.selectedPlayers.join('、')}</p>`;
-                return;
-            }
-
-            const voteCounts = {};
-            data.selectedPlayers.forEach(p => voteCounts[p] = 0);
-            Object.values(lastUCVotes).forEach(t => { if (voteCounts[t] !== undefined) voteCounts[t]++; });
-            const myVote = lastUCVotes[myIdentity] || '';
-
-            const promptList = UC_HOST_PROMPTS[data.category] || UC_HOST_PROMPTS["生活3C"];
-            const currentPrompt = promptList[currentPromptIndex] || promptList[0];
-
-            const isPlaying = data.selectedPlayers.includes(myIdentity);
-            if (isPlaying) {
-                const myWord = data.roles[myIdentity];
-                let revealHtml = data.revealed ? `<div class="mt-4 pt-3 border-t border-pink-200 w-full"><p class="text-sm font-bold text-crimson">本局臥底是：${data.spyName}</p><p class="text-xs text-gray-600 mt-1">平民詞：【${data.civilianWord}】 / 臥底詞：【${data.spyWord}】</p></div>` : '';
-                card.innerHTML = `
-                    <p class="text-xs text-gray-500 font-bold mb-1">【你的專屬秘密詞彙】</p>
-                    <p class="text-4xl font-black text-crimson tracking-widest bg-pink-soft px-6 py-4 rounded-2xl border-2 border-crimson my-1 shadow-sm">${myWord}</p>
-                    <p class="text-xs text-gray-400 mt-1">類別提示：${data.category}（切勿說出題目文字！）</p>
-                    ${revealHtml}
-                `;
-            } else if (isHost) {
-                let revealBtn = data.revealed ? 
-                    `<span class="text-xs bg-green-100 text-green-700 font-bold px-3 py-1 rounded-full mt-2 inline-block">✅ 已向全場公佈答案</span>` : 
-                    `<button onclick="revealUndercoverAnswer()" class="mt-3 bg-gray-800 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm hover:bg-gray-900">公佈本局答案與臥底</button>`;
-                let voterList = Object.entries(lastUCVotes).map(([v, t]) => `${v}→${t}`).join(' / ') || '尚無人投票';
-
-                card.innerHTML = `
-                    <div class="w-full space-y-2.5 text-left">
-                        <div class="text-xs font-bold text-crimson text-center">👑 主持人監控視角</div>
-                        <div class="bg-white p-3 rounded-xl border border-gray-200 flex justify-between text-xs">
-                            <span>平民詞：<strong class="text-gray-900">${data.civilianWord}</strong></span>
-                            <span>臥底詞：<strong class="text-crimson">${data.spyWord} (${data.spyName})</strong></span>
-                        </div>
-                        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-1.5">
-                            <div class="flex justify-between items-center text-[11px] font-bold text-amber-800">
-                                <span>🎤 主持人救場提問（${data.category}）</span>
-                                <span>${currentPromptIndex + 1} / ${promptList.length}</span>
-                            </div>
-                            <p class="text-xs font-bold text-gray-800 bg-white p-2.5 rounded-lg border border-amber-100">${currentPrompt}</p>
-                            <div class="flex gap-2 justify-end pt-1">
-                                <button onclick="switchPrompt(-1)" class="text-[11px] bg-white border border-amber-300 px-2.5 py-1 rounded-lg font-bold text-amber-900">上一題</button>
-                                <button onclick="switchPrompt(1)" class="text-[11px] bg-amber-600 text-white px-2.5 py-1 rounded-lg font-bold">下一題提示</button>
-                            </div>
-                        </div>
-                        <div class="bg-pink-50 p-2.5 rounded-xl border border-pink-100 text-xs">
-                            <span class="font-bold text-gray-700">台下即時投票：</span><span class="text-gray-600">${voterList}</span>
-                        </div>
-                        <div class="text-center">${revealBtn}</div>
-                    </div>
-                `;
-            } else {
-                const isBossOrHost = isBossUser() || isHostIdentityUser();
-                let voteGrid = data.selectedPlayers.map(p => {
-                    const isSelected = (myVote === p);
-                    const btnStyle = isSelected ? 'bg-crimson text-white border-crimson' : 'bg-white text-gray-800 border-gray-300 hover:bg-pink-50';
-                    return `<button onclick="castVote('${p}')" class="p-2.5 rounded-xl border font-bold text-xs transition ${btnStyle} ${isBossOrHost ? 'opacity-60 pointer-events-none' : ''}">
-                        <div>${p}</div><div class="text-[10px] ${isSelected ? 'text-pink-100' : 'text-crimson'} mt-0.5">${voteCounts[p]} 票</div>
-                    </button>`;
-                }).join('');
-
-                let answerReveal = data.revealed ? `<div class="mt-3 p-3 bg-white rounded-xl border border-gray-200 text-xs"><strong class="text-crimson">揭曉！臥底是 ${data.spyName}</strong><br>平民詞：${data.civilianWord} / 臥底詞：${data.spyWord}</div>` : '';
-                card.innerHTML = `
-                    <p class="text-sm font-bold text-gray-800">🎭 台下觀眾同步投票競猜！</p>
-                    <p class="text-xs text-gray-500 mt-1">類別：<strong class="text-crimson">${data.category}</strong>（猜中每人加 20 分！）</p>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full mt-3">${voteGrid}</div>
-                    ${myVote ? `<p class="text-xs text-green-600 font-bold mt-2">✅ 您已投給：【${myVote}】</p>` : ''}
-                    ${answerReveal}
-                `;
-            }
-        }
-
-        // --- 遊戲二：比手畫腳 ---
-        let lastCHData = null;
-        function drawCharadesTopic() {
-            const cbs = document.querySelectorAll('.ch-player-cb:checked');
-            const guessers = Array.from(cbs).map(c => c.value);
-            if (guessers.length === 0) return alert('請至少勾選 1 位猜題者（系統將為其遮蔽題目）');
-
-            db.ref('usedData/charades').once('value', snap => {
-                const used = snap.val() || [];
-                let avail = CHARADES_BANK.filter(w => !used.includes(w));
-                if (avail.length === 0) { avail = CHARADES_BANK; db.ref('usedData/charades').set([]); }
-                const word = avail[Math.floor(Math.random() * avail.length)];
-                db.ref('usedData/charades').push(word);
-                db.ref('games/charades').set({ topic: word, guessers: guessers, updatedAt: Date.now() });
-            });
-        }
-        db.ref('games/charades').on('value', (snap) => { lastCHData = snap.val(); renderCharadesCard(lastCHData); });
-        function renderCharadesCard(data) {
-            const card = document.getElementById('charadesDisplayCard');
-            if (!data) { card.innerHTML = `<p class="text-sm text-gray-400">等待主持人抽題...</p>`; return; }
-            if (data.guessers && data.guessers.includes(myIdentity)) {
-                card.innerHTML = `<p class="text-xl font-black text-gray-800">🙈 遮蔽模式中</p><p class="text-xs text-gray-500 mt-1">你是本回合猜題者，請專心看隊友表演回答！</p>`;
-            } else {
-                card.innerHTML = `<p class="text-xs text-gray-500 font-bold mb-1">本回合題目：</p><p class="text-4xl font-black text-crimson tracking-widest bg-pink-soft px-6 py-4 rounded-2xl border-2 border-crimson my-1 shadow-sm">${data.topic}</p>`;
-            }
-        }
-
-        // --- 遊戲三：接力猜詞表演 ---
-        let lastREData = null;
-        function updateRelayGuesser() { const guesser = document.getElementById('relayGuesserSelect').value; db.ref('games/relay/guesser').set(guesser); }
-        function relayStartOrNextBoth() {
-            const guesser = document.getElementById('relayGuesserSelect').value;
-            if (!guesser) return alert('請先選擇本回合猜題者（將為其遮蔽題目）！');
-            db.ref('usedData/charades').once('value', snap => {
-                const used = snap.val() || [];
-                let avail = CHARADES_BANK.filter(w => !used.includes(w));
-                if (avail.length === 0) { avail = CHARADES_BANK; db.ref('usedData/charades').set([]); }
-                const word = avail[Math.floor(Math.random() * avail.length)];
-                const method = RELAY_METHODS[Math.floor(Math.random() * RELAY_METHODS.length)];
-                db.ref('usedData/charades').push(word);
-
-                db.ref('games/relay').once('value', rSnap => {
-                    const cur = rSnap.val() || {};
-                    let endTime = cur.timerEndTime;
-                    if (!endTime || endTime < Date.now()) { endTime = Date.now() + 180 * 1000; }
-                    db.ref('games/relay').set({ topic: word, method: method, guesser: guesser, timerEndTime: endTime, updatedAt: Date.now() });
-                });
-            });
-        }
-        function relayChangeTopicOnly() {
-            db.ref('usedData/charades').once('value', snap => {
-                const used = snap.val() || [];
-                let avail = CHARADES_BANK.filter(w => !used.includes(w));
-                if (avail.length === 0) { avail = CHARADES_BANK; db.ref('usedData/charades').set([]); }
-                const word = avail[Math.floor(Math.random() * avail.length)];
-                db.ref('usedData/charades').push(word);
-                db.ref('games/relay/topic').set(word);
-            });
-        }
-        function relayChangeMethodOnly() {
-            const method = RELAY_METHODS[Math.floor(Math.random() * RELAY_METHODS.length)];
-            db.ref('games/relay/method').set(method);
-        }
-        function relayResetTimer() { db.ref('games/relay/timerEndTime').set(Date.now() + 180 * 1000); }
-
-        db.ref('games/relay').on('value', (snap) => {
-            lastREData = snap.val();
-            renderRelayCard(lastREData);
-            handleRelayTimer(lastREData ? lastREData.timerEndTime : null);
-        });
-
-        function handleRelayTimer(endTime) {
-            clearInterval(relayTimerInterval);
-            const display = document.getElementById('relayTimerDisplay');
-            if (!endTime) { display.innerHTML = `180 <span class="text-xs font-normal text-gray-400">秒</span>`; display.className = "text-2xl sm:text-3xl font-black tracking-widest font-mono text-white"; return; }
-            function tick() {
-                const remain = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
-                if (remain === 0) {
-                    display.innerHTML = `0 <span class="text-xs font-normal text-red-200">秒 (時間到!)</span>`;
-                    display.className = "text-2xl sm:text-3xl font-black tracking-widest font-mono text-red-500 animate-pulse";
-                    clearInterval(relayTimerInterval);
-                } else {
-                    display.innerHTML = `${remain} <span class="text-xs font-normal text-gray-400">秒</span>`;
-                    display.className = remain <= 30 ? "text-2xl sm:text-3xl font-black tracking-widest font-mono text-amber-400" : "text-2xl sm:text-3xl font-black tracking-widest font-mono text-white";
-                }
-            }
-            tick();
-            relayTimerInterval = setInterval(tick, 500);
-        }
-
-        function renderRelayCard(data) {
-            const card = document.getElementById('relayDisplayCard');
-            if (!data || !data.topic) { card.innerHTML = `<p class="text-sm text-gray-400">等待主持人按下「開始 / 換題+演法」...</p>`; return; }
-            if (data.guesser && data.guesser === myIdentity) {
-                card.innerHTML = `<p class="text-xl font-black text-gray-800">🙈 遮蔽模式中</p><p class="text-xs text-gray-500 mt-1">你是本回合猜題者，請專心看隊友表演回答！</p>`;
-            } else {
-                card.innerHTML = `
-                    <div class="w-full space-y-2.5">
-                        <div>
-                            <p class="text-xs text-gray-500 font-bold mb-1">【題目】</p>
-                            <p class="text-4xl font-black text-crimson tracking-widest bg-pink-soft px-6 py-4 rounded-2xl border-2 border-crimson shadow-sm">${data.topic}</p>
-                        </div>
-                        <div class="pt-1">
-                            <p class="text-xs text-gray-500 font-bold mb-1">【指定表演方式】</p>
-                            <span class="inline-block bg-gray-800 text-amber-300 font-black px-5 py-2.5 rounded-2xl text-base shadow-md">${data.method || ''}</span>
-                        </div>
-                    </div>
-                `;
-            }
-        }
-
-        // --- 遊戲四（加碼賽）：看店面猜店名（即時搶答 + 揭曉切換 _ans 原版圖） ---
-        let lastStoreData = { currentIndex: 0, buzzOpen: false, revealed: false, buzzers: {} };
-
-        function selectStoreQuestion(idxStr) {
-            if (!isHost) return;
-            const idx = parseInt(idxStr);
-            hostPeekStoreAnswer = false; // 切換題目自動重蓋遮罩
-            db.ref('games/storeGuess').set({
-                currentIndex: idx,
-                buzzOpen: false,
-                revealed: false,
-                buzzers: {}
-            });
-        }
-        function prevStoreQuestion() {
-            if (!isHost) return;
-            const next = Math.max(0, (lastStoreData.currentIndex || 0) - 1);
-            selectStoreQuestion(next);
-        }
-        function nextStoreQuestion() {
-            if (!isHost) return;
-            const next = Math.min(STORE_QUESTIONS.length - 1, (lastStoreData.currentIndex || 0) + 1);
-            selectStoreQuestion(next);
-        }
-        function toggleStoreBuzzOpen() {
-            if (!isHost) return;
-            const next = !lastStoreData.buzzOpen;
-            db.ref('games/storeGuess/buzzOpen').set(next);
-            showToast(next ? '🚦 已開放全場搶答！' : '🔒 已鎖定搶答！');
-        }
-        function toggleStoreReveal() {
-            if (!isHost) return;
-            const next = !lastStoreData.revealed;
-            db.ref('games/storeGuess/revealed').set(next);
-            if (next) showToast('📢 已揭曉答案並切換原版有字圖！');
-        }
-        function clearStoreBuzzers() {
-            if (!isHost) return;
-            db.ref('games/storeGuess/buzzers').set({});
-            showToast('🔄 已清空搶答名單');
-        }
-        // 主持人平板單鍵顯示/隱藏答案
-        function toggleHostPeekStoreAnswer() {
-            if (!isHost) return;
-            hostPeekStoreAnswer = !hostPeekStoreAnswer;
-            renderStoreGuessView(lastStoreData);
-        }
-        function submitStoreBuzz() {
-            if (!myIdentity) return alert('請先在上方選擇您的姓名！');
-            if (!lastStoreData.buzzOpen) return;
-            if (lastStoreData.buzzers && lastStoreData.buzzers[myIdentity]) return;
-            db.ref(`games/storeGuess/buzzers/${myIdentity}`).set(firebase.database.ServerValue.TIMESTAMP);
-            showToast('⚡ 已送出搶答！');
-        }
-
-        db.ref('games/storeGuess').on('value', (snap) => {
-            lastStoreData = snap.val() || { currentIndex: 0, buzzOpen: false, revealed: false, buzzers: {} };
-            renderStoreGuessView(lastStoreData);
-        });
-
-        function renderStoreGuessView(data) {
-            const idx = data.currentIndex || 0;
-            const q = STORE_QUESTIONS[idx] || STORE_QUESTIONS[0];
-
-            const sel = document.getElementById('storeQuestionSelect');
-            if (sel && sel.value !== String(idx)) sel.value = String(idx);
-
-            document.getElementById('storeQuestionBadge').innerText = `第 ${q.num} 題${q.num === '00' ? '（測試題）' : ''}`;
-            const imgEl = document.getElementById('storeImageDisplay');
-            const ansBadge = document.getElementById('storeAnsImgBadge');
-            const targetSrc = data.revealed ? q.ansFile : q.file;
-            if (!imgEl.src.endsWith(targetSrc)) {
-                imgEl.src = targetSrc;
-            }
-            if (data.revealed) ansBadge.classList.remove('hidden');
-            else ansBadge.classList.add('hidden');
-
-            const statusBadge = document.getElementById('storeBuzzStatusBadge');
-            const toggleBtn = document.getElementById('storeBuzzToggleBtn');
-            if (data.buzzOpen) {
-                statusBadge.innerText = '🟢 搶答開放中！';
-                statusBadge.className = 'bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full animate-pulse';
-                if (toggleBtn) { toggleBtn.innerText = '🔒 關閉搶答'; toggleBtn.className = 'bg-amber-600 text-white py-2.5 rounded-xl text-xs font-black shadow-sm'; }
-            } else {
-                statusBadge.innerText = '🔒 搶答尚未開放';
-                statusBadge.className = 'bg-gray-200 text-gray-600 px-3 py-1 rounded-full';
-                if (toggleBtn) { toggleBtn.innerText = '🚦 開放搶答'; toggleBtn.className = 'bg-emerald-600 text-white py-2.5 rounded-xl text-xs font-black shadow-sm'; }
-            }
-
-            // 主持人偷看答案按鈕（按一下顯示、再按一下隱藏）
-            const peekBtn = document.getElementById('hostPeekStoreAnswerBtn');
-            if (peekBtn) {
-                if (hostPeekStoreAnswer) {
-                    peekBtn.innerText = `👑 正確答案：${q.name}（再點一下隱藏）`;
-                    peekBtn.className = 'w-full py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-sm border-2 border-amber-400 transition';
-                } else {
-                    peekBtn.innerText = '👁️ 點一下顯示答案（僅主持人平板可見）';
-                    peekBtn.className = 'w-full py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-amber-300 font-bold text-xs sm:text-sm border border-gray-600 transition';
-                }
-            }
-
-            // 揭曉答案區塊
-            const revealBox = document.getElementById('storeRevealedAnswerBox');
-            const revealBtn = document.getElementById('storeRevealBtn');
-            if (data.revealed) {
-                revealBox.classList.remove('hidden');
-                document.getElementById('storeRevealedAnswerText').innerText = q.name;
-                if (revealBtn) revealBtn.innerText = '🙈 隱藏揭曉';
-            } else {
-                revealBox.classList.add('hidden');
-                if (revealBtn) revealBtn.innerText = '📢 揭曉答案';
-            }
-
-            // 參賽者搶答按鈕狀態
-            const buzzBtn = document.getElementById('playerBuzzBtn');
-            const buzzers = data.buzzers || {};
-            const myBuzzTime = myIdentity ? buzzers[myIdentity] : null;
-            if (myBuzzTime) {
-                buzzBtn.disabled = true;
-                buzzBtn.innerText = '✅ 已搶答成功！請看排序';
-                buzzBtn.className = 'w-full py-5 rounded-2xl font-black text-lg tracking-wider transition shadow-md bg-emerald-600 text-white cursor-not-allowed';
-            } else if (data.buzzOpen) {
-                buzzBtn.disabled = false;
-                buzzBtn.innerText = '🚨 搶答！！點我！！';
-                buzzBtn.className = 'w-full py-5 rounded-2xl font-black text-2xl tracking-widest transition shadow-xl bg-crimson hover:bg-red-700 active:scale-95 text-white cursor-pointer animate-pulse';
-            } else {
-                buzzBtn.disabled = true;
-                buzzBtn.innerText = '🔒 等待主持人開放搶答…';
-                buzzBtn.className = 'w-full py-5 rounded-2xl font-black text-lg tracking-wider transition shadow-md bg-gray-300 text-gray-500 cursor-not-allowed';
-            }
-
-            // 右側即時搶答排序名單
-            const listEl = document.getElementById('storeBuzzOrderList');
-            const sorted = Object.entries(buzzers).sort((a, b) => a[1] - b[1]);
-            if (sorted.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-6">尚無人搶答</p>`;
-            } else {
-                const hostBtnClass = isHost ? '' : 'hidden';
-                listEl.innerHTML = sorted.map(([name, _ts], i) => {
-                    const rankClass = i === 0 ? 'bg-amber-400 text-gray-900' : (i === 1 ? 'bg-gray-300 text-gray-900' : (i === 2 ? 'bg-amber-700 text-white' : 'bg-gray-700 text-gray-200'));
-                    return `
-                        <div class="flex items-center justify-between bg-gray-800 px-3 py-2.5 rounded-xl border border-gray-700 gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="w-6 h-6 rounded-full ${rankClass} font-black text-xs flex items-center justify-center shrink-0">${i + 1}</span>
-                                <span class="font-bold text-sm truncate">${name}</span>
-                            </div>
-                            <button onclick="quickAddPoints(['${name}'], 'bo', 50, '${name} 加碼賽答對')" class="host-only ${hostBtnClass} bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg text-xs font-black shrink-0">+50</button>
-                        </div>
-                    `;
-                }).join('');
-            }
-        }
-
-        // --- 團隊動態分組器（同步生成遊戲二、三一鍵全隊加分按鈕） ---
-        function shuffleAndSyncTeams() {
-            const count = parseInt(document.getElementById('teamCountSelect').value);
-            const shuffled = [...GAME_PLAYERS].sort(() => Math.random() - 0.5);
-            const teams = Array.from({ length: count }, () => []);
-            shuffled.forEach((p, idx) => teams[idx % count].push(p));
-            db.ref('teams').set(teams);
-        }
-
-        function renderTeamQuickButtons(teams) {
-            const chBox = document.getElementById('chTeamScoreButtons');
-            const reBox = document.getElementById('reTeamScoreButtons');
-            if (!chBox || !reBox) return;
-
-            if (!teams || teams.length === 0) {
-                const emptyMsg = `<p class="text-[11px] text-gray-400 text-center col-span-2 lg:col-span-1">請先到「團隊隨機分組器」洗牌分組</p>`;
-                chBox.innerHTML = emptyMsg;
-                reBox.innerHTML = emptyMsg;
-                return;
-            }
-
-            const btnColors = ['bg-crimson hover:bg-red-600', 'bg-blue-600 hover:bg-blue-500', 'bg-emerald-600 hover:bg-emerald-500', 'bg-amber-600 hover:bg-amber-500'];
-
-            chBox.innerHTML = teams.map((m, i) => `
-                <button onclick='quickAddPoints(${JSON.stringify(m)}, "ch", 30, "第${i + 1}隊 比手畫腳答對")' class="w-full py-2.5 px-2 rounded-xl ${btnColors[i % btnColors.length]} text-white font-bold text-xs shadow transition">
-                    第 ${i + 1} 隊 <span class="bg-black/25 px-1.5 py-0.5 rounded ml-0.5">+30</span>
-                </button>
-            `).join('');
-
-            reBox.innerHTML = teams.map((m, i) => `
-                <button onclick='quickAddPoints(${JSON.stringify(m)}, "re", 30, "第${i + 1}隊 接力猜詞答對")' class="w-full py-2.5 px-2 rounded-xl ${btnColors[i % btnColors.length]} text-white font-bold text-xs shadow transition">
-                    第 ${i + 1} 隊 <span class="bg-black/25 px-1.5 py-0.5 rounded ml-0.5">+30</span>
-                </button>
-            `).join('');
-        }
-
-        db.ref('teams').on('value', (snap) => {
-            const teams = snap.val();
-            const grid = document.getElementById('teamsDisplayGrid');
-            renderTeamQuickButtons(teams);
-            if (!teams) { grid.innerHTML = `<p class="text-sm text-gray-400 col-span-2 text-center py-4">等待主持人洗牌分組...</p>`; return; }
-            grid.innerHTML = teams.map((members, idx) => `
-                <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200">
-                    <h4 class="font-bold text-crimson text-sm mb-2">第 ${idx + 1} 隊</h4>
-                    <div class="flex flex-wrap gap-1.5">${members.map(m => `<span class="bg-white border border-gray-200 px-2.5 py-1 rounded-lg text-xs font-bold">${m}</span>`).join('')}</div>
-                </div>
-            `).join('');
-        });
-
-        // --- 個人積分排行榜（含加碼賽欄位＋單項遊戲一鍵排序） ---
-        let lastScoresData = {};
-        function changeScoreSort(sortKey) {
-            currentScoreSort = sortKey;
-            ['total', 'uc', 'ch', 're', 'bo'].forEach(k => {
-                const btn = document.getElementById(`sortBtn-${k}`);
-                if (!btn) return;
-                if (k === sortKey) {
-                    btn.classList.add('active');
-                    btn.classList.remove('text-gray-600', 'bg-gray-50');
-                } else {
-                    btn.classList.remove('active');
-                    btn.classList.add('text-gray-600', 'bg-gray-50');
-                }
-            });
-            renderScoreboard(lastScoresData);
-        }
-
-        db.ref('scores').on('value', (snap) => {
-            lastScoresData = snap.val() || {};
-            renderScoreboard(lastScoresData);
-        });
-
-        function renderScoreboard(data) {
-            const list = GAME_PLAYERS.map(name => {
-                const rec = data[name] || { uc: 0, ch: 0, re: 0, bo: 0 };
-                const uc = rec.uc || 0;
-                const ch = rec.ch || 0;
-                const re = rec.re || 0;
-                const bo = rec.bo || 0;
-                return { name, uc, ch, re, bo, total: uc + ch + re + bo };
-            }).sort((a, b) => {
-                if (b[currentScoreSort] !== a[currentScoreSort]) return b[currentScoreSort] - a[currentScoreSort];
-                return b.total - a.total;
-            });
-
-            const tbody = document.getElementById('scoreboardTableBody');
-            const editHiddenClass = isHost ? '' : 'hidden';
-
-            const ucClass = currentScoreSort === 'uc' ? 'font-black text-crimson bg-pink-50' : '';
-            const chClass = currentScoreSort === 'ch' ? 'font-black text-crimson bg-pink-50' : '';
-            const reClass = currentScoreSort === 're' ? 'font-black text-crimson bg-pink-50' : '';
-            const boClass = currentScoreSort === 'bo' ? 'font-black text-amber-800 bg-amber-50' : 'text-amber-700 font-bold';
-            const totalClass = currentScoreSort === 'total' ? 'font-black text-crimson' : 'font-bold text-gray-800';
-
-            tbody.innerHTML = list.map((p, i) => `
-                <tr class="${i === 0 && p[currentScoreSort] > 0 ? 'bg-pink-50/40' : ''}">
-                    <td class="py-2.5 px-1 sm:p-3 font-bold ${i < 3 ? 'text-crimson' : 'text-gray-400'}">${i + 1}</td>
-                    <td class="py-2.5 px-1 sm:p-3 font-bold text-gray-800">${p.name}</td>
-                    <td class="py-2.5 px-1 sm:p-3 text-center ${ucClass}">${p.uc}</td>
-                    <td class="py-2.5 px-1 sm:p-3 text-center ${chClass}">${p.ch}</td>
-                    <td class="py-2.5 px-1 sm:p-3 text-center ${reClass}">${p.re}</td>
-                    <td class="py-2.5 px-1 sm:p-3 text-center ${boClass}">${p.bo}</td>
-                    <td class="py-2.5 px-1 sm:p-3 text-right sm:text-center ${totalClass}">${p.total}</td>
-                    <td class="py-2.5 px-1 sm:p-3 host-only ${editHiddenClass} text-center">
-                        <button onclick="openEditScoreModal('${p.name}', ${p.uc}, ${p.ch}, ${p.re}, ${p.bo})" class="bg-gray-800 text-white px-2 py-1 rounded-lg text-[10px] font-bold">修改</button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function openEditScoreModal(name, uc, ch, re, bo) {
-            editingPlayerName = name;
-            document.getElementById('editScorePlayerName').innerText = name;
-            document.getElementById('scoreInputUC').value = uc;
-            document.getElementById('scoreInputCH').value = ch;
-            document.getElementById('scoreInputRE').value = re;
-            document.getElementById('scoreInputBO').value = bo;
-            document.getElementById('editScoreModal').classList.remove('hidden');
-        }
-        function toggleEditScoreModal() { document.getElementById('editScoreModal').classList.add('hidden'); }
-        function savePlayerScore() {
-            const uc = parseInt(document.getElementById('scoreInputUC').value) || 0;
-            const ch = parseInt(document.getElementById('scoreInputCH').value) || 0;
-            const re = parseInt(document.getElementById('scoreInputRE').value) || 0;
-            const bo = parseInt(document.getElementById('scoreInputBO').value) || 0;
-            db.ref(`scores/${editingPlayerName}`).set({ uc, ch, re, bo });
-            toggleEditScoreModal();
-        }
-
-        // --- 老闆雙獨立抽籤筒 ---
-        function switchDrawCategory(cat) {
-            currentDrawCat = cat;
-            document.getElementById('drawCatBtn-over1').classList.toggle('active', cat === 'over1');
-            document.getElementById('drawCatBtn-under1').classList.toggle('active', cat === 'under1');
-            document.getElementById('poolCategoryTitle').innerText = (cat === 'over1') ? '一年以上' : '一年以下';
-            document.getElementById('drawnCategoryTitle').innerText = (cat === 'over1') ? '一年以上' : '一年以下';
-            loadDrawPoolData();
-        }
-
-        function getCategoryEligibleNames(cat) {
-            if (cat === 'over1') return PLAYERS_DATA.filter(p => p.type === 'over1' || p.type === 'host').map(p => p.name);
-            return PLAYERS_DATA.filter(p => p.type === 'under1').map(p => p.name);
-        }
-
-        let drawDataListener = null;
-        function loadDrawPoolData() {
-            if (drawDataListener) db.ref(`draws/${drawDataListener}`).off();
-            drawDataListener = currentDrawCat;
-            db.ref(`draws/${currentDrawCat}`).on('value', (snap) => {
-                const val = snap.val();
-                if (!val || (!val.remaining && !val.drawn)) {
-                    const eligible = getCategoryEligibleNames(currentDrawCat);
-                    db.ref(`draws/${currentDrawCat}`).set({ remaining: eligible, drawn: [], latest: null });
-                    return;
-                }
-                const remaining = val.remaining || [];
-                const drawn = val.drawn || [];
-                const latest = val.latest || null;
-
-                document.getElementById('remainingCountTag').innerText = `${remaining.length} 人`;
-                document.getElementById('drawnCountTag').innerText = `${drawn.length} 人`;
-
-                document.getElementById('remainingPlayersPool').innerHTML = remaining.length > 0 ?
-                    remaining.map(n => `<span class="bg-white border border-gray-200 px-2.5 py-1 rounded-lg text-xs font-bold">${n}</span>`).join('') :
-                    `<p class="text-xs text-gray-400">已全部抽完！</p>`;
-
-                document.getElementById('drawnPlayersPool').innerHTML = drawn.length > 0 ?
-                    drawn.map((item, i) => `<span class="bg-pink-soft text-crimson px-2.5 py-1 rounded-lg text-xs font-bold">${i + 1}. ${item.name}</span>`).join('') :
-                    `<p class="text-xs text-gray-400">尚無抽出紀錄</p>`;
-
-                const resultBox = document.getElementById('latestDrawResult');
-                if (latest) {
-                    resultBox.innerHTML = `<p class="text-xs font-bold text-gray-500">🎉 第 ${latest.order} 位上台抽獎幸運兒：</p><p class="text-5xl font-black text-crimson tracking-widest mt-2">${latest.name}</p>`;
-                } else {
-                    resultBox.innerHTML = `<p class="text-sm text-gray-400 font-bold">等待老闆進行抽籤...</p>`;
-                }
-            });
-        }
-
-        function drawLuckyPlayer() {
-            if (!isBossUser() && !isHost) return alert('僅限老闆與主持人可操作抽籤筒！');
-            db.ref(`draws/${currentDrawCat}`).once('value', snap => {
-                const val = snap.val() || {};
-                const remaining = val.remaining || [];
-                const drawn = val.drawn || [];
-                if (remaining.length === 0) return alert('此籤筒的同仁都已經全數抽完囉！');
-
-                const randIdx = Math.floor(Math.random() * remaining.length);
-                const chosen = remaining[randIdx];
-                const newRem = remaining.filter((_, i) => i !== randIdx);
-                const nextOrder = drawn.length + 1;
-                const newDrawn = [...drawn, { order: nextOrder, name: chosen }];
-
-                db.ref(`draws/${currentDrawCat}`).set({
-                    remaining: newRem, drawn: newDrawn, latest: { order: nextOrder, name: chosen }
-                });
-            });
-        }
-
-        function resetCurrentDrawPool() {
-            if (!isHost) return;
-            if (!confirm(`確定要重置「${currentDrawCat === 'over1' ? '一年以上' : '一年以下'}」籤筒嗎？`)) return;
-            const eligible = getCategoryEligibleNames(currentDrawCat);
-            db.ref(`draws/${currentDrawCat}`).set({ remaining: eligible, drawn: [], latest: null });
-        }
-
-        function refreshCurrentViews() {
-            renderUndercoverCard(lastUCData);
-            renderUCQuickScoreButtons(lastUCData);
-            renderCharadesCard(lastCHData);
-            renderRelayCard(lastREData);
-            renderStoreGuessView(lastStoreData);
-            renderScoreboard(lastScoresData);
-        }
-
-        window.onload = function() {
-            switchDrawCategory('over1');
-            if (myIdentity) {
-                document.getElementById('identitySelect').value = myIdentity;
-                document.getElementById('userIdentityTag').innerText = `👤 身份：${myIdentity}`;
-                document.getElementById('identitySelect').disabled = true;
-                document.getElementById('lockStatusNotice').innerText = '（已鎖定綁定，僅主持人可解鎖變更）';
-            }
-        };
-    </script>
-</body>
-</html>
-
+        function revealUndercoverAnswer() { db.ref('games/

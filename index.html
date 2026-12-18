@@ -819,25 +819,51 @@
             db.ref('games/undercover').set({ status: 'lobby', selectedPlayers: players, votes: {}, updatedAt: Date.now() });
             showToast('📨 已發送上台邀請！');
         }
-        function startUndercoverGame() {
-            if (!isHost) return alert('請先解鎖主持人模式！');
-            const players = Array.from(document.querySelectorAll('.uc-player-cb:checked')).map(c => c.value);
-            if (players.length < 3) return alert('至少需要選擇 3 位上場人員喔！');
-            let avail = UNDERCOVER_BANK.map((_, i) => i).filter(i => !localUsedUC.includes(i));
-            if (avail.length === 0) { localUsedUC = []; avail = UNDERCOVER_BANK.map((_, i) => i); }
-            const randIdx = avail[Math.floor(Math.random() * avail.length)];
-            localUsedUC.push(randIdx);
-            const pair = UNDERCOVER_BANK[randIdx];
-            const roles = {}, spyIndex = Math.floor(Math.random() * players.length), isSwap = Math.random() > 0.5;
-            players.forEach((p, idx) => { roles[p] = (idx === spyIndex) ? (isSwap ? pair.a : pair.b) : (isSwap ? pair.b : pair.a); });
-            currentPromptIndex = 0;
-            db.ref('games/undercover').set({
-                status: 'playing', selectedPlayers: players, roles: roles,
-                civilianWord: isSwap ? pair.b : pair.a, spyWord: isSwap ? pair.a : pair.b,
-                spyName: players[spyIndex], category: pair.cat, revealed: false, votes: {}, updatedAt: Date.now()
-            });
-            showToast(`🎉 已開牌／重抽！類別：${pair.cat}`);
-        }
+        let pendingUCData = null; // 暫存在主持人本機，不寫入 Firebase
+
+function startUndercoverGame() {
+    if (!isHost) return alert('請先解鎖主持人模式！');
+    const players = Array.from(document.querySelectorAll('.uc-player-cb:checked')).map(c => c.value);
+    if (players.length < 3) return alert('至少需要選擇 3 位上場人員喔！');
+    let avail = UNDERCOVER_BANK.map((_, i) => i).filter(i => !localUsedUC.includes(i));
+    if (avail.length === 0) { localUsedUC = []; avail = UNDERCOVER_BANK.map((_, i) => i); }
+    const randIdx = avail[Math.floor(Math.random() * avail.length)];
+    localUsedUC.push(randIdx);
+    const pair = UNDERCOVER_BANK[randIdx];
+    const roles = {}, spyIndex = Math.floor(Math.random() * players.length), isSwap = Math.random() > 0.5;
+    players.forEach((p, idx) => { roles[p] = (idx === spyIndex) ? (isSwap ? pair.a : pair.b) : (isSwap ? pair.b : pair.a); });
+    currentPromptIndex = 0;
+
+    pendingUCData = {
+        status: 'playing', selectedPlayers: players, roles: roles,
+        civilianWord: isSwap ? pair.b : pair.a, spyWord: isSwap ? pair.a : pair.b,
+        spyName: players[spyIndex], category: pair.cat, revealed: false, votes: {}, updatedAt: Date.now()
+    };
+
+    // 先只在主持人畫面顯示預覽確認框
+    const card = document.getElementById('undercoverDisplayCard');
+    card.innerHTML = `
+        <div class="w-full bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 space-y-3 text-center">
+            <p class="text-xs font-black text-amber-800">👀 主持人預覽中（大家目前看不到！）</p>
+            <div class="bg-white rounded-xl p-3 border text-sm font-bold flex justify-around">
+                <span>平民：<strong class="text-gray-900">${pendingUCData.civilianWord}</strong></span>
+                <span>臥底：<strong class="text-crimson">${pendingUCData.spyWord}</strong></span>
+            </div>
+            <p class="text-[11px] text-gray-500">類別：${pair.cat}｜臥底：${pendingUCData.spyName}</p>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="startUndercoverGame()" class="bg-gray-700 text-white py-2.5 rounded-xl text-xs font-bold">🔄 太難，換一題</button>
+                <button onclick="confirmPublishUC()" class="bg-emerald-600 text-white py-2.5 rounded-xl text-xs font-black">✅ 確認，發牌給大家！</button>
+            </div>
+        </div>
+    `;
+}
+
+function confirmPublishUC() {
+    if (!pendingUCData) return;
+    db.ref('games/undercover').set(pendingUCData);
+    pendingUCData = null;
+    showToast('🎉 已正式發牌給全場！');
+}
         function revealUndercoverAnswer() { db.ref('games/undercover/revealed').set(true); }
         function castVote(targetPlayer) {
             if (!myIdentity) return alert('請先選擇您的姓名！');
@@ -888,17 +914,38 @@
 
         // --- 遊戲二：比手畫腳 ---
         let lastCHData = null;
-        function drawCharadesTopic() {
-            if (!isHost) return alert('請先解鎖主持人模式！');
-            const guessers = Array.from(document.querySelectorAll('.ch-player-cb:checked')).map(c => c.value);
-            if (guessers.length === 0) return alert('請至少勾選 1 位猜題者');
-            let avail = CHARADES_BANK.filter(w => !localUsedCH.includes(w));
-            if (avail.length === 0) { localUsedCH = []; avail = CHARADES_BANK; }
-            const word = avail[Math.floor(Math.random() * avail.length)];
-            localUsedCH.push(word);
-            db.ref('games/charades').set({ topic: word, guessers: guessers, updatedAt: Date.now() });
-            showToast('🎲 已抽出新題目！');
-        }
+let pendingCHData = null;
+
+function drawCharadesTopic() {
+    if (!isHost) return alert('請先解鎖主持人模式！');
+    const guessers = Array.from(document.querySelectorAll('.ch-player-cb:checked')).map(c => c.value);
+    if (guessers.length === 0) return alert('請至少勾選 1 位猜題者');
+    let avail = CHARADES_BANK.filter(w => !localUsedCH.includes(w));
+    if (avail.length === 0) { localUsedCH = []; avail = CHARADES_BANK; }
+    const word = avail[Math.floor(Math.random() * avail.length)];
+    localUsedCH.push(word);
+
+    pendingCHData = { topic: word, guessers: guessers, updatedAt: Date.now() };
+
+    const card = document.getElementById('charadesDisplayCard');
+    card.innerHTML = `
+        <div class="w-full bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 space-y-3 text-center">
+            <p class="text-xs font-black text-amber-800">👀 主持人預覽中（大家目前看不到！）</p>
+            <p class="text-3xl font-black text-crimson bg-white py-3 rounded-xl border">${word}</p>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="drawCharadesTopic()" class="bg-gray-700 text-white py-2.5 rounded-xl text-xs font-bold">🔄 太難，換一題</button>
+                <button onclick="confirmPublishCH()" class="bg-emerald-600 text-white py-2.5 rounded-xl text-xs font-black">✅ 確認，公開給大家！</button>
+            </div>
+        </div>
+    `;
+}
+
+function confirmPublishCH() {
+    if (!pendingCHData) return;
+    db.ref('games/charades').set(pendingCHData);
+    pendingCHData = null;
+    showToast('🎲 已公開新題目給全場！');
+}
         db.ref('games/charades').on('value', (snap) => { lastCHData = snap.val(); renderCharadesCard(lastCHData); });
         function renderCharadesCard(data) {
             const card = document.getElementById('charadesDisplayCard');
@@ -916,21 +963,53 @@
             return word;
         }
         function updateRelayGuesser() { db.ref('games/relay/guesser').set(document.getElementById('relayGuesserSelect').value); }
-        function relayStartOrNextBoth() {
-            if (!isHost) return alert('請先解鎖主持人模式！');
-            const guesser = document.getElementById('relayGuesserSelect').value;
-            if (!guesser) return alert('請先選擇本回合猜題者！');
-            const word = getNextRelayTopic(), method = RELAY_METHODS[Math.floor(Math.random() * RELAY_METHODS.length)];
-            const curEnd = (lastREData && lastREData.timerEndTime) ? lastREData.timerEndTime : 0;
-            const endTime = (!curEnd || curEnd < Date.now()) ? Date.now() + 180 * 1000 : curEnd;
-            db.ref('games/relay').set({ topic: word, method: method, guesser: guesser, timerEndTime: endTime, updatedAt: Date.now() });
-            showToast('🚀 已抽出新題目＋新演法！');
-        }
-        function relayChangeTopicOnly() {
-            if (!isHost) return alert('請先解鎖主持人模式！');
-            db.ref('games/relay/topic').set(getNextRelayTopic());
-            showToast('🔄 已只換新題目！');
-        }
+let pendingREData = null;
+
+function previewRelayCard(data) {
+    pendingREData = data;
+    const card = document.getElementById('relayDisplayCard');
+    card.innerHTML = `
+        <div class="w-full bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 space-y-3 text-center">
+            <p class="text-xs font-black text-amber-800">👀 主持人預覽中（大家目前看不到！）</p>
+            <p class="text-3xl font-black text-crimson bg-white py-3 rounded-xl border">${data.topic}</p>
+            <span class="inline-block bg-gray-800 text-amber-300 font-bold px-4 py-1.5 rounded-xl text-sm">${data.method || ''}</span>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+                <button onclick="relayChangeTopicOnly()" class="bg-gray-700 text-white py-2.5 rounded-xl text-xs font-bold">🔄 換題</button>
+                <button onclick="relayChangeMethodOnly()" class="bg-amber-600 text-white py-2.5 rounded-xl text-xs font-bold">🎭 換演法</button>
+                <button onclick="confirmPublishRE()" class="bg-emerald-600 text-white py-2.5 rounded-xl text-xs font-black">✅ 公開！</button>
+            </div>
+        </div>
+    `;
+}
+
+function relayStartOrNextBoth() {
+    if (!isHost) return alert('請先解鎖主持人模式！');
+    const guesser = document.getElementById('relayGuesserSelect').value;
+    if (!guesser) return alert('請先選擇本回合猜題者！');
+    const word = getNextRelayTopic(), method = RELAY_METHODS[Math.floor(Math.random() * RELAY_METHODS.length)];
+    const curEnd = (lastREData && lastREData.timerEndTime) ? lastREData.timerEndTime : 0;
+    const endTime = (!curEnd || curEnd < Date.now()) ? Date.now() + 180 * 1000 : curEnd;
+    previewRelayCard({ topic: word, method: method, guesser: guesser, timerEndTime: endTime, updatedAt: Date.now() });
+}
+
+function relayChangeTopicOnly() {
+    if (!isHost) return alert('請先解鎖主持人模式！');
+    const base = pendingREData || lastREData || {};
+    previewRelayCard({ ...base, topic: getNextRelayTopic(), updatedAt: Date.now() });
+}
+
+function relayChangeMethodOnly() {
+    if (!isHost) return alert('請先解鎖主持人模式！');
+    const base = pendingREData || lastREData || {};
+    previewRelayCard({ ...base, method: RELAY_METHODS[Math.floor(Math.random() * RELAY_METHODS.length)], updatedAt: Date.now() });
+}
+
+function confirmPublishRE() {
+    if (!pendingREData) return;
+    db.ref('games/relay').set(pendingREData);
+    pendingREData = null;
+    showToast('🚀 已公開題目＋演法給全場！');
+}
         function relayChangeMethodOnly() {
             if (!isHost) return alert('請先解鎖主持人模式！');
             db.ref('games/relay/method').set(RELAY_METHODS[Math.floor(Math.random() * RELAY_METHODS.length)]);

@@ -14,112 +14,117 @@
         .border-crimson { border-color: #D0324B; }
         .bg-pink-soft { background-color: #FCE2E6; }
         .card-shadow { box-shadow: 0 10px 25px -5px rgba(208, 50, 75, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.03); }
-        .nav-btn.active { background-color: #D0324B; color: white; font-weight: bold; box-shadow: 0 4px 10px rgba(208, 50, 75, 0.25); }
+        .nav-btn.active { background-color: #D0324B; color: white; font-weight: bold; box-shadow: 0 2px 6px rgba(208, 50, 75, 0.25); }
         .draw-tab-btn.active { background-color: #D0324B; color: white; }
         .sort-btn.active { background-color: #D0324B; color: white; border-color: #D0324B; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col pb-16">
 
-    <!-- 頂部 Header -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-5xl mx-auto px-3.5 py-2.5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-crimson text-white font-bold flex items-center justify-center text-base sm:text-lg shadow-md shrink-0">友</div>
-                <div>
-                    <h1 class="text-sm sm:text-lg font-bold text-gray-900 tracking-tight leading-tight">友士國際會計師事務所</h1>
-                    <p class="text-[11px] sm:text-xs text-crimson font-semibold">Youth CPAs Firm · 2026 尾牙同樂會</p>
+    <!-- 頂部 Header（手機版不擋螢幕，單排精簡可左右滑動） -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 py-2 flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-crimson text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0">友</div>
+                <div class="truncate">
+                    <h1 class="text-xs sm:text-base font-bold text-gray-900 leading-tight truncate">友士國際會計師事務所</h1>
+                    <p class="text-[10px] sm:text-xs text-crimson font-semibold">2026 尾牙同樂會</p>
                 </div>
             </div>
-            <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-gray-100">
-                <span id="userIdentityTag" class="text-xs px-3 py-1.5 rounded-full bg-pink-soft text-crimson font-bold truncate max-w-[160px]">👤 未選擇身份</span>
-                <button onclick="toggleHostModal()" class="text-xs px-3.5 py-1.5 rounded-xl bg-crimson text-white font-bold hover:bg-red-700 transition flex items-center gap-1 shadow-sm shrink-0">
-                    <span id="hostLockIcon">🔒</span> <span id="hostStatusText">主持人解鎖</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <span id="userIdentityTag" class="text-[10px] sm:text-xs px-2 py-1 rounded-full bg-pink-soft text-crimson font-bold truncate max-w-[90px] sm:max-w-[150px]">👤 未選</span>
+                <button onclick="toggleHostModal()" class="text-[10px] sm:text-xs px-2.5 py-1.5 rounded-lg bg-crimson text-white font-bold hover:bg-red-700 transition flex items-center gap-1 shadow-sm">
+                    <span id="hostLockIcon">🔒</span> <span id="hostStatusText" class="hidden sm:inline">主持人解鎖</span><span class="sm:hidden">主持人</span>
                 </button>
             </div>
         </div>
-
-        <div class="max-w-5xl mx-auto px-3.5 py-2 grid grid-cols-2 sm:flex gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium border-t border-gray-100 bg-gray-50/70 sm:bg-transparent">
-            <button onclick="switchTab('flow')" id="tab-flow" class="nav-btn active px-3 py-2 sm:px-3.5 rounded-xl transition text-center">📋 流程與摸彩</button>
-            <button onclick="switchTab('games')" id="tab-games" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎮 遊戲機制</button>
-            <button onclick="switchTab('bonus')" id="tab-bonus" class="nav-btn bonus-feature hidden px-3 py-2 sm:px-3.5 rounded-xl text-amber-800 bg-amber-50 sm:bg-amber-50/80 border border-amber-200 hover:bg-amber-100 transition text-center font-bold">🔥 加碼賽</button>
-            <button onclick="switchTab('teams')" id="tab-teams" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎲 隨機分組</button>
-            <button onclick="switchTab('scoreboard')" id="tab-scoreboard" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🏆 排行榜</button>
-            <button onclick="switchTab('draw')" id="tab-draw" class="nav-btn px-3 py-2 sm:px-3.5 rounded-xl text-gray-700 bg-white sm:bg-transparent border sm:border-0 border-gray-200 hover:bg-gray-100 transition text-center">🎰 線上抽籤</button>
-        </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-3.5 sm:px-4 pt-4 sm:pt-6 flex-grow w-full">
+    <!-- 精簡單排導覽頁籤（手機版可左右滑動、佔螢幕極小） -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-2 py-1.5 flex gap-1.5 overflow-x-auto no-scrollbar text-xs font-medium whitespace-nowrap">
+            <button onclick="switchTab('flow')" id="tab-flow" class="nav-btn active px-3 py-1.5 rounded-lg transition shrink-0">📋 流程</button>
+            <button onclick="switchTab('games')" id="tab-games" class="nav-btn px-3 py-1.5 rounded-lg text-gray-700 hover:bg-gray-100 transition shrink-0">🎮 遊戲</button>
+            <button onclick="switchTab('bonus')" id="tab-bonus" class="nav-btn bonus-feature hidden px-3 py-1.5 rounded-lg text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition shrink-0 font-bold">🔥 加碼賽</button>
+            <button onclick="switchTab('teams')" id="tab-teams" class="nav-btn px-3 py-1.5 rounded-lg text-gray-700 hover:bg-gray-100 transition shrink-0">🎲 分組</button>
+            <button onclick="switchTab('scoreboard')" id="tab-scoreboard" class="nav-btn px-3 py-1.5 rounded-lg text-gray-700 hover:bg-gray-100 transition shrink-0">🏆 排行</button>
+            <button onclick="switchTab('draw')" id="tab-draw" class="nav-btn px-3 py-1.5 rounded-lg text-gray-700 hover:bg-gray-100 transition shrink-0">🎰 抽籤</button>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-3 sm:pt-5 flex-grow w-full">
 
         <!-- 身份選擇與主持人控制列 -->
-        <div class="bg-white p-3.5 sm:p-4 rounded-2xl card-shadow border border-gray-100 mb-5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2.5">
-            <div class="text-xs sm:text-sm">
-                <span class="font-bold text-gray-800">📲 請選擇您的姓名綁定手機身份：</span>
-                <span id="lockStatusNotice" class="text-[11px] sm:text-xs text-gray-500 block sm:inline mt-0.5 sm:mt-0">（選擇後即綁定防偷看）</span>
+        <div class="bg-white p-3 sm:p-4 rounded-2xl card-shadow border border-gray-100 mb-4 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2">
+            <div class="text-xs">
+                <span class="font-bold text-gray-800">📲 綁定手機身份：</span>
+                <span id="lockStatusNotice" class="text-[11px] text-gray-500">（選擇後即鎖定防偷看）</span>
             </div>
-            <div class="flex flex-wrap sm:flex-nowrap gap-2 w-full sm:w-auto">
-                <select id="identitySelect" onchange="setUserIdentity(this.value)" class="border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-gray-50 font-bold text-gray-800 focus:outline-none focus:border-crimson flex-grow min-w-[160px]">
-                    <option value="">-- 請選擇您的姓名 --</option>
+            <div class="flex flex-wrap sm:flex-nowrap gap-1.5 w-full sm:w-auto">
+                <select id="identitySelect" onchange="setUserIdentity(this.value)" class="border border-gray-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-gray-50 font-bold text-gray-800 focus:outline-none focus:border-crimson flex-grow min-w-[140px]">
+                    <option value="">-- 請選擇姓名 --</option>
                 </select>
-                <button onclick="toggleManagePlayersModal()" class="host-only hidden bg-gray-800 text-white px-3 py-2.5 rounded-xl text-xs font-bold shrink-0 flex-1 sm:flex-none">⚙️ 管理名單</button>
-                <button onclick="resetAllGameData()" class="host-only hidden bg-blue-600 text-white px-3 py-2.5 rounded-xl text-xs font-bold shrink-0 shadow-sm hover:bg-blue-700 flex-1 sm:flex-none">🧹 一鍵清空重置</button>
-                <button onclick="toggleBonusUnlock()" id="toggleBonusUnlockBtn" class="host-only hidden bg-amber-500 text-gray-900 px-3 py-2.5 rounded-xl text-xs font-black shrink-0 shadow-sm hover:bg-amber-400 flex-1 sm:flex-none">🔓 啟動加碼賽</button>
+                <button onclick="toggleManagePlayersModal()" class="host-only hidden bg-gray-800 text-white px-2.5 py-2 rounded-xl text-[11px] font-bold shrink-0">⚙️ 名單</button>
+                <button onclick="resetAllGameData()" class="host-only hidden bg-blue-600 text-white px-2.5 py-2 rounded-xl text-[11px] font-bold shrink-0">🧹 重置</button>
+                <button onclick="toggleBonusUnlock()" id="toggleBonusUnlockBtn" class="host-only hidden bg-amber-500 text-gray-900 px-2.5 py-2 rounded-xl text-[11px] font-black shrink-0 shadow-sm hover:bg-amber-400">🔓 啟動加碼賽</button>
             </div>
         </div>
 
         <!-- 頁籤一：盛會流程與摸彩 -->
-        <section id="page-flow" class="space-y-5">
-            <div class="bg-white p-5 sm:p-6 rounded-3xl card-shadow border border-gray-100">
-                <h2 class="text-base sm:text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                    <span class="w-2.5 h-6 bg-crimson rounded-full inline-block"></span>活動流程
+        <section id="page-flow" class="space-y-4">
+            <div class="bg-white p-4 sm:p-6 rounded-3xl card-shadow border border-gray-100">
+                <h2 class="text-base sm:text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
+                    <span class="w-2 h-5 bg-crimson rounded-full inline-block"></span>活動流程
                 </h2>
-                <div class="space-y-4">
-                    <div class="flex gap-3 sm:gap-4 items-start pb-3 border-b border-gray-100">
-                        <span class="w-7 h-7 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">1</span>
+                <div class="space-y-3">
+                    <div class="flex gap-3 items-start pb-2.5 border-b border-gray-100">
+                        <span class="w-6 h-6 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">1</span>
                         <div>
-                            <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">歡樂破冰</span>
-                            <h3 class="font-bold text-gray-800 mt-1 text-sm sm:text-base">誰是臥底大搜查</h3>
-                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">每局3~4人上場描述互猜，台下觀眾同步線上投票競猜累積個人積分！</p>
+                            <span class="text-[11px] font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">歡樂破冰</span>
+                            <h3 class="font-bold text-gray-800 mt-0.5 text-sm">誰是臥底大搜查</h3>
+                            <p class="text-xs text-gray-500">每局3~4人上場描述互猜，台下同步投票累積積分！</p>
                         </div>
                     </div>
-                    <div class="flex gap-3 sm:gap-4 items-start pb-3 border-b border-gray-100">
-                        <span class="w-7 h-7 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">2</span>
+                    <div class="flex gap-3 items-start pb-2.5 border-b border-gray-100">
+                        <span class="w-6 h-6 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">2</span>
                         <div>
-                            <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">新星幸運抽</span>
-                            <h3 class="font-bold text-gray-800 mt-1 text-sm sm:text-base">一年以下同仁摸彩</h3>
-                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">老闆線上抽出上台順序，同仁依序上台抽取獎項！</p>
+                            <span class="text-[11px] font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">新星幸運抽</span>
+                            <h3 class="font-bold text-gray-800 mt-0.5 text-sm">一年以下同仁摸彩</h3>
+                            <p class="text-xs text-gray-500">老闆線上抽出上台順序，同仁依序抽獎！</p>
                         </div>
                     </div>
-                    <div class="flex gap-3 sm:gap-4 items-start pb-3 border-b border-gray-100">
-                        <span class="w-7 h-7 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">3</span>
+                    <div class="flex gap-3 items-start pb-2.5 border-b border-gray-100">
+                        <span class="w-6 h-6 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">3</span>
                         <div>
-                            <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">默契大考驗</span>
-                            <h3 class="font-bold text-gray-800 mt-1 text-sm sm:text-base">比手畫腳</h3>
-                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">隊伍輪流比劃（全程禁聲），限時 2 分鐘內每猜對 1 題全隊每人各得 30 分！</p>
+                            <span class="text-[11px] font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">默契大考驗</span>
+                            <h3 class="font-bold text-gray-800 mt-0.5 text-sm">比手畫腳</h3>
+                            <p class="text-xs text-gray-500">限時 2 分鐘，每猜對 1 題全隊每人各得 30 分！</p>
                         </div>
                     </div>
-                    <div class="flex gap-3 sm:gap-4 items-start pb-3 border-b border-gray-100">
-                        <span class="w-7 h-7 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">4</span>
+                    <div class="flex gap-3 items-start pb-2.5 border-b border-gray-100">
+                        <span class="w-6 h-6 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">4</span>
                         <div>
-                            <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">資深幸運抽</span>
-                            <h3 class="font-bold text-gray-800 mt-1 text-sm sm:text-base">一年以上同仁摸彩</h3>
-                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">老闆線上抽出上台順序，同仁依序上台抽取獎項！</p>
+                            <span class="text-[11px] font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">資深幸運抽</span>
+                            <h3 class="font-bold text-gray-800 mt-0.5 text-sm">一年以上同仁摸彩</h3>
+                            <p class="text-xs text-gray-500">老闆線上抽出上台順序，同仁依序抽獎！</p>
                         </div>
                     </div>
-                    <div class="flex gap-3 sm:gap-4 items-start pb-3 border-b border-gray-100">
-                        <span class="w-7 h-7 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">5</span>
+                    <div class="flex gap-3 items-start pb-2.5 border-b border-gray-100">
+                        <span class="w-6 h-6 rounded-full bg-crimson text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">5</span>
                         <div>
-                            <span class="text-xs font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">腦力大爆發</span>
-                            <h3 class="font-bold text-gray-800 mt-1 text-sm sm:text-base">接力猜詞表演（180秒限時賽）</h3>
-                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">隨機抽出「題目＋指定表演方式」，180秒內每猜對 1 題全隊每人各得 30 分！</p>
+                            <span class="text-[11px] font-bold text-crimson bg-pink-soft px-2 py-0.5 rounded">腦力大爆發</span>
+                            <h3 class="font-bold text-gray-800 mt-0.5 text-sm">接力猜詞表演（180秒限時賽）</h3>
+                            <p class="text-xs text-gray-500">抽出「題目＋表演方式」，每猜對 1 題全隊各得 30 分！</p>
                         </div>
                     </div>
-                    <div class="flex gap-3 sm:gap-4 items-start bonus-feature hidden">
-                        <span class="w-7 h-7 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">★</span>
+                    <div class="flex gap-3 items-start bonus-feature hidden">
+                        <span class="w-6 h-6 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">★</span>
                         <div>
-                            <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">終極加碼賽</span>
-                            <h3 class="font-bold text-gray-800 mt-1 text-sm sm:text-base">看店面猜店名（即時搶答）</h3>
-                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">20 家去招牌店面圖大挑戰！請點選上方「<strong>🔥 加碼賽</strong>」專屬頁籤進行大畫面搶答！</p>
+                            <span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">終極加碼賽</span>
+                            <h3 class="font-bold text-gray-800 mt-0.5 text-sm">看店面猜店名（舉手搶答）</h3>
+                            <p class="text-xs text-gray-500">20 家去招牌店面圖大挑戰！答對一題得 10 分（不列入主遊戲總分）。</p>
                         </div>
                     </div>
                 </div>
@@ -127,200 +132,197 @@
         </section>
 
         <!-- 頁籤二：遊戲機制 -->
-        <section id="page-games" class="space-y-6 hidden">
+        <section id="page-games" class="space-y-5 hidden">
             <!-- 1. 誰是臥底 -->
-            <div class="bg-white p-4 sm:p-6 rounded-3xl card-shadow border border-gray-100 space-y-4">
+            <div class="bg-white p-4 sm:p-5 rounded-3xl card-shadow border border-gray-100 space-y-3">
                 <div class="flex justify-between items-center">
-                    <h3 class="text-base sm:text-lg font-bold text-gray-900">1. 誰是臥底</h3>
-                    <span class="text-xs bg-pink-soft text-crimson font-bold px-3 py-1 rounded-full">個人計分賽</span>
+                    <h3 class="text-base font-bold text-gray-900">1. 誰是臥底</h3>
+                    <span class="text-[11px] bg-pink-soft text-crimson font-bold px-2.5 py-0.5 rounded-full">個人計分賽</span>
                 </div>
-                <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-                    <div class="flex-1 space-y-3.5">
-                        <div class="host-only hidden bg-pink-50 p-3.5 sm:p-4 rounded-2xl border border-pink-200 space-y-3">
-                            <div class="font-bold text-xs text-crimson">👑 主持人控場：選擇上場名單（可選 3～4 人以上）</div>
-                            <div id="ucTeamQuickSelect" class="flex flex-wrap gap-1.5 pb-1"></div>
-                            <div id="undercoverPlayerCheckboxes" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
-                            <div class="grid grid-cols-2 gap-2 pt-1">
-                                <button onclick="sendUndercoverLobby()" class="bg-gray-800 text-white py-2.5 px-3 rounded-xl text-xs font-bold">1. 發送邀請</button>
-                                <button onclick="startUndercoverGame()" class="bg-crimson text-white py-2.5 px-3 rounded-xl text-xs font-bold">2. 確認開牌 / 重抽</button>
+                <div class="flex flex-col lg:flex-row gap-3 items-stretch">
+                    <div class="flex-1 space-y-3">
+                        <div class="host-only hidden bg-pink-50 p-3 rounded-2xl border border-pink-200 space-y-2.5">
+                            <div class="font-bold text-xs text-crimson">👑 主持人控場：選擇上場名單</div>
+                            <div id="ucTeamQuickSelect" class="flex flex-wrap gap-1.5"></div>
+                            <div id="undercoverPlayerCheckboxes" class="grid grid-cols-3 sm:grid-cols-4 gap-2 text-xs"></div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="sendUndercoverLobby()" class="bg-gray-800 text-white py-2 rounded-xl text-xs font-bold">1. 發送邀請</button>
+                                <button onclick="startUndercoverGame()" class="bg-crimson text-white py-2 rounded-xl text-xs font-bold">2. 開牌 / 重抽</button>
                             </div>
                         </div>
-                        <div id="undercoverDisplayCard" class="bg-gray-50 p-4 sm:p-6 rounded-2xl text-center border border-gray-200 min-h-[130px] flex flex-col justify-center items-center">
+                        <div id="undercoverDisplayCard" class="bg-gray-50 p-4 rounded-2xl text-center border border-gray-200 min-h-[120px] flex flex-col justify-center items-center">
                             <p class="text-sm text-gray-400">等待主持人啟動遊戲...</p>
                         </div>
                     </div>
-                    <div id="ucQuickScorePanel" class="host-only hidden lg:w-64 shrink-0 bg-gray-900 text-white p-3.5 sm:p-4 rounded-2xl flex flex-col justify-between gap-2.5 shadow-lg">
-                        <div class="text-center border-b border-gray-700 pb-2"><span class="text-xs font-black text-amber-400 tracking-wider">⚡ 誰是臥底一鍵結算</span></div>
-                        <div id="ucQuickScoreButtons" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 flex-grow justify-center"><p class="text-xs text-gray-400 text-center">開牌後顯示結算按鈕</p></div>
-                        <button onclick="undoLastScoreAction()" class="w-full py-2.5 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-bold transition">↩️ 復原上一筆加分</button>
+                    <div id="ucQuickScorePanel" class="host-only hidden lg:w-60 shrink-0 bg-gray-900 text-white p-3 rounded-2xl flex flex-col justify-between gap-2 shadow-lg">
+                        <div class="text-center border-b border-gray-700 pb-1.5"><span class="text-xs font-black text-amber-400">⚡ 誰是臥底一鍵結算</span></div>
+                        <div id="ucQuickScoreButtons" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 flex-grow justify-center"><p class="text-xs text-gray-400 text-center">開牌後顯示</p></div>
+                        <button onclick="undoLastScoreAction()" class="w-full py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-bold">↩️ 復原上一筆</button>
                     </div>
                 </div>
             </div>
 
             <!-- 2. 比手畫腳 -->
-            <div class="bg-white p-4 sm:p-6 rounded-3xl card-shadow border border-gray-100 space-y-4">
+            <div class="bg-white p-4 sm:p-5 rounded-3xl card-shadow border border-gray-100 space-y-3">
                 <div class="flex justify-between items-center">
-                    <h3 class="text-base sm:text-lg font-bold text-gray-900">2. 比手畫腳</h3>
-                    <span class="text-xs bg-pink-soft text-crimson font-bold px-3 py-1 rounded-full">團隊限時賽</span>
+                    <h3 class="text-base font-bold text-gray-900">2. 比手畫腳</h3>
+                    <span class="text-[11px] bg-pink-soft text-crimson font-bold px-2.5 py-0.5 rounded-full">團隊限時賽</span>
                 </div>
-                <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-                    <div class="flex-1 space-y-3.5">
-                        <div class="host-only hidden bg-pink-50 p-3.5 sm:p-4 rounded-2xl border border-pink-200 space-y-3">
-                            <div class="font-bold text-xs text-crimson">👑 主持人控場：選擇上場猜題者（將為其遮蔽題目）</div>
-                            <div id="chTeamQuickSelect" class="flex flex-wrap gap-1.5 pb-1"></div>
-                            <div id="charadesPlayerCheckboxes" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
-                            <button onclick="drawCharadesTopic()" class="w-full sm:w-auto bg-crimson text-white px-4 py-2.5 rounded-xl text-xs font-bold">抽取不重複新題目 / 重抽</button>
+                <div class="flex flex-col lg:flex-row gap-3 items-stretch">
+                    <div class="flex-1 space-y-3">
+                        <div class="host-only hidden bg-pink-50 p-3 rounded-2xl border border-pink-200 space-y-2.5">
+                            <div class="font-bold text-xs text-crimson">👑 主持人控場：選擇上場猜題者</div>
+                            <div id="chTeamQuickSelect" class="flex flex-wrap gap-1.5"></div>
+                            <div id="charadesPlayerCheckboxes" class="grid grid-cols-3 sm:grid-cols-4 gap-2 text-xs"></div>
+                            <button onclick="drawCharadesTopic()" class="w-full bg-crimson text-white py-2 rounded-xl text-xs font-bold">抽取新題目 / 重抽</button>
                         </div>
-                        <div id="charadesDisplayCard" class="bg-gray-50 p-5 sm:p-6 rounded-2xl text-center border border-gray-200 min-h-[130px] flex flex-col justify-center items-center">
+                        <div id="charadesDisplayCard" class="bg-gray-50 p-4 rounded-2xl text-center border border-gray-200 min-h-[120px] flex flex-col justify-center items-center">
                             <p class="text-sm text-gray-400">等待主持人抽題...</p>
                         </div>
                     </div>
-                    <div class="host-only hidden lg:w-64 shrink-0 bg-gray-900 text-white p-3.5 sm:p-4 rounded-2xl flex flex-col justify-between gap-2.5 shadow-lg">
-                        <div class="text-center border-b border-gray-700 pb-2"><span class="text-xs font-black text-amber-400 tracking-wider">⚡ 比手畫腳全隊加分</span></div>
+                    <div class="host-only hidden lg:w-60 shrink-0 bg-gray-900 text-white p-3 rounded-2xl flex flex-col justify-between gap-2 shadow-lg">
+                        <div class="text-center border-b border-gray-700 pb-1.5"><span class="text-xs font-black text-amber-400">⚡ 比手畫腳全隊加分</span></div>
                         <div id="chTeamScoreButtons" class="grid grid-cols-2 lg:grid-cols-1 gap-2 flex-grow justify-center"></div>
-                        <button onclick="undoLastScoreAction()" class="w-full py-2.5 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-bold transition">↩️ 復原上一筆加分</button>
+                        <button onclick="undoLastScoreAction()" class="w-full py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-bold">↩️ 復原上一筆</button>
                     </div>
                 </div>
             </div>
 
             <!-- 3. 接力猜詞表演 -->
-            <div class="bg-white p-4 sm:p-6 rounded-3xl card-shadow border border-gray-100 space-y-4">
+            <div class="bg-white p-4 sm:p-5 rounded-3xl card-shadow border border-gray-100 space-y-3">
                 <div class="flex justify-between items-center">
-                    <h3 class="text-base sm:text-lg font-bold text-gray-900">3. 接力猜詞表演</h3>
-                    <span class="text-xs bg-pink-soft text-crimson font-bold px-3 py-1 rounded-full">180秒雙重挑戰</span>
+                    <h3 class="text-base font-bold text-gray-900">3. 接力猜詞表演</h3>
+                    <span class="text-[11px] bg-pink-soft text-crimson font-bold px-2.5 py-0.5 rounded-full">180秒雙重挑戰</span>
                 </div>
-                <div class="flex flex-col lg:flex-row gap-4 items-stretch">
-                    <div class="flex-1 space-y-3.5">
-                        <div class="host-only hidden bg-pink-50 p-3.5 sm:p-4 rounded-2xl border border-pink-200 space-y-3">
+                <div class="flex flex-col lg:flex-row gap-3 items-stretch">
+                    <div class="flex-1 space-y-3">
+                        <div class="host-only hidden bg-pink-50 p-3 rounded-2xl border border-pink-200 space-y-2.5">
                             <div class="font-bold text-xs text-crimson">👑 主持人控場：指定猜題者與抽題控制</div>
-                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2">
-                                <span class="text-xs font-bold text-gray-700 shrink-0">猜題者（遮蔽畫面）：</span>
-                                <select id="relayGuesserSelect" onchange="updateRelayGuesser()" class="border border-gray-300 rounded-xl px-3 py-2 text-xs w-full bg-white font-bold"></select>
-                            </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                                <button onclick="relayStartOrNextBoth()" class="bg-crimson text-white px-2.5 py-2.5 rounded-xl text-xs font-bold shadow-sm hover:bg-red-700 transition">🚀 開始 / 換題+演法</button>
-                                <button onclick="relayChangeTopicOnly()" class="bg-gray-800 text-white px-2.5 py-2.5 rounded-xl text-xs font-bold hover:bg-gray-900 transition">🔄 只換題</button>
-                                <button onclick="relayChangeMethodOnly()" class="bg-amber-600 text-white px-2.5 py-2.5 rounded-xl text-xs font-bold hover:bg-amber-700 transition">🎭 只換演法</button>
-                                <button onclick="relayResetTimer()" class="bg-blue-600 text-white px-2.5 py-2.5 rounded-xl text-xs font-bold hover:bg-blue-700 transition">⏹️ 重置 180 秒</button>
+                            <select id="relayGuesserSelect" onchange="updateRelayGuesser()" class="border border-gray-300 rounded-xl px-3 py-2 text-xs w-full bg-white font-bold"></select>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                <button onclick="relayStartOrNextBoth()" class="bg-crimson text-white py-2 rounded-xl text-xs font-bold">🚀 換題+演法</button>
+                                <button onclick="relayChangeTopicOnly()" class="bg-gray-800 text-white py-2 rounded-xl text-xs font-bold">🔄 只換題</button>
+                                <button onclick="relayChangeMethodOnly()" class="bg-amber-600 text-white py-2 rounded-xl text-xs font-bold">🎭 只換演法</button>
+                                <button onclick="relayResetTimer()" class="bg-blue-600 text-white py-2 rounded-xl text-xs font-bold">⏹️ 重置180秒</button>
                             </div>
                         </div>
-                        <div class="bg-gray-900 text-white p-3 rounded-2xl flex justify-between items-center px-5 shadow-inner">
-                            <span class="text-xs font-bold text-gray-400 tracking-wider">⏱️ 剩餘挑戰時間</span>
-                            <span id="relayTimerDisplay" class="text-2xl sm:text-3xl font-black tracking-widest font-mono text-white">180 <span class="text-xs font-normal text-gray-400">秒</span></span>
+                        <div class="bg-gray-900 text-white p-2.5 rounded-2xl flex justify-between items-center px-4">
+                            <span class="text-xs font-bold text-gray-400">⏱️ 剩餘時間</span>
+                            <span id="relayTimerDisplay" class="text-2xl font-black font-mono text-white">180 <span class="text-xs font-normal text-gray-400">秒</span></span>
                         </div>
-                        <div id="relayDisplayCard" class="bg-gray-50 p-5 sm:p-6 rounded-2xl text-center border border-gray-200 min-h-[140px] flex flex-col justify-center items-center">
-                            <p class="text-sm text-gray-400">等待主持人按下「開始 / 換題+演法」...</p>
+                        <div id="relayDisplayCard" class="bg-gray-50 p-4 rounded-2xl text-center border border-gray-200 min-h-[120px] flex flex-col justify-center items-center">
+                            <p class="text-sm text-gray-400">等待主持人開始...</p>
                         </div>
                     </div>
-                    <div class="host-only hidden lg:w-64 shrink-0 bg-gray-900 text-white p-3.5 sm:p-4 rounded-2xl flex flex-col justify-between gap-2.5 shadow-lg">
-                        <div class="text-center border-b border-gray-700 pb-2"><span class="text-xs font-black text-amber-400 tracking-wider">⚡ 接力猜詞全隊加分</span></div>
+                    <div class="host-only hidden lg:w-60 shrink-0 bg-gray-900 text-white p-3 rounded-2xl flex flex-col justify-between gap-2 shadow-lg">
+                        <div class="text-center border-b border-gray-700 pb-1.5"><span class="text-xs font-black text-amber-400">⚡ 接力猜詞全隊加分</span></div>
                         <div id="reTeamScoreButtons" class="grid grid-cols-2 lg:grid-cols-1 gap-2 flex-grow justify-center"></div>
-                        <button onclick="undoLastScoreAction()" class="w-full py-2.5 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-bold transition">↩️ 復原上一筆加分</button>
+                        <button onclick="undoLastScoreAction()" class="w-full py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-bold">↩️ 復原上一筆</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 頁籤：🔥 加碼賽（預設隱藏圖片防劇透） -->
+        <!-- 頁籤：🔥 加碼賽（舉手搶答版：點人名一鍵 +10 分） -->
         <section id="page-bonus" class="space-y-4 hidden">
             <div class="bg-white p-4 sm:p-6 rounded-3xl card-shadow border-2 border-amber-300 space-y-4">
                 <div class="flex flex-wrap justify-between items-center gap-2">
-                    <h2 class="text-lg sm:text-xl font-black text-gray-900 flex items-center gap-2">🔥 加碼賽：看店面猜店名</h2>
-                    <div class="flex items-center gap-2 text-xs font-bold">
-                        <span id="storeQuestionBadge" class="bg-gray-800 text-white px-3 py-1 rounded-full">第 00 題（測試題）</span>
-                        <span id="storeBuzzStatusBadge" class="bg-gray-200 text-gray-600 px-3 py-1 rounded-full">🔒 搶答尚未開放</span>
-                    </div>
+                    <h2 class="text-base sm:text-xl font-black text-gray-900">🔥 加碼賽：看店面猜店名</h2>
+                    <span id="storeQuestionBadge" class="bg-gray-800 text-white px-3 py-1 rounded-full text-xs font-bold">第 00 題（測試題）</span>
                 </div>
-                <div class="host-only hidden bg-pink-50 p-3.5 rounded-2xl border border-pink-200 space-y-2.5">
+
+                <!-- 主持人控場列 -->
+                <div class="host-only hidden bg-pink-50 p-3 rounded-2xl border border-pink-200 space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="font-bold text-xs text-crimson">👑 主持人控場：切換題目與搶答開關</span>
+                        <span class="font-bold text-xs text-crimson">👑 主持人控場</span>
                         <select id="storeQuestionSelect" onchange="selectStoreQuestion(this.value)" class="border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs bg-white font-bold"></select>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                        <button onclick="prevStoreQuestion()" class="bg-gray-700 text-white py-2.5 rounded-xl text-xs font-bold">⬅️ 上一題</button>
-                        <button onclick="nextStoreQuestion()" class="bg-gray-800 text-white py-2.5 rounded-xl text-xs font-bold">下一題 ➡️</button>
-                        <button onclick="toggleStoreImageVisible()" id="storeImgToggleBtn" class="bg-blue-600 text-white py-2.5 rounded-xl text-xs font-black shadow-sm">🎬 顯示圖片</button>
-                        <button onclick="toggleStoreBuzzOpen()" id="storeBuzzToggleBtn" class="bg-emerald-600 text-white py-2.5 rounded-xl text-xs font-black shadow-sm">🚦 開放搶答</button>
-                        <button onclick="toggleStoreReveal()" id="storeRevealBtn" class="bg-crimson text-white py-2.5 rounded-xl text-xs font-black shadow-sm col-span-2 sm:col-span-1">📢 揭曉答案</button>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button onclick="prevStoreQuestion()" class="bg-gray-700 text-white py-2 rounded-xl text-xs font-bold">⬅️ 上一題</button>
+                        <button onclick="nextStoreQuestion()" class="bg-gray-800 text-white py-2 rounded-xl text-xs font-bold">下一題 ➡️</button>
+                        <button onclick="toggleStoreImageVisible()" id="storeImgToggleBtn" class="bg-blue-600 text-white py-2 rounded-xl text-xs font-black">🎬 顯示圖片</button>
+                        <button onclick="toggleStoreReveal()" id="storeRevealBtn" class="bg-crimson text-white py-2 rounded-xl text-xs font-black">📢 揭曉答案</button>
                     </div>
                 </div>
-                <div class="w-full rounded-2xl overflow-hidden bg-gray-100 border border-gray-300 shadow-inner flex flex-col items-center justify-center relative min-h-[240px] sm:min-h-[380px]">
-                    <div id="storeWaitingBox" class="text-center p-8 space-y-2">
+
+                <!-- 店面圖片區（預設隱藏防劇透） -->
+                <div class="w-full rounded-2xl overflow-hidden bg-gray-100 border border-gray-300 shadow-inner flex flex-col items-center justify-center relative min-h-[220px] sm:min-h-[360px]">
+                    <div id="storeWaitingBox" class="text-center p-8 space-y-1.5">
                         <p class="text-4xl">🙈</p>
-                        <p class="text-base sm:text-lg font-black text-gray-700">準備好了嗎？</p>
-                        <p class="text-xs sm:text-sm text-gray-500 font-bold">等待主持人亮出題目圖片…</p>
+                        <p class="text-base font-black text-gray-700">舉手搶答準備好了嗎？</p>
+                        <p class="text-xs text-gray-500 font-bold">等待主持人亮出題目圖片…</p>
                     </div>
                     <img id="storeImageDisplay" src="" alt="店面圖" class="hidden w-full h-auto object-contain max-h-[540px]" onerror="handleStoreImgError(this)">
                     <p id="storeImgErrorMsg" class="hidden text-xs text-red-600 font-bold p-4 text-center"></p>
                     <span id="storeAnsImgBadge" class="hidden absolute top-3 right-3 bg-crimson text-white text-xs font-black px-3 py-1 rounded-full shadow-lg">✨ 原版有字圖</span>
                 </div>
+
+                <!-- 主持人偷看答案按鈕 -->
                 <div class="host-only hidden">
-                    <button onclick="toggleHostPeekStoreAnswer()" id="hostPeekStoreAnswerBtn" class="w-full py-3.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-amber-300 font-bold text-xs sm:text-sm border border-gray-600 transition">👁️ 點一下顯示答案（僅主持人平板可見）</button>
+                    <button onclick="toggleHostPeekStoreAnswer()" id="hostPeekStoreAnswerBtn" class="w-full py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-amber-300 font-bold text-xs border border-gray-600 transition">👁️ 點一下顯示答案（僅主持人可見）</button>
                 </div>
-                <div id="storeRevealedAnswerBox" class="hidden bg-crimson text-white py-4 px-4 rounded-2xl shadow-lg text-center">
+
+                <!-- 揭曉答案框 -->
+                <div id="storeRevealedAnswerBox" class="hidden bg-crimson text-white py-3.5 px-4 rounded-2xl shadow-lg text-center">
                     <p class="text-xs text-pink-200 font-bold">🎉 正確答案揭曉</p>
-                    <p id="storeRevealedAnswerText" class="text-3xl sm:text-4xl font-black tracking-wide mt-1"></p>
+                    <p id="storeRevealedAnswerText" class="text-2xl sm:text-4xl font-black tracking-wide mt-0.5"></p>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch pt-1">
-                    <div class="flex flex-col justify-center">
-                        <button onclick="submitStoreBuzz()" id="playerBuzzBtn" disabled class="w-full h-full min-h-[110px] py-6 rounded-2xl font-black text-xl sm:text-2xl tracking-widest transition shadow-md bg-gray-300 text-gray-500 cursor-not-allowed">🔒 等待主持人開放搶答…</button>
+
+                <!-- 舉手搶答：主持人直接點人名一鍵 +10 分 -->
+                <div class="host-only hidden bg-gray-900 text-white p-4 rounded-2xl space-y-3 shadow-lg">
+                    <div class="flex justify-between items-center border-b border-gray-700 pb-2">
+                        <span class="text-xs font-black text-amber-400">🙋 點人名一鍵加分（答對 +10 分）</span>
+                        <button onclick="undoLastScoreAction()" class="text-[11px] bg-gray-700 hover:bg-gray-600 text-gray-200 px-2.5 py-1 rounded-lg font-bold">↩️ 復原</button>
                     </div>
-                    <div class="bg-gray-900 text-white p-4 rounded-2xl flex flex-col justify-between gap-3 shadow-lg">
-                        <div class="flex justify-between items-center border-b border-gray-700 pb-2">
-                            <span class="text-xs font-black text-amber-400 tracking-wider">⚡ 即時搶答排序名單</span>
-                            <button onclick="clearStoreBuzzers()" class="host-only hidden text-[11px] bg-gray-700 hover:bg-gray-600 text-gray-200 px-2.5 py-1 rounded-lg font-bold">清空重搶</button>
-                        </div>
-                        <div id="storeBuzzOrderList" class="space-y-2 flex-grow max-h-60 overflow-y-auto pr-1"><p class="text-xs text-gray-400 text-center py-6">尚無人搶答</p></div>
-                        <button onclick="undoLastScoreAction()" class="host-only hidden w-full py-2.5 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs font-bold transition">↩️ 復原上一筆加分</button>
-                    </div>
+                    <div id="bonusQuickScoreGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2"></div>
                 </div>
             </div>
         </section>
 
         <!-- 頁籤三：團隊分組 -->
-        <section id="page-teams" class="space-y-6 hidden">
-            <div class="bg-white p-5 sm:p-6 rounded-3xl card-shadow border border-gray-100 space-y-4">
-                <h3 class="text-base sm:text-lg font-bold text-gray-900">🎲 線上動態洗牌分組器</h3>
-                <div class="host-only hidden space-y-3 bg-pink-50 p-4 rounded-2xl border border-pink-200">
-                    <div class="flex gap-3 items-center text-xs">
+        <section id="page-teams" class="space-y-4 hidden">
+            <div class="bg-white p-4 sm:p-6 rounded-3xl card-shadow border border-gray-100 space-y-4">
+                <h3 class="text-base font-bold text-gray-900">🎲 線上動態洗牌分組器</h3>
+                <div class="host-only hidden space-y-2.5 bg-pink-50 p-3.5 rounded-2xl border border-pink-200">
+                    <div class="flex gap-2 items-center text-xs">
                         <label class="font-bold text-gray-700">分組數量：</label>
-                        <select id="teamCountSelect" class="border border-gray-300 rounded-xl px-3 py-2 bg-white font-bold flex-grow sm:flex-grow-0">
+                        <select id="teamCountSelect" class="border border-gray-300 rounded-xl px-3 py-1.5 bg-white font-bold">
                             <option value="3">分成 3 組</option>
                             <option value="4" selected>分成 4 組</option>
                         </select>
                     </div>
-                    <button onclick="shuffleAndSyncTeams()" class="bg-crimson text-white px-4 py-2.5 rounded-xl text-xs font-bold w-full">開始洗牌分組</button>
+                    <button onclick="shuffleAndSyncTeams()" class="bg-crimson text-white py-2 rounded-xl text-xs font-bold w-full">開始洗牌分組</button>
                 </div>
-                <div id="teamsDisplayGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1"></div>
+                <div id="teamsDisplayGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
         </section>
 
-        <!-- 頁籤四：個人積分排行榜 -->
-        <section id="page-scoreboard" class="space-y-6 hidden">
-            <div class="bg-white p-3.5 sm:p-6 rounded-3xl card-shadow border border-gray-100 space-y-3.5">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                    <h3 class="text-base sm:text-lg font-bold text-gray-900">🏆 個人積分排行榜</h3>
-                    <span class="text-xs text-crimson font-bold bg-pink-soft px-3 py-1 rounded-full">🔥 全員即時戰況榜單</span>
+        <!-- 頁籤四：個人積分排行榜（加碼賽不列入主遊戲總分） -->
+        <section id="page-scoreboard" class="space-y-4 hidden">
+            <div class="bg-white p-3.5 sm:p-6 rounded-3xl card-shadow border border-gray-100 space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <h3 class="text-base font-bold text-gray-900">🏆 個人積分排行榜</h3>
+                    <span class="text-[11px] text-crimson font-bold bg-pink-soft px-2.5 py-0.5 rounded-full">總分＝臥底＋比手＋接力</span>
                 </div>
                 <div class="grid grid-cols-5 gap-1 text-[10px] sm:text-xs font-bold">
-                    <button onclick="changeScoreSort('total')" id="sortBtn-total" class="sort-btn active py-2 px-0.5 rounded-xl border border-gray-200 text-center transition">🏆 總分</button>
-                    <button onclick="changeScoreSort('uc')" id="sortBtn-uc" class="sort-btn py-2 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center transition">🕵️ 臥底</button>
-                    <button onclick="changeScoreSort('ch')" id="sortBtn-ch" class="sort-btn py-2 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center transition">🙌 比手</button>
-                    <button onclick="changeScoreSort('re')" id="sortBtn-re" class="sort-btn py-2 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center transition">🎭 接力</button>
-                    <button onclick="changeScoreSort('bo')" id="sortBtn-bo" class="sort-btn bonus-feature hidden py-2 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center transition">🔥 加碼</button>
+                    <button onclick="changeScoreSort('total')" id="sortBtn-total" class="sort-btn active py-1.5 px-0.5 rounded-xl border border-gray-200 text-center">🏆 總分</button>
+                    <button onclick="changeScoreSort('uc')" id="sortBtn-uc" class="sort-btn py-1.5 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center">🕵️ 臥底</button>
+                    <button onclick="changeScoreSort('ch')" id="sortBtn-ch" class="sort-btn py-1.5 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center">🙌 比手</button>
+                    <button onclick="changeScoreSort('re')" id="sortBtn-re" class="sort-btn py-1.5 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center">🎭 接力</button>
+                    <button onclick="changeScoreSort('bo')" id="sortBtn-bo" class="sort-btn bonus-feature hidden py-1.5 px-0.5 rounded-xl border border-gray-200 text-gray-600 bg-gray-50 text-center">🔥 加碼</button>
                 </div>
                 <div class="overflow-x-auto -mx-1 sm:mx-0">
                     <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
                         <thead>
                             <tr class="border-b border-gray-200 text-gray-500 font-semibold bg-gray-50 whitespace-nowrap">
-                                <th class="py-2.5 px-1 sm:p-3">名次</th>
-                                <th class="py-2.5 px-1 sm:p-3">姓名</th>
-                                <th class="py-2.5 px-1 sm:p-3 text-center">臥底</th>
-                                <th class="py-2.5 px-1 sm:p-3 text-center">比手</th>
-                                <th class="py-2.5 px-1 sm:p-3 text-center">接力</th>
-                                <th class="py-2.5 px-1 sm:p-3 text-center text-amber-700 bonus-feature hidden">加碼</th>
-                                <th class="py-2.5 px-1 sm:p-3 font-bold text-crimson text-right sm:text-center">總分</th>
-                                <th class="py-2.5 px-1 sm:p-3 host-only hidden text-center">操作</th>
+                                <th class="py-2 px-1 sm:p-3">名次</th>
+                                <th class="py-2 px-1 sm:p-3">姓名</th>
+                                <th class="py-2 px-1 sm:p-3 text-center">臥底</th>
+                                <th class="py-2 px-1 sm:p-3 text-center">比手</th>
+                                <th class="py-2 px-1 sm:p-3 text-center">接力</th>
+                                <th class="py-2 px-1 sm:p-3 font-bold text-crimson text-center">總分</th>
+                                <th class="py-2 px-1 sm:p-3 text-center text-amber-700 bonus-feature hidden">加碼</th>
+                                <th class="py-2 px-1 sm:p-3 host-only hidden text-center">操作</th>
                             </tr>
                         </thead>
                         <tbody id="scoreboardTableBody" class="divide-y divide-gray-100 whitespace-nowrap"></tbody>
@@ -330,38 +332,36 @@
         </section>
 
         <!-- 頁籤五：老闆抽籤筒 -->
-        <section id="page-draw" class="space-y-6 hidden">
-            <div class="bg-white p-4 sm:p-6 rounded-3xl card-shadow border border-gray-100 text-center space-y-5">
-                <div class="flex flex-col sm:flex-row justify-between items-center border-b border-gray-100 pb-3 gap-3">
-                    <h3 class="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
-                        <span class="w-2.5 h-6 bg-crimson rounded-full inline-block"></span>🎰 老闆線上抽籤筒
-                    </h3>
-                    <div class="flex gap-1.5 bg-gray-100 p-1 rounded-2xl text-xs font-bold w-full sm:w-auto">
-                        <button onclick="switchDrawCategory('over1')" id="drawCatBtn-over1" class="draw-tab-btn active flex-1 sm:flex-none px-3 sm:px-4 py-2 rounded-xl transition">🌱 一年以上籤筒</button>
-                        <button onclick="switchDrawCategory('under1')" id="drawCatBtn-under1" class="draw-tab-btn flex-1 sm:flex-none px-3 sm:px-4 py-2 rounded-xl text-gray-600 transition">🐣 一年以下籤筒</button>
+        <section id="page-draw" class="space-y-4 hidden">
+            <div class="bg-white p-4 sm:p-6 rounded-3xl card-shadow border border-gray-100 text-center space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-center border-b border-gray-100 pb-3 gap-2">
+                    <h3 class="text-base font-bold text-gray-900">🎰 老闆線上抽籤筒</h3>
+                    <div class="flex gap-1 bg-gray-100 p-1 rounded-xl text-xs font-bold w-full sm:w-auto">
+                        <button onclick="switchDrawCategory('over1')" id="drawCatBtn-over1" class="draw-tab-btn active flex-1 px-3 py-1.5 rounded-lg">🌱 一年以上</button>
+                        <button onclick="switchDrawCategory('under1')" id="drawCatBtn-under1" class="draw-tab-btn flex-1 px-3 py-1.5 rounded-lg text-gray-600">🐣 一年以下</button>
                     </div>
                 </div>
-                <div class="bg-gradient-to-b from-pink-50 to-white p-5 sm:p-8 rounded-3xl border border-pink-100 space-y-4">
-                    <div id="latestDrawResult" class="min-h-[130px] flex flex-col justify-center items-center"><p class="text-sm text-gray-400 font-bold">等待老闆進行抽籤...</p></div>
-                    <div id="bossDrawControls" class="hidden flex-col sm:flex-row justify-center gap-2.5 pt-1">
-                        <button onclick="drawLuckyPlayer()" class="bg-crimson text-white font-black text-base sm:text-lg px-6 sm:px-8 py-3.5 rounded-2xl shadow-lg hover:bg-red-700 active:scale-95 transition">🎲 點擊抽出上台同仁！</button>
-                        <button onclick="resetCurrentDrawPool()" class="host-only hidden bg-gray-800 text-white px-4 py-3 rounded-2xl text-xs font-bold shrink-0 hover:bg-gray-900 transition">🔄 重置此籤筒</button>
+                <div class="bg-gradient-to-b from-pink-50 to-white p-5 rounded-3xl border border-pink-100 space-y-3">
+                    <div id="latestDrawResult" class="min-h-[110px] flex flex-col justify-center items-center"><p class="text-sm text-gray-400 font-bold">等待老闆進行抽籤...</p></div>
+                    <div id="bossDrawControls" class="hidden flex-col sm:flex-row justify-center gap-2">
+                        <button onclick="drawLuckyPlayer()" class="bg-crimson text-white font-black text-base px-6 py-3 rounded-2xl shadow-lg">🎲 抽出上台同仁！</button>
+                        <button onclick="resetCurrentDrawPool()" class="host-only hidden bg-gray-800 text-white px-4 py-2.5 rounded-2xl text-xs font-bold">🔄 重置籤筒</button>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-left">
-                    <div class="bg-gray-50 p-3.5 sm:p-4 rounded-2xl border border-gray-200">
-                        <div class="font-bold text-xs text-gray-700 mb-2 flex justify-between items-center">
-                            <span>🎰 <span id="poolCategoryTitle">一年以上</span>待抽取名單：</span>
-                            <span id="remainingCountTag" class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold">0 人</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-left">
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-gray-200">
+                        <div class="font-bold text-xs text-gray-700 mb-2 flex justify-between">
+                            <span>待抽取（<span id="poolCategoryTitle">一年以上</span>）：</span>
+                            <span id="remainingCountTag" class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full">0 人</span>
                         </div>
-                        <div id="remainingPlayersPool" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pt-1"></div>
+                        <div id="remainingPlayersPool" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto"></div>
                     </div>
-                    <div class="bg-gray-50 p-3.5 sm:p-4 rounded-2xl border border-gray-200">
-                        <div class="font-bold text-xs text-gray-700 mb-2 flex justify-between items-center">
-                            <span>📋 <span id="drawnCategoryTitle">一年以上</span>已抽出順序名單：</span>
-                            <span id="drawnCountTag" class="bg-crimson text-white px-2 py-0.5 rounded-full font-bold">0 人</span>
+                    <div class="bg-gray-50 p-3 rounded-2xl border border-gray-200">
+                        <div class="font-bold text-xs text-gray-700 mb-2 flex justify-between">
+                            <span>已抽出（<span id="drawnCategoryTitle">一年以上</span>）：</span>
+                            <span id="drawnCountTag" class="bg-crimson text-white px-2 py-0.5 rounded-full">0 人</span>
                         </div>
-                        <div id="drawnPlayersPool" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pt-1"></div>
+                        <div id="drawnPlayersPool" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto"></div>
                     </div>
                 </div>
             </div>
@@ -369,52 +369,51 @@
     </main>
 
     <!-- Modals & Toast -->
-    <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[90%] max-w-sm text-center bg-gray-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-black tracking-wide z-50 hidden border-2 border-amber-400"></div>
+    <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[90%] max-w-sm text-center bg-gray-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs font-black z-50 hidden border-2 border-amber-400"></div>
 
     <div id="hostModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xs w-full p-6 card-shadow space-y-4">
-            <h3 class="font-bold text-gray-900 text-center text-base">👑 主持人身分驗證</h3>
-            <input type="password" id="hostPasswordInput" placeholder="請輸入主持人密碼" class="border border-gray-300 rounded-xl w-full px-3 py-2.5 text-sm text-center focus:outline-none focus:border-crimson font-bold">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-5 card-shadow space-y-4">
+            <h3 class="font-bold text-gray-900 text-center">👑 主持人身分驗證</h3>
+            <input type="password" id="hostPasswordInput" placeholder="請輸入主持人密碼" class="border border-gray-300 rounded-xl w-full px-3 py-2 text-sm text-center font-bold">
             <div class="flex gap-2">
-                <button onclick="toggleHostModal()" class="flex-1 py-2.5 rounded-xl border border-gray-300 text-xs font-bold text-gray-600">取消</button>
-                <button onclick="loginHost()" class="flex-1 py-2.5 rounded-xl bg-crimson text-white text-xs font-bold">登入驗證</button>
+                <button onclick="toggleHostModal()" class="flex-1 py-2 rounded-xl border border-gray-300 text-xs font-bold text-gray-600">取消</button>
+                <button onclick="loginHost()" class="flex-1 py-2 rounded-xl bg-crimson text-white text-xs font-bold">登入</button>
             </div>
         </div>
     </div>
 
     <div id="managePlayersModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 card-shadow space-y-4 max-h-[88vh] overflow-y-auto">
-            <h3 class="font-bold text-gray-900 text-center text-base">⚙ 管理人員名單與分組</h3>
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 card-shadow space-y-3 max-h-[88vh] overflow-y-auto">
+            <h3 class="font-bold text-gray-900 text-center">⚙ 管理人員名單</h3>
             <div class="flex flex-col sm:flex-row gap-2">
-                <input type="text" id="newPlayerInput" placeholder="輸入真實姓名" class="border border-gray-300 rounded-xl px-3 py-2.5 text-xs font-bold flex-grow">
+                <input type="text" id="newPlayerInput" placeholder="輸入真實姓名" class="border border-gray-300 rounded-xl px-3 py-2 text-xs font-bold flex-grow">
                 <div class="flex gap-2">
-                    <select id="newPlayerTypeSelect" class="border border-gray-300 rounded-xl px-2 py-2.5 text-xs font-bold bg-gray-50 flex-grow">
+                    <select id="newPlayerTypeSelect" class="border border-gray-300 rounded-xl px-2 py-2 text-xs font-bold bg-gray-50 flex-grow">
                         <option value="over1">🌱 一年以上</option>
                         <option value="under1">🐣 一年以下</option>
                         <option value="boss">👑 老闆</option>
-                        <option value="host">🎤 主持人（1年以上）</option>
+                        <option value="host">🎤 主持人</option>
                     </select>
-                    <button onclick="addPlayer()" class="bg-crimson text-white px-4 py-2.5 rounded-xl text-xs font-bold shrink-0">新增</button>
+                    <button onclick="addPlayer()" class="bg-crimson text-white px-4 py-2 rounded-xl text-xs font-bold shrink-0">新增</button>
                 </div>
             </div>
-            <div class="text-xs text-gray-500">目前名單（點擊標籤切換身分，點 × 刪除）：</div>
             <div id="managePlayersList" class="flex flex-col gap-2 max-h-56 overflow-y-auto p-2 bg-gray-50 rounded-xl border border-gray-200"></div>
-            <button onclick="toggleManagePlayersModal()" class="w-full py-2.5 rounded-xl border border-gray-300 text-xs font-bold text-gray-600">關閉</button>
+            <button onclick="toggleManagePlayersModal()" class="w-full py-2 rounded-xl border border-gray-300 text-xs font-bold text-gray-600">關閉</button>
         </div>
     </div>
 
     <div id="editScoreModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xs w-full p-6 card-shadow space-y-4">
-            <h3 class="font-bold text-gray-900 text-center text-base">✏️ 登記／修改分數 - <span id="editScorePlayerName" class="text-crimson"></span></h3>
-            <div class="space-y-3 text-xs">
-                <div><label class="font-bold text-gray-700 block mb-1">誰是臥底得分：</label><input type="number" id="scoreInputUC" min="0" value="0" class="border border-gray-300 rounded-xl w-full px-3 py-2 text-center font-bold"></div>
-                <div><label class="font-bold text-gray-700 block mb-1">比手畫腳得分：</label><input type="number" id="scoreInputCH" min="0" value="0" class="border border-gray-300 rounded-xl w-full px-3 py-2 text-center font-bold"></div>
-                <div><label class="font-bold text-gray-700 block mb-1">接力猜詞得分：</label><input type="number" id="scoreInputRE" min="0" value="0" class="border border-gray-300 rounded-xl w-full px-3 py-2 text-center font-bold"></div>
-                <div><label class="font-bold text-amber-700 block mb-1">🔥 加碼賽（看店面）得分：</label><input type="number" id="scoreInputBO" min="0" value="0" class="border border-amber-300 bg-amber-50 rounded-xl w-full px-3 py-2 text-center font-bold"></div>
+        <div class="bg-white rounded-3xl max-w-xs w-full p-5 card-shadow space-y-3">
+            <h3 class="font-bold text-gray-900 text-center">✏️ 修改分數 - <span id="editScorePlayerName" class="text-crimson"></span></h3>
+            <div class="space-y-2 text-xs">
+                <div><label class="font-bold block mb-0.5">誰是臥底：</label><input type="number" id="scoreInputUC" min="0" value="0" class="border rounded-xl w-full px-3 py-1.5 text-center font-bold"></div>
+                <div><label class="font-bold block mb-0.5">比手畫腳：</label><input type="number" id="scoreInputCH" min="0" value="0" class="border rounded-xl w-full px-3 py-1.5 text-center font-bold"></div>
+                <div><label class="font-bold block mb-0.5">接力猜詞：</label><input type="number" id="scoreInputRE" min="0" value="0" class="border rounded-xl w-full px-3 py-1.5 text-center font-bold"></div>
+                <div><label class="font-bold text-amber-700 block mb-0.5">🔥 加碼賽（獨立計算）：</label><input type="number" id="scoreInputBO" min="0" value="0" class="border border-amber-300 bg-amber-50 rounded-xl w-full px-3 py-1.5 text-center font-bold"></div>
             </div>
-            <div class="flex gap-2 pt-2">
-                <button onclick="toggleEditScoreModal()" class="flex-1 py-2.5 rounded-xl border border-gray-300 text-xs font-bold text-gray-600">取消</button>
-                <button onclick="savePlayerScore()" class="flex-1 py-2.5 rounded-xl bg-crimson text-white text-xs font-bold">儲存分數</button>
+            <div class="flex gap-2 pt-1">
+                <button onclick="toggleEditScoreModal()" class="flex-1 py-2 rounded-xl border text-xs font-bold">取消</button>
+                <button onclick="savePlayerScore()" class="flex-1 py-2 rounded-xl bg-crimson text-white text-xs font-bold">儲存</button>
             </div>
         </div>
     </div>
@@ -592,8 +591,8 @@
             if (btn) {
                 btn.innerText = isBonusUnlocked ? '🙈 隱藏加碼賽' : '🔓 啟動加碼賽';
                 btn.className = isBonusUnlocked
-                    ? 'host-only ' + (isHost ? '' : 'hidden') + ' bg-gray-600 text-white px-3 py-2.5 rounded-xl text-xs font-black shrink-0 shadow-sm flex-1 sm:flex-none'
-                    : 'host-only ' + (isHost ? '' : 'hidden') + ' bg-amber-500 text-gray-900 px-3 py-2.5 rounded-xl text-xs font-black shrink-0 shadow-sm hover:bg-amber-400 flex-1 sm:flex-none';
+                    ? 'host-only ' + (isHost ? '' : 'hidden') + ' bg-gray-600 text-white px-2.5 py-2 rounded-xl text-[11px] font-black shrink-0 shadow-sm'
+                    : 'host-only ' + (isHost ? '' : 'hidden') + ' bg-amber-500 text-gray-900 px-2.5 py-2 rounded-xl text-[11px] font-black shrink-0 shadow-sm hover:bg-amber-400';
             }
             document.querySelectorAll('.bonus-feature').forEach(el => {
                 if (isBonusUnlocked) el.classList.remove('hidden');
@@ -618,15 +617,26 @@
                 ALL_NAMES = PLAYERS_DATA.map(p => p.name);
                 GAME_PLAYERS = PLAYERS_DATA.filter(p => p.type !== 'boss' && p.type !== 'host').map(p => p.name);
                 refreshAllPlayerDropdowns();
+                renderBonusQuickScoreGrid();
                 renderManagePlayersList();
                 updateBossControlsVisibility();
             }
         });
 
+        function renderBonusQuickScoreGrid() {
+            const grid = document.getElementById('bonusQuickScoreGrid');
+            if (!grid) return;
+            grid.innerHTML = GAME_PLAYERS.map(name => `
+                <button onclick="quickAddPoints(['${name}'], 'bo', 10, '${name} 加碼賽答對')" class="bg-gray-800 hover:bg-emerald-600 active:scale-95 text-white border border-gray-600 py-2.5 px-2 rounded-xl text-xs font-bold transition shadow-sm truncate">
+                    ${name} <span class="text-amber-300 font-black">+10</span>
+                </button>
+            `).join('');
+        }
+
         function refreshAllPlayerDropdowns() {
             const idSelect = document.getElementById('identitySelect');
             const prevVal = myIdentity;
-            idSelect.innerHTML = '<option value="">-- 請選擇您的姓名 --</option>';
+            idSelect.innerHTML = '<option value="">-- 請選擇姓名 --</option>';
             ALL_NAMES.forEach(name => {
                 const target = PLAYERS_DATA.find(p => p.name === name);
                 let tag = '';
@@ -638,7 +648,7 @@
             });
             if (ALL_NAMES.includes(prevVal)) {
                 idSelect.value = prevVal;
-                document.getElementById('userIdentityTag').innerText = `👤 身份：${prevVal}`;
+                document.getElementById('userIdentityTag').innerText = `👤 ${prevVal}`;
             }
 
             const ucBox = document.getElementById('undercoverPlayerCheckboxes');
@@ -665,10 +675,10 @@
             }
             myIdentity = val;
             localStorage.setItem('youth_user_identity', val);
-            document.getElementById('userIdentityTag').innerText = `👤 身份：${val}`;
+            document.getElementById('userIdentityTag').innerText = `👤 ${val}`;
             if (!isHost) {
                 document.getElementById('identitySelect').disabled = true;
-                document.getElementById('lockStatusNotice').innerText = '（已鎖定綁定，僅主持人可解鎖變更）';
+                document.getElementById('lockStatusNotice').innerText = '（已鎖定綁定）';
             }
             updateBossControlsVisibility();
             refreshCurrentViews();
@@ -692,7 +702,7 @@
                 document.getElementById('hostStatusText').innerText = '主持人模式';
                 document.getElementById('hostLockIcon').innerText = '👑';
                 document.getElementById('identitySelect').disabled = false;
-                document.getElementById('lockStatusNotice').innerText = '（主持人權限：可自由切換身份與管理名單）';
+                document.getElementById('lockStatusNotice').innerText = '（主持人權限已解鎖）';
                 toggleHostModal();
                 updateBossControlsVisibility();
                 refreshCurrentViews();
@@ -708,6 +718,7 @@
             });
             document.getElementById(`page-${tabId}`).classList.remove('hidden');
             document.getElementById(`tab-${tabId}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function resetAllGameData() {
@@ -718,7 +729,7 @@
             db.ref('games/undercover').set(null);
             db.ref('games/charades').set(null);
             db.ref('games/relay').set(null);
-            db.ref('games/storeGuess').set({ currentIndex: 0, showImage: false, buzzOpen: false, revealed: false, buzzers: {} });
+            db.ref('games/storeGuess').set({ currentIndex: 0, showImage: false, revealed: false });
             db.ref('config/bonusUnlocked').set(false);
             db.ref('draws/over1').set({ remaining: [], drawn: [], latest: null });
             db.ref('draws/under1').set({ remaining: [], drawn: [], latest: null });
@@ -735,7 +746,7 @@
                 let badgeClass = 'bg-green-100 text-green-700', label = '🌱 一年以上';
                 if (p.type === 'under1') { badgeClass = 'bg-amber-100 text-amber-700'; label = '🐣 一年以下'; }
                 else if (p.type === 'boss') { badgeClass = 'bg-purple-100 text-purple-700'; label = '👑 老闆'; }
-                else if (p.type === 'host') { badgeClass = 'bg-blue-100 text-blue-700'; label = '🎤 主持人(1+)'; }
+                else if (p.type === 'host') { badgeClass = 'bg-blue-100 text-blue-700'; label = '🎤 主持人'; }
                 return `<div class="flex justify-between items-center bg-white border border-gray-200 px-3 py-2 rounded-xl text-xs font-bold shadow-sm">
                     <span class="text-gray-800">${p.name}</span>
                     <div class="flex items-center gap-2">
@@ -799,7 +810,7 @@
             });
         }
 
-        // --- 遊戲一：誰是臥底（本機即時抽題，絕不卡住） ---
+        // --- 遊戲一：誰是臥底 ---
         let lastUCData = null, lastUCVotes = {};
         function sendUndercoverLobby() {
             if (!isHost) return alert('請先解鎖主持人模式！');
@@ -875,7 +886,7 @@
             }
         }
 
-        // --- 遊戲二：比手畫腳（本機即時抽題，絕不卡住） ---
+        // --- 遊戲二：比手畫腳 ---
         let lastCHData = null;
         function drawCharadesTopic() {
             if (!isHost) return alert('請先解鎖主持人模式！');
@@ -895,7 +906,7 @@
             card.innerHTML = (data.guessers && data.guessers.includes(myIdentity)) ? `<p class="text-xl font-black">🙈 遮蔽模式中</p><p class="text-xs text-gray-500 mt-1">請專心看隊友表演！</p>` : `<p class="text-xs text-gray-500 font-bold mb-1">本回合題目：</p><p class="text-4xl font-black text-crimson bg-pink-soft px-6 py-4 rounded-2xl border-2 border-crimson">${data.topic}</p>`;
         }
 
-        // --- 遊戲三：接力猜詞表演（本機即時抽題，絕不卡住，可無限重抽） ---
+        // --- 遊戲三：接力猜詞表演 ---
         let lastREData = null;
         function getNextRelayTopic() {
             let avail = CHARADES_BANK.filter(w => !localUsedRE.includes(w));
@@ -940,31 +951,23 @@
         }
         function renderRelayCard(data) {
             const card = document.getElementById('relayDisplayCard');
-            if (!data || !data.topic) { card.innerHTML = `<p class="text-sm text-gray-400">等待主持人按下「開始 / 換題+演法」...</p>`; return; }
+            if (!data || !data.topic) { card.innerHTML = `<p class="text-sm text-gray-400">等待主持人開始...</p>`; return; }
             card.innerHTML = (data.guesser === myIdentity) ? `<p class="text-xl font-black">🙈 遮蔽模式中</p>` : `<div class="w-full space-y-2.5"><p class="text-4xl font-black text-crimson bg-pink-soft px-6 py-4 rounded-2xl border-2 border-crimson">${data.topic}</p><span class="inline-block bg-gray-800 text-amber-300 font-black px-5 py-2.5 rounded-2xl text-base">${data.method || ''}</span></div>`;
         }
 
-        // --- 獨立加碼賽 ---
-        let lastStoreData = { currentIndex: 0, showImage: false, buzzOpen: false, revealed: false, buzzers: {} };
+        // --- 獨立加碼賽（舉手搶答版） ---
+        let lastStoreData = { currentIndex: 0, showImage: false, revealed: false };
         function selectStoreQuestion(idxStr) {
             if (!isHost) return;
             hostPeekStoreAnswer = false;
-            db.ref('games/storeGuess').set({ currentIndex: parseInt(idxStr), showImage: false, buzzOpen: false, revealed: false, buzzers: {} });
+            db.ref('games/storeGuess').set({ currentIndex: parseInt(idxStr), showImage: false, revealed: false });
         }
         function prevStoreQuestion() { if (isHost) selectStoreQuestion(Math.max(0, (lastStoreData.currentIndex || 0) - 1)); }
         function nextStoreQuestion() { if (isHost) selectStoreQuestion(Math.min(STORE_QUESTIONS.length - 1, (lastStoreData.currentIndex || 0) + 1)); }
         function toggleStoreImageVisible() { if (isHost) { const next = !lastStoreData.showImage; db.ref('games/storeGuess/showImage').set(next); showToast(next ? '🎬 已顯示圖片！' : '🙈 已隱藏圖片！'); } }
-        function toggleStoreBuzzOpen() { if (isHost) { const next = !lastStoreData.buzzOpen; db.ref('games/storeGuess/buzzOpen').set(next); showToast(next ? '🚦 已開放搶答！' : '🔒 已鎖定搶答！'); } }
         function toggleStoreReveal() { if (isHost) { const next = !lastStoreData.revealed; db.ref('games/storeGuess').update({ revealed: next, showImage: true }); if (next) showToast('📢 已揭曉答案！'); } }
-        function clearStoreBuzzers() { if (isHost) { db.ref('games/storeGuess/buzzers').set({}); showToast('🔄 已清空搶答名單'); } }
         function toggleHostPeekStoreAnswer() { if (isHost) { hostPeekStoreAnswer = !hostPeekStoreAnswer; renderStoreGuessView(lastStoreData); } }
-        function submitStoreBuzz() {
-            if (!myIdentity) return alert('請先選擇姓名！');
-            if (!lastStoreData.buzzOpen || (lastStoreData.buzzers && lastStoreData.buzzers[myIdentity])) return;
-            db.ref(`games/storeGuess/buzzers/${myIdentity}`).set(firebase.database.ServerValue.TIMESTAMP);
-            showToast('⚡ 已送出搶答！');
-        }
-        db.ref('games/storeGuess').on('value', (snap) => { lastStoreData = snap.val() || { currentIndex: 0, showImage: false, buzzOpen: false, revealed: false, buzzers: {} }; renderStoreGuessView(lastStoreData); });
+        db.ref('games/storeGuess').on('value', (snap) => { lastStoreData = snap.val() || { currentIndex: 0, showImage: false, revealed: false }; renderStoreGuessView(lastStoreData); });
         function renderStoreGuessView(data) {
             const idx = data.currentIndex || 0, q = STORE_QUESTIONS[idx] || STORE_QUESTIONS[0];
             const sel = document.getElementById('storeQuestionSelect'); if (sel && sel.value !== String(idx)) sel.value = String(idx);
@@ -982,20 +985,11 @@
                 if (imgToggleBtn) imgToggleBtn.innerText = '🎬 顯示圖片';
             }
             if (data.revealed && data.showImage) ansBadge.classList.remove('hidden'); else ansBadge.classList.add('hidden');
-            const statusBadge = document.getElementById('storeBuzzStatusBadge'), toggleBtn = document.getElementById('storeBuzzToggleBtn');
-            statusBadge.innerText = data.buzzOpen ? '🟢 搶答開放中！' : '🔒 搶答尚未開放';
-            if (toggleBtn) toggleBtn.innerText = data.buzzOpen ? '🔒 關閉搶答' : '🚦 開放搶答';
             const peekBtn = document.getElementById('hostPeekStoreAnswerBtn');
-            if (peekBtn) peekBtn.innerText = hostPeekStoreAnswer ? `👑 正確答案：${q.name}（再點一下隱藏）` : '👁️ 點一下顯示答案（僅主持人平板可見）';
+            if (peekBtn) peekBtn.innerText = hostPeekStoreAnswer ? `👑 正確答案：${q.name}（再點一下隱藏）` : '👁️ 點一下顯示答案（僅主持人可見）';
             const revealBox = document.getElementById('storeRevealedAnswerBox'), revealBtn = document.getElementById('storeRevealBtn');
             if (data.revealed) { revealBox.classList.remove('hidden'); document.getElementById('storeRevealedAnswerText').innerText = q.name; if (revealBtn) revealBtn.innerText = '🙈 隱藏揭曉'; }
             else { revealBox.classList.add('hidden'); if (revealBtn) revealBtn.innerText = '📢 揭曉答案'; }
-            const buzzBtn = document.getElementById('playerBuzzBtn'), buzzers = data.buzzers || {};
-            if (myIdentity && buzzers[myIdentity]) { buzzBtn.disabled = true; buzzBtn.innerText = '✅ 已搶答成功！'; buzzBtn.className = 'w-full h-full min-h-[110px] py-6 rounded-2xl font-black text-lg bg-emerald-600 text-white'; }
-            else if (data.buzzOpen) { buzzBtn.disabled = false; buzzBtn.innerText = '🚨 搶答！！點我！！'; buzzBtn.className = 'w-full h-full min-h-[110px] py-6 rounded-2xl font-black text-2xl bg-crimson text-white cursor-pointer animate-pulse'; }
-            else { buzzBtn.disabled = true; buzzBtn.innerText = '🔒 等待主持人開放搶答…'; buzzBtn.className = 'w-full h-full min-h-[110px] py-6 rounded-2xl font-black text-lg bg-gray-300 text-gray-500'; }
-            const sorted = Object.entries(buzzers).sort((a, b) => a[1] - b[1]), listEl = document.getElementById('storeBuzzOrderList');
-            listEl.innerHTML = sorted.length === 0 ? `<p class="text-xs text-gray-400 text-center py-6">尚無人搶答</p>` : sorted.map(([name], i) => `<div class="flex items-center justify-between bg-gray-800 px-3 py-2.5 rounded-xl border border-gray-700"><span class="font-bold text-sm">${i + 1}. ${name}</span><button onclick="quickAddPoints(['${name}'], 'bo', 50, '${name} 加碼賽答對')" class="host-only ${isHost ? '' : 'hidden'} bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-black">+50</button></div>`).join('');
         }
 
         // --- 團隊分組器 ---
@@ -1026,7 +1020,7 @@
             grid.innerHTML = teams.length === 0 ? `<p class="text-sm text-gray-400 col-span-2 text-center py-4">等待主持人洗牌分組...</p>` : teams.map((m, i) => `<div class="bg-gray-50 p-4 rounded-2xl border"><h4 class="font-bold text-crimson text-sm mb-2">第 ${i + 1} 隊</h4><div class="flex flex-wrap gap-1.5">${m.map(n => `<span class="bg-white border px-2.5 py-1 rounded-lg text-xs font-bold">${n}</span>`).join('')}</div></div>`).join('');
         });
 
-        // --- 排行榜（含加碼欄動態隱藏／顯示） ---
+        // --- 排行榜（加碼賽獨立計算，不列入主遊戲總分） ---
         let lastScoresData = {};
         function changeScoreSort(k) {
             currentScoreSort = k;
@@ -1038,10 +1032,10 @@
             const list = GAME_PLAYERS.map(name => {
                 const r = data[name] || { uc: 0, ch: 0, re: 0, bo: 0 };
                 const uc = r.uc || 0, ch = r.ch || 0, re = r.re || 0, bo = r.bo || 0;
-                const total = isBonusUnlocked ? (uc + ch + re + bo) : (uc + ch + re);
+                const total = uc + ch + re; // 加碼賽不列入主遊戲總分
                 return { name, uc, ch, re, bo, total };
             }).sort((a, b) => (b[currentScoreSort] - a[currentScoreSort]) || (b.total - a.total));
-            document.getElementById('scoreboardTableBody').innerHTML = list.map((p, i) => `<tr><td class="py-2.5 px-1 sm:p-3 font-bold">${i + 1}</td><td class="py-2.5 px-1 sm:p-3 font-bold">${p.name}</td><td class="py-2.5 px-1 sm:p-3 text-center">${p.uc}</td><td class="py-2.5 px-1 sm:p-3 text-center">${p.ch}</td><td class="py-2.5 px-1 sm:p-3 text-center">${p.re}</td><td class="py-2.5 px-1 sm:p-3 text-center text-amber-700 font-bold bonus-feature ${isBonusUnlocked ? '' : 'hidden'}">${p.bo}</td><td class="py-2.5 px-1 sm:p-3 font-black text-crimson text-right sm:text-center">${p.total}</td><td class="py-2.5 px-1 sm:p-3 host-only ${isHost ? '' : 'hidden'} text-center"><button onclick="openEditScoreModal('${p.name}', ${p.uc}, ${p.ch}, ${p.re}, ${p.bo})" class="bg-gray-800 text-white px-2 py-1 rounded text-[10px]">修改</button></td></tr>`).join('');
+            document.getElementById('scoreboardTableBody').innerHTML = list.map((p, i) => `<tr><td class="py-2 px-1 sm:p-3 font-bold">${i + 1}</td><td class="py-2 px-1 sm:p-3 font-bold">${p.name}</td><td class="py-2 px-1 sm:p-3 text-center">${p.uc}</td><td class="py-2 px-1 sm:p-3 text-center">${p.ch}</td><td class="py-2 px-1 sm:p-3 text-center">${p.re}</td><td class="py-2 px-1 sm:p-3 font-black text-crimson text-center">${p.total}</td><td class="py-2 px-1 sm:p-3 text-center text-amber-700 font-bold bonus-feature ${isBonusUnlocked ? '' : 'hidden'}">${p.bo}</td><td class="py-2 px-1 sm:p-3 host-only ${isHost ? '' : 'hidden'} text-center"><button onclick="openEditScoreModal('${p.name}', ${p.uc}, ${p.ch}, ${p.re}, ${p.bo})" class="bg-gray-800 text-white px-2 py-1 rounded text-[10px]">修改</button></td></tr>`).join('');
         }
         function openEditScoreModal(n, uc, ch, re, bo) {
             editingPlayerName = n; document.getElementById('editScorePlayerName').innerText = n;
@@ -1112,9 +1106,9 @@
             switchDrawCategory('over1');
             if (myIdentity) {
                 document.getElementById('identitySelect').value = myIdentity;
-                document.getElementById('userIdentityTag').innerText = `👤 身份：${myIdentity}`;
+                document.getElementById('userIdentityTag').innerText = `👤 ${myIdentity}`;
                 document.getElementById('identitySelect').disabled = true;
-                document.getElementById('lockStatusNotice').innerText = '（已鎖定綁定，僅主持人可解鎖變更）';
+                document.getElementById('lockStatusNotice').innerText = '（已鎖定綁定）';
             }
         };
     </script>
